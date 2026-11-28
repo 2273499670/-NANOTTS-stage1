@@ -19,7 +19,6 @@ def _pick_text(parts):
 
 
 def _parse_word_pronunciations(parts):
-    # The optional speaker column is metadata, not a word/pinyin pair.
     parts = [part for part in parts if not SPEAKER_PATTERN.match(part)]
     tokens = " ".join(parts).split()
     pairs, pinyin_tokens = [], []
@@ -103,15 +102,14 @@ def build_manifest(root, out_path, max_utterances=None, speakers=None, limit_per
                 if not text:
                     continue
                 word_pronunciations, pinyin_tokens = _parse_word_pronunciations(content_parts)
-                if not pinyin_tokens:
-                    missing_pronunciation += 1
-
                 speaker = _pick_speaker(parts, wav_path)
                 if wanted is not None and speaker not in wanted:
                     continue
                 if limit_per_speaker is not None and per_speaker.get(speaker, 0) >= limit_per_speaker:
                     continue
 
+                if not pinyin_tokens:
+                    missing_pronunciation += 1
                 seen.add(wav_name)
                 per_speaker[speaker] = per_speaker.get(speaker, 0) + 1
                 rows.append({
