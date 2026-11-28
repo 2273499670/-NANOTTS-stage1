@@ -205,7 +205,8 @@ for r in chosen:
         "pinyin": r["pinyin"], "standard_pypinyin": r["standard_pypinyin"],
         "source_flags": r["source_flags"], "risk_flags": r["risk_flags"],
         "duration": r["duration"], "audio_url": f"/audio/{r['id']}.wav",
-        "phones": [], "phones_available": False,
+        "mfa_phones": [], "human_phones": [], "human_boundaries": [],
+        "phones_available": False,
         "boundary_anomaly_slot": r["boundary_anomaly_slot"],
     })
 json.dump(bundle, io.open(os.path.join(OUT, "review_bundle.json"), "w", encoding="utf-8"),

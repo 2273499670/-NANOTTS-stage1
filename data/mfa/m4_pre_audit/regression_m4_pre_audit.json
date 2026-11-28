@@ -1,0 +1,77 @@
+{
+  "scope": "M4 pre-audit decision confirmation and regression",
+  "decision_status": {
+    "D1": "provisionally_accepted",
+    "D2": "provisionally_accepted",
+    "D3": "accepted_role_metadata",
+    "D4": "not_frozen_pending_acoustic_review",
+    "D5": "provisionally_accepted",
+    "D6": "accepted",
+    "D7": "accepted",
+    "D8": "accepted",
+    "D9": "accepted_training_gate"
+  },
+  "pilot20": {
+    "corpus_token_mapping": "1920/1920",
+    "mfa_phone_mapping": "144/144",
+    "pilot_phone_mapping": "86/86",
+    "phone_sequence": "20/20",
+    "duration_order": "20/20",
+    "frame_sum": "20/20",
+    "one_to_one": "20/20",
+    "role_order_violations": 0,
+    "multi_phone_onset_types": 12,
+    "multi_phone_onset_occurrences": 18,
+    "n_roles": {"onset": 2, "coda": 32},
+    "neutral_groups": 14,
+    "neutral_occurrences_20": 20,
+    "frame_failures": 0,
+    "cases": {
+      "chu1": "ʈʂʰ u1",
+      "pou1": "pʰ ow1",
+      "shei3": "ʂ ej3",
+      "wanr2": "w a2 n ɻ",
+      "kuair4": "kʰ w aj4 ɻ",
+      "hair2": "x aj2 ɻ",
+      "me5": "m ə5",
+      "de5": "t ə5"
+    }
+  },
+  "review_200": {
+    "selected": 200,
+    "speakers": 170,
+    "categories": {
+      "normal": 24,
+      "polyphonic": 24,
+      "neutral": 22,
+      "erhua": 22,
+      "tone_sandhi": 22,
+      "speaker_variant": 22,
+      "low_coverage": 22,
+      "mfa_gap": 22,
+      "boundary_risk": 20
+    },
+    "key_tokens_included": ["pou1", "shei3", "wanr2", "kuair4", "hair2"],
+    "boundary_placeholder_slots": 20,
+    "bundle_schema": ["mfa_phones", "human_phones", "human_boundaries", "phones_available"]
+  },
+  "tooling": {
+    "js_syntax_check": "pass",
+    "health": 200,
+    "bundle": 200,
+    "audio_range": 206,
+    "html": 200,
+    "attach_alignment_pilot20": "20/20",
+    "human_fields_preserved": true
+  },
+  "constraints_respected": {
+    "nanog2p_changed": false,
+    "formal_vocabulary_changed": false,
+    "model_changed": false,
+    "dataset_or_trainer_changed": false,
+    "original_audio_or_textgrid_changed": false,
+    "full_mfa": false,
+    "formal_training_slices_or_duration": false,
+    "training": false
+  }
+}

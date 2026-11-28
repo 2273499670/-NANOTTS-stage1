@@ -132,8 +132,238 @@
         "i˥˩",
         "n"
       ]
+    },
+    {
+      "id": "SSB07000396",
+      "word": "ban3",
+      "role": "coda",
+      "phones": [
+        "p",
+        "a˨˩˦",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB06710256",
+      "word": "can3",
+      "role": "coda",
+      "phones": [
+        "tsʰ",
+        "a˨˩˦",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB07780283",
+      "word": "wanr2",
+      "role": "coda",
+      "phones": [
+        "w",
+        "a˧˥",
+        "n",
+        "ɻ"
+      ]
+    },
+    {
+      "id": "SSB05900232",
+      "word": "zhen4",
+      "role": "coda",
+      "phones": [
+        "ʈʂ",
+        "ə˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB15670244",
+      "word": "wen4",
+      "role": "coda",
+      "phones": [
+        "w",
+        "ə˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB15670244",
+      "word": "yan2",
+      "role": "coda",
+      "phones": [
+        "j",
+        "e˧˥",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB10010330",
+      "word": "kan4",
+      "role": "coda",
+      "phones": [
+        "kʰ",
+        "a˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB10010330",
+      "word": "yan3",
+      "role": "coda",
+      "phones": [
+        "j",
+        "e˨˩˦",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB08170041",
+      "word": "jian1",
+      "role": "coda",
+      "phones": [
+        "tɕ",
+        "e˥",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB08170041",
+      "word": "bian4",
+      "role": "coda",
+      "phones": [
+        "p",
+        "j",
+        "e˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB00800047",
+      "word": "zhan4",
+      "role": "coda",
+      "phones": [
+        "ʈʂ",
+        "a˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB00800047",
+      "word": "bian4",
+      "role": "coda",
+      "phones": [
+        "p",
+        "j",
+        "e˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB00800047",
+      "word": "pian4",
+      "role": "coda",
+      "phones": [
+        "pʰ",
+        "j",
+        "e˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB09150173",
+      "word": "san1",
+      "role": "coda",
+      "phones": [
+        "s",
+        "a˥",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB09150173",
+      "word": "tian1",
+      "role": "coda",
+      "phones": [
+        "tʰ",
+        "j",
+        "e˥",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB09150173",
+      "word": "nang1",
+      "role": "onset",
+      "phones": [
+        "n",
+        "a˥",
+        "ŋ"
+      ]
+    },
+    {
+      "id": "SSB01330200",
+      "word": "tuan2",
+      "role": "coda",
+      "phones": [
+        "tʰ",
+        "w",
+        "a˧˥",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB01330200",
+      "word": "wan2",
+      "role": "coda",
+      "phones": [
+        "w",
+        "a˧˥",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB01330200",
+      "word": "ruan3",
+      "role": "coda",
+      "phones": [
+        "ʐ",
+        "w",
+        "a˨˩˦",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB01330200",
+      "word": "jian4",
+      "role": "coda",
+      "phones": [
+        "tɕ",
+        "e˥˩",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB03090402",
+      "word": "fan2",
+      "role": "coda",
+      "phones": [
+        "f",
+        "a˧˥",
+        "n"
+      ]
+    },
+    {
+      "id": "SSB03090402",
+      "word": "lun4",
+      "role": "coda",
+      "phones": [
+        "l",
+        "w",
+        "ə˥˩",
+        "n"
+      ]
     }
   ],
+  "n_review_rows": 34,
+  "d4_status": "not_frozen_pending_acoustic_review",
   "neutral_groups": 14,
   "neutral_occurrences_20": 20,
   "frame_sum_failures": 0,
@@ -340,6 +570,7 @@
       "corpus_occurrences": 2264,
       "example_tokens": "ma5:1094;ba5:558;la5:113;niang5:61;wu5:52",
       "example_words": "想免费试用全球最好的酷玩新品吗;听妈妈的话;新京报妈妈会经常来看你吗;你吗你在开玩笑吗;交易所会被清理整顿吗",
+      "example_ids": "SSB07110037;SSB07110076;SSB06930196;SSB07110131;SSB07170178;SSB07360300",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -350,6 +581,7 @@
       "corpus_occurrences": 246,
       "example_tokens": "di5:63;lai5:55;li5:38;mi5:26;tai5:19",
       "example_words": "总是能够恰到好处地练出地高质量;我弟弟来了城里;最悲伤作文作家父母离世与两弟弟相依为命;最悲伤作文作者被接到西昌和弟弟团聚;我是你儿子的弟弟",
+      "example_ids": "SSB07110077;SSB07020076;SSB17280200;SSB10000144;SSB07020137;SSB12150128",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -360,6 +592,7 @@
       "corpus_occurrences": 101,
       "example_tokens": "bao5:20;tao5:19;hao5:18;dao5:15;liao5:5",
       "example_words": "兔宝宝表示将在二零一五年进军电子商务;乖宝宝;海上丝路南珠宝宝第一季;要抱抱;徐若瑄在脸书上晒出宝宝近照",
+      "example_ids": "SSB12390241;SSB13200160;SSB13220096;SSB12210347;SSB09930292;SSB00120278",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -370,6 +603,7 @@
       "corpus_occurrences": 190,
       "example_tokens": "ting5:52;ye5:32;jie5:27;xie5:24;ling5:11",
       "example_words": "东道主福州队的徐婷婷摘得女子飞碟双向桂冠;来一首歌听听;来首歌听听严爵的歌;来首歌听听刘涛的歌;来首歌听听罗琦的歌",
+      "example_ids": "SSB07020430;SSB10010387;SSB11080017;SSB17590262;SSB07490492;SSB10010076",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -380,6 +614,7 @@
       "corpus_occurrences": 100,
       "example_tokens": "mei5:32;yi5:32;hui5:8;wei5:8;bei5:6",
       "example_words": "她父亲的第二表兄的妹妹;我说小妹妹;我和妹妹一起到怀柔风景区香水湖游玩儿了;你的妹妹们有没有哪一个已经;杰森说是你的孪生妹妹",
+      "example_ids": "SSB07490266;SSB07490432;SSB17280208;SSB11870395;SSB17390209;SSB11080229",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -390,6 +625,7 @@
       "corpus_occurrences": 743,
       "example_tokens": "xi5:397;ji5:135;qing5:75;qin5:59;ti5:22",
       "example_words": "比赛时他仍在休息室休息恢复;参考消息网七月二十八日报道;据新西兰天维网援引消息;据好莱坞报道者消息称;报道引述消息人士的话分析称",
+      "example_ids": "SSB06930226;SSB06930254;SSB08090331;SSB07020408;SSB07360193;SSB07490004",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -400,6 +636,7 @@
       "corpus_occurrences": 0,
       "example_tokens": "",
       "example_words": "",
+      "example_ids": "",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -410,6 +647,7 @@
       "corpus_occurrences": 576,
       "example_tokens": "ge5:163;sheng5:83;mo5:61;er5:38;hu5:33",
       "example_words": "在这个市场不过是个新手;弟弟患尿毒症遭女友抛弃三个哥哥打工养他;这一幕正好被女孩十岁的哥哥发现;但那个不是重点;本届展会的三个主题是互联互通创新和物联网",
+      "example_ids": "SSB17280374;SSB17280407;SSB08090031;SSB07020134;SSB08090038;SSB08090074",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -420,6 +658,7 @@
       "corpus_occurrences": 167,
       "example_tokens": "tou5:69;hou5:46;you5:24;qiu5:6;hour5:4",
       "example_words": "一种马铃薯馒头也称土豆馒头;你还要枕头吗;只要从那该死的石头上跳下来就好;一二三木头人;你的舌头位置要摆好",
+      "example_ids": "SSB07490216;SSB09970337;SSB08090023;SSB17280392;SSB13220433;SSB07940414",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -430,6 +669,7 @@
       "corpus_occurrences": 318,
       "example_tokens": "fu5:143;mu5:38;tong5:31;shu5:20;gu5:12",
       "example_words": "丈夫屡屡出轨不肯离婚妻子为报复在辣酱内投毒;标普五百指数期货扩大幅涨幅至百分之三点六;我的丈夫要带着我和我的儿子去车臣生活;她感觉丈夫的意外升迁缩短了他的人生;会让人体感觉不舒服",
+      "example_ids": "SSB07110384;SSB07490481;SSB10020420;SSB17390096;SSB09150150;SSB09150173",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -440,6 +680,7 @@
       "corpus_occurrences": 37,
       "example_tokens": "qu5:11;ju5:9;jun5:9;nv5:6;xun5:2",
       "example_words": "他自己觉得不能再继续游下去;儿童歌曲;擅自跑到休闲娱乐区场所活动被撤职;我得把这个拿过去;我一个人进去",
+      "example_ids": "SSB17450358;SSB01450272;SSB11760420;SSB17820444;SSB00730273;SSB05350172",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -450,6 +691,7 @@
       "corpus_occurrences": 1503,
       "example_tokens": "zi5:1452;si5:48;ci5:3",
       "example_words": "筷子兄弟;开发商手里有几十套房子几百套房子或者几千套房子;中国人为何爱嗑瓜子西瓜子南瓜子葵花子三分天下;票子车子房子;也担心小孩子因为食用这种糖果而学会抽烟",
+      "example_ids": "SSB06930016;SSB06930153;SSB09930481;SSB11870350;SSB00570357;SSB06230313",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -460,6 +702,7 @@
       "corpus_occurrences": 54276,
       "example_tokens": "de5:33296;me5:9376;le5:6582;men5:3380;zhe5:1166",
       "example_words": "值得一提的是;刘德华的冰雨;当我想你的时候;刘德华的歌;对拥有一套住房并已结清相应购房贷款的居民家庭",
+      "example_ids": "SSB06930002;SSB06930003;SSB06930004;SSB06930101;SSB06930017;SSB06930033",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     },
@@ -470,6 +713,7 @@
       "corpus_occurrences": 266,
       "example_tokens": "shi5:220;zhi5:44;chi5:2",
       "example_words": "粮食产能被放到一号文件的第一项工作来部署;要强化大局意识和服务意识;强化地方政府和企业的主体意识法制意识;五百三十九万三千二百九十七;颠覆了对以往搏击赛的认识",
+      "example_ids": "SSB06930151;SSB07110255;SSB07020032;SSB10020020;SSB00050378;SSB02670376",
       "status": "pending_acoustic_review",
       "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?"
     }

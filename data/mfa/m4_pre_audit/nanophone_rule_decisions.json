@@ -1,12 +1,16 @@
 {
   "version": "nanophone_v1_candidate",
   "baseline_commit": "a9482f3",
-  "status": "provisionally_accepted_not_frozen",
+  "pre_audit_commit": "57e41e8",
+  "confirmed_by_user": true,
+  "confirmation_date": "2026-11-28",
+  "status": "d1_d2_d5_provisional_d3_d6_d7_d8_d9_accepted_d4_not_frozen",
   "decisions": [
     {
       "id": "D1",
       "rule": "one MFA phone -> one NanoPhone temporal token",
       "status": "provisionally_accepted",
+      "confirmed": true,
       "evidence": "20/20 pilot 1:1; 0 frame-sum failures; all phone frames > 0",
       "open": "full-data check after MFA"
     },
@@ -14,34 +18,39 @@
       "id": "D2",
       "rule": "tone fused into nucleus; no separate tone duration token",
       "status": "provisionally_accepted",
+      "confirmed": true,
       "evidence": "tone is carried on MFA nucleus; no tone-only phone",
       "open": "freeze with D1 after full alignment"
     },
     {
       "id": "D3",
-      "rule": "n has one token with role metadata onset/coda",
-      "status": "accepted_pending_acoustic_check",
+      "rule": "n has one token with required role metadata onset/coda",
+      "status": "accepted",
+      "confirmed": true,
       "evidence": "pilot n onset=2, coda=32; pilot role-order violations=0",
-      "open": "acoustic comparison of onset vs coda n; do not split yet"
+      "open": "acoustic onset/coda comparison; do not split token yet"
     },
     {
       "id": "D4",
       "rule": "neutral allophones collapse to tone 5",
-      "status": "not_frozen",
+      "status": "not_frozen_pending_acoustic_review",
+      "confirmed": true,
       "evidence": "14 one-to-many groups; coverage != acoustic equivalence",
-      "open": "listen to neutral_allophone_review.csv; split if incompatible"
+      "open": "listen to all 14 neutral_allophone_review groups; split if incompatible"
     },
     {
       "id": "D5",
       "rule": "erhua is independent coda ɻ",
       "status": "provisionally_accepted",
+      "confirmed": true,
       "evidence": "wanr2 -> w a2 n ɻ; kuair4 -> kʰ w aj4 ɻ; 20/20 pilot sequence",
       "open": "full-data coda boundary review"
     },
     {
       "id": "D6",
-      "rule": "sil/spn are temporal specials, not lexical",
+      "rule": "sil/spn are special temporal tokens, not lexical",
       "status": "accepted",
+      "confirmed": true,
       "evidence": "pilot frame sums include silence",
       "open": null
     },
@@ -49,6 +58,7 @@
       "id": "D7",
       "rule": "unmapped phone -> <unk>, fail/flag, never silent drop",
       "status": "accepted",
+      "confirmed": true,
       "evidence": "0 unmapped MFA phones; 0 unmapped corpus lexicon phones",
       "open": null
     },
@@ -56,30 +66,44 @@
       "id": "D8",
       "rule": "sources standard/corpus/speaker_variant/manual_override",
       "status": "accepted",
+      "confirmed": true,
       "evidence": "pronunciation audit separates sources; no automatic promotion",
       "open": "implementation later; no formal vocabulary change now"
     },
     {
       "id": "D9",
       "rule": "200-sample human boundary review is a training gate",
-      "status": "required_before_training",
+      "status": "accepted",
+      "confirmed": true,
       "evidence": "selection/protocol/UI ready; 20 boundary slots are pre-alignment placeholders",
       "open": "run after full MFA"
     }
   ],
   "freeze_criteria": [
     "D1/D2 full-data sample check after MFA",
-    "D3 acoustic n onset-vs-coda check",
-    "D4 neutral allophone listening review",
-    "D9 200 human boundary reviews pass",
+    "D3 acoustic n onset-vs-coda check; retain role metadata",
+    "D4 listening review of all 14 neutral groups; split if incompatible",
+    "D9 200/200 human reviews pass",
     "no hidden mapping exceptions; <unk> enforced"
   ],
+  "review_schema_requirements": {
+    "whole_sentence_playback": true,
+    "local_playback": true,
+    "separate_verdicts": ["pronunciation_verdict", "boundary_verdict", "phone_sequence_verdict"],
+    "allow_needs_relisten": true,
+    "allow_unsegmentable": true,
+    "do_not_force_fake_boundaries": true,
+    "preserve_mfa_original_and_human_confirmed_separately": true,
+    "overwrite_original_alignment": false
+  },
   "constraints": {
     "modify_nanog2p": false,
     "modify_formal_vocabulary": false,
     "modify_model": false,
     "modify_dataset_or_trainer": false,
+    "modify_original_audio_or_textgrid": false,
     "full_mfa_run": false,
+    "formal_training_slices_or_duration": false,
     "training": false
   }
 }

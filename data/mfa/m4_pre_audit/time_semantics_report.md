@@ -40,6 +40,28 @@
 | `SSB05990209` | lin2 | **coda** | ʎ i˧˥ n |
 | `SSB14480257` | wanr2 | **coda** | w a˧˥ n ɻ |
 | `SSB14480257` | jin4 | **coda** | tɕ i˥˩ n |
+| `SSB07000396` | ban3 | **coda** | p a˨˩˦ n |
+| `SSB06710256` | can3 | **coda** | tsʰ a˨˩˦ n |
+| `SSB07780283` | wanr2 | **coda** | w a˧˥ n ɻ |
+| `SSB05900232` | zhen4 | **coda** | ʈʂ ə˥˩ n |
+| `SSB15670244` | wen4 | **coda** | w ə˥˩ n |
+| `SSB15670244` | yan2 | **coda** | j e˧˥ n |
+| `SSB10010330` | kan4 | **coda** | kʰ a˥˩ n |
+| `SSB10010330` | yan3 | **coda** | j e˨˩˦ n |
+| `SSB08170041` | jian1 | **coda** | tɕ e˥ n |
+| `SSB08170041` | bian4 | **coda** | p j e˥˩ n |
+| `SSB00800047` | zhan4 | **coda** | ʈʂ a˥˩ n |
+| `SSB00800047` | bian4 | **coda** | p j e˥˩ n |
+| `SSB00800047` | pian4 | **coda** | pʰ j e˥˩ n |
+| `SSB09150173` | san1 | **coda** | s a˥ n |
+| `SSB09150173` | tian1 | **coda** | tʰ j e˥ n |
+| `SSB09150173` | nang1 | **onset** | n a˥ ŋ |
+| `SSB01330200` | tuan2 | **coda** | tʰ w a˧˥ n |
+| `SSB01330200` | wan2 | **coda** | w a˧˥ n |
+| `SSB01330200` | ruan3 | **coda** | ʐ w a˨˩˦ n |
+| `SSB01330200` | jian4 | **coda** | tɕ e˥˩ n |
+| `SSB03090402` | fan2 | **coda** | f a˧˥ n |
+| `SSB03090402` | lun4 | **coda** | l w ə˥˩ n |
 
 ## Neutral allophones: pending acoustic review
 
@@ -61,6 +83,11 @@ Coverage is **not** acoustic equivalence. These 14 groups share tone 5 on paper 
 | `z̩5` | z̩;z̩˧;z̩˩ | 3 | 1503 | pending_acoustic_review |
 | `ə5` | ə;ə˧;ə˩ | 24 | 54276 | pending_acoustic_review |
 | `ʐ̩5` | ʐ̩;ʐ̩˧;ʐ̩˩ | 3 | 266 | pending_acoustic_review |
+
+## Review artifacts
+
+- `neutral_allophone_review.md` / `.csv` — D4 remains **not frozen**.
+- `n_onset_coda_review.md` / `.csv` — D3 role metadata review.
 
 ## Decision implications
 

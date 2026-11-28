@@ -7,6 +7,7 @@ WT = r"C:\Users\61522\RiderProjects\NANOTTS_preflight"
 OUT = os.path.join(WT, "data", "mfa", "m4_pre_audit")
 NP = os.path.join(WT, "data", "nanophone")
 PILOT = os.path.join(WT, "data", "mfa", "mfa_prep_20")
+MAN = os.path.join(WT, "data", "manifest_corpus_pinyin.jsonl")
 os.makedirs(OUT, exist_ok=True)
 
 def load_jsonl(p):
@@ -106,8 +107,7 @@ for s in sel:
         for p, r in zip(actual, roles):
             if p == "n":
                 n_roles[r] += 1
-                if len(n_examples) < 12:
-                    n_examples.append({"id": uid, "word": tok, "role": r, "phones": actual})
+                n_examples.append({"id": uid, "word": tok, "role": r, "phones": actual})
         for p, m in mp.items():
             if p not in actual:
                 continue
@@ -137,16 +137,25 @@ exc = json.load(io.open(os.path.join(NP, "mapping_exceptions.json"), encoding="u
 neutral_groups = exc["one_to_many_nanophone_to_mfa"]
 neutral_groups = {k: v for k, v in neutral_groups.items() if k.endswith("5")}
 audit_tokens = {r["token"]: r for r in csv.DictReader(io.open(os.path.join(NP, "pronunciation_audit_tokens.csv"), encoding="utf-8-sig"))}
+example_ids = defaultdict(list)
+for r in load_jsonl(MAN):
+    for t in set(r.get("pinyin_tokens") or []):
+        if len(example_ids[t]) < 3:
+            example_ids[t].append(r["id"])
 neutral_rows = []
 for group, phones in sorted(neutral_groups.items()):
     toks = [t for t, r in audit_tokens.items() if any(p in phones for p in r["mfa_ipa"].split())]
     count = sum(int(audit_tokens[t]["count"]) for t in toks)
+    top = sorted(toks, key=lambda x: -int(audit_tokens[x]["count"]))
+    ids = []
+    for t in top[:3]:
+        ids.extend(example_ids.get(t, [])[:2])
     neutral_rows.append({
         "nanophone": group, "mfa_variants": ";".join(phones),
         "corpus_tokens": len(toks), "corpus_occurrences": count,
-        "example_tokens": ";".join(f"{t}:{audit_tokens[t]['count']}" for t in
-                                    sorted(toks, key=lambda x: -int(audit_tokens[x]["count"]))[:5]),
-        "example_words": audit_tokens[toks[0]]["word_examples"] if toks else "",
+        "example_tokens": ";".join(f"{t}:{audit_tokens[t]['count']}" for t in top[:5]),
+        "example_words": audit_tokens[top[0]]["word_examples"] if top else "",
+        "example_ids": ";".join(dict.fromkeys(ids)),
         "status": "pending_acoustic_review",
         "review_question": "Do these MFA variants sound identical enough to share one tone-5 nucleus token?",
     })
@@ -161,6 +170,8 @@ summary = {
     "multi_phone_onset_occurrences": sum(multi_onset.values()),
     "n_roles": dict(n_roles),
     "n_examples": n_examples,
+    "n_review_rows": len(n_examples),
+    "d4_status": "not_frozen_pending_acoustic_review",
     "neutral_groups": len(neutral_groups),
     "neutral_occurrences_20": sum(neutral_20.values()),
     "frame_sum_failures": len(frames_bad),
@@ -175,8 +186,36 @@ json.dump(summary, io.open(os.path.join(OUT, "time_semantics_report.json"), "w",
 
 with io.open(os.path.join(OUT, "neutral_allophone_review.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["nanophone", "mfa_variants", "corpus_tokens", "corpus_occurrences",
-                                      "example_tokens", "example_words", "status", "review_question"])
+                                      "example_tokens", "example_words", "example_ids", "status", "review_question"])
     w.writeheader(); w.writerows(neutral_rows)
+
+with io.open(os.path.join(OUT, "n_onset_coda_review.csv"), "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=["id", "word", "role", "phones", "review_question"])
+    w.writeheader()
+    for x in n_examples:
+        w.writerow({"id": x["id"], "word": x["word"], "role": x["role"],
+                    "phones": " ".join(x["phones"]),
+                    "review_question": "Does this n onset/coda share the same token and role metadata?"})
+
+NM = ["# Neutral Allophone Review (D4 — NOT frozen)", "",
+      "All 14 groups are `pending_acoustic_review`. Coverage is not acoustic equivalence.",
+      "Do not collapse them in the formal vocabulary until listening confirms compatibility.",
+      "", "| NanoPhone | MFA variants | tokens | occurrences | example ids | status |",
+      "|---|---|---|---|---|---|"]
+for r in neutral_rows:
+    NM.append(f"| `{r['nanophone']}` | {r['mfa_variants']} | {r['corpus_tokens']} | {r['corpus_occurrences']} | {r['example_ids']} | {r['status']} |")
+NM += ["", "Audio: use the example ids with the 24 kHz normalized WAVs; record pass/minor/major/fail and whether the variants should share one token."]
+io.open(os.path.join(OUT, "neutral_allophone_review.md"), "w", encoding="utf-8").write("\n".join(NM) + "\n")
+
+NR = ["# `n` Onset/Coda Review (D3)", "",
+      f"- occurrences in 20 pilot: **{dict(n_roles)}**",
+      "- `n` remains one token; `role` is required metadata (`onset` / `coda`).",
+      "- This report is a listening checklist, not a decision to split the token.",
+      "", "| id | word | role | phones |", "|---|---|---|---|"]
+for x in n_examples:
+    NR.append(f"| `{x['id']}` | {x['word']} | **{x['role']}** | {' '.join(x['phones'])} |")
+NR += ["", "Question: do onset `n` and coda `n` require different acoustic treatment? If unchanged, keep one token + role metadata."]
+io.open(os.path.join(OUT, "n_onset_coda_review.md"), "w", encoding="utf-8").write("\n".join(NR) + "\n")
 
 R = ["# A′ Time Semantics & Rule Audit", "",
      f"- 20 pilot utterances; 1:1 MFA phone -> NanoPhone token: **{summary['one_to_one_utterances']}/20**",
@@ -199,7 +238,10 @@ R += ["", "## Neutral allophones: pending acoustic review", "",
       "", "| NanoPhone | MFA variants | token count | occurrences | status |", "|---|---|---|---|---|"]
 for r in neutral_rows:
     R.append(f"| `{r['nanophone']}` | {r['mfa_variants']} | {r['corpus_tokens']} | {r['corpus_occurrences']} | {r['status']} |")
-R += ["", "## Decision implications", "",
+R += ["", "## Review artifacts", "",
+      "- `neutral_allophone_review.md` / `.csv` — D4 remains **not frozen**.",
+      "- `n_onset_coda_review.md` / `.csv` — D3 role metadata review.", "",
+      "## Decision implications", "",
       "1. A′ preserves one temporal token per MFA phone; tone is fused and consumes no extra duration. Accept provisionally.",
       "2. `n` must keep role metadata (`onset`/`coda`); the same token alone is not assumed sufficient — verify acoustically.",
       "3. Do **not** freeze the 14 neutral allophone merges until listened to. Keep them provisional/auditable.",

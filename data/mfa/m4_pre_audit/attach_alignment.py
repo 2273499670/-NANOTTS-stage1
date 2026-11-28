@@ -21,13 +21,15 @@ def main():
         rec = aln.get(item["id"])
         if not rec:
             continue
-        item["phones"] = [
+        item["mfa_phones"] = [
             {"label": p["label"], "start": p["start"], "end": p["end"],
              "frames": p.get("frames")}
             for p in rec.get("phones", [])
         ]
-        item["phones_available"] = bool(item["phones"])
+        item["phones_available"] = bool(item["mfa_phones"])
         item["mel_frames"] = rec.get("mel_frames")
+        item.setdefault("human_phones", [])
+        item.setdefault("human_boundaries", [])
         attached += 1
 
     with io.open(args.out, "w", encoding="utf-8") as f:
