@@ -363,3 +363,17 @@ encode_pronunciation(syllables, source)
 - `pilot20_nanophone_regression.md` / `.json`
 
 **未修改**：NanoG2P、正式 vocabulary、模型架构、Dataset、Trainer；**未执行**：全量 MFA、训练。
+
+---
+
+## 10. M4 前置审计补充
+
+A′ 仍为候选，不是最终冻结规范。补充审计位于 `data/mfa/m4_pre_audit/`：
+
+- `nanophone_decision_record.md`：D1–D9 决策、冻结条件、未决项。
+- `time_semantics_report.md`：20/20 一对一；0 role 顺序错误；12 类多音素 onset；`n` onset=2 / coda=32；帧和 20/20。
+- `neutral_allophone_review.csv`：14 组 neutral allophone **待听审**，不把覆盖率当声学等价。
+- `review_200_protocol.md`：200 条分层人工边界审查方案、记录 schema、验收门槛。
+- `review_200_selection.csv`：200 条分层清单（170 说话人）；20 个 `boundary_risk` 为全量 MFA 后的回填占位。
+
+暂停条件：不改 NanoG2P/正式 vocabulary/模型/Dataset/Trainer；不全量 MFA；不训练。等待规则审核和 200 条人工审查。

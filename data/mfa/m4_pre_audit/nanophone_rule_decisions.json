@@ -1,0 +1,85 @@
+{
+  "version": "nanophone_v1_candidate",
+  "baseline_commit": "a9482f3",
+  "status": "provisionally_accepted_not_frozen",
+  "decisions": [
+    {
+      "id": "D1",
+      "rule": "one MFA phone -> one NanoPhone temporal token",
+      "status": "provisionally_accepted",
+      "evidence": "20/20 pilot 1:1; 0 frame-sum failures; all phone frames > 0",
+      "open": "full-data check after MFA"
+    },
+    {
+      "id": "D2",
+      "rule": "tone fused into nucleus; no separate tone duration token",
+      "status": "provisionally_accepted",
+      "evidence": "tone is carried on MFA nucleus; no tone-only phone",
+      "open": "freeze with D1 after full alignment"
+    },
+    {
+      "id": "D3",
+      "rule": "n has one token with role metadata onset/coda",
+      "status": "accepted_pending_acoustic_check",
+      "evidence": "pilot n onset=2, coda=32; pilot role-order violations=0",
+      "open": "acoustic comparison of onset vs coda n; do not split yet"
+    },
+    {
+      "id": "D4",
+      "rule": "neutral allophones collapse to tone 5",
+      "status": "not_frozen",
+      "evidence": "14 one-to-many groups; coverage != acoustic equivalence",
+      "open": "listen to neutral_allophone_review.csv; split if incompatible"
+    },
+    {
+      "id": "D5",
+      "rule": "erhua is independent coda ɻ",
+      "status": "provisionally_accepted",
+      "evidence": "wanr2 -> w a2 n ɻ; kuair4 -> kʰ w aj4 ɻ; 20/20 pilot sequence",
+      "open": "full-data coda boundary review"
+    },
+    {
+      "id": "D6",
+      "rule": "sil/spn are temporal specials, not lexical",
+      "status": "accepted",
+      "evidence": "pilot frame sums include silence",
+      "open": null
+    },
+    {
+      "id": "D7",
+      "rule": "unmapped phone -> <unk>, fail/flag, never silent drop",
+      "status": "accepted",
+      "evidence": "0 unmapped MFA phones; 0 unmapped corpus lexicon phones",
+      "open": null
+    },
+    {
+      "id": "D8",
+      "rule": "sources standard/corpus/speaker_variant/manual_override",
+      "status": "accepted",
+      "evidence": "pronunciation audit separates sources; no automatic promotion",
+      "open": "implementation later; no formal vocabulary change now"
+    },
+    {
+      "id": "D9",
+      "rule": "200-sample human boundary review is a training gate",
+      "status": "required_before_training",
+      "evidence": "selection/protocol/UI ready; 20 boundary slots are pre-alignment placeholders",
+      "open": "run after full MFA"
+    }
+  ],
+  "freeze_criteria": [
+    "D1/D2 full-data sample check after MFA",
+    "D3 acoustic n onset-vs-coda check",
+    "D4 neutral allophone listening review",
+    "D9 200 human boundary reviews pass",
+    "no hidden mapping exceptions; <unk> enforced"
+  ],
+  "constraints": {
+    "modify_nanog2p": false,
+    "modify_formal_vocabulary": false,
+    "modify_model": false,
+    "modify_dataset_or_trainer": false,
+    "full_mfa_run": false,
+    "training": false
+  }
+}
