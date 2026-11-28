@@ -24,7 +24,7 @@ def _parse_word_pronunciations(parts):
     pairs, pinyin_tokens = [], []
     for index in range(0, len(tokens) - 1, 2):
         word, pronunciation = tokens[index], tokens[index + 1]
-        if not word or not CJK.fullmatch(word):
+        if not word or not all(CJK.fullmatch(ch) for ch in word):
             continue
         if not pronunciation or CJK.search(pronunciation):
             continue

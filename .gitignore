@@ -9,6 +9,7 @@ __pycache__/
 
 # Raw data / audio / large intermediate artifacts (not part of this repo)
 data/raw/
+data/manifest*.jsonl
 data/processed/wavs/
 data/processed/*.jsonl
 data/mfa/**/corpus/
