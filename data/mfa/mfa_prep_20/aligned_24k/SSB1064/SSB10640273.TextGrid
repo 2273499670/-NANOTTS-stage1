@@ -1,0 +1,184 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 2.1 
+tiers? <exists> 
+size = 2 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "words" 
+        xmin = 0 
+        xmax = 2.1 
+        intervals: size = 14 
+        intervals [1]:
+            xmin = 0.0 
+            xmax = 0.1 
+            text = "bu2" 
+        intervals [2]:
+            xmin = 0.1 
+            xmax = 0.29 
+            text = "guo4" 
+        intervals [3]:
+            xmin = 0.29 
+            xmax = 0.47 
+            text = "zhe4" 
+        intervals [4]:
+            xmin = 0.47 
+            xmax = 0.64 
+            text = "mei2" 
+        intervals [5]:
+            xmin = 0.64 
+            xmax = 0.83 
+            text = "shei3" 
+        intervals [6]:
+            xmin = 0.83 
+            xmax = 1.04 
+            text = "me5" 
+        intervals [7]:
+            xmin = 1.04 
+            xmax = 1.07 
+            text = "" 
+        intervals [8]:
+            xmin = 1.07 
+            xmax = 1.14 
+            text = "wo3" 
+        intervals [9]:
+            xmin = 1.14 
+            xmax = 1.34 
+            text = "neng2" 
+        intervals [10]:
+            xmin = 1.34 
+            xmax = 1.5 
+            text = "ke2" 
+        intervals [11]:
+            xmin = 1.5 
+            xmax = 1.61 
+            text = "yi3" 
+        intervals [12]:
+            xmin = 1.61 
+            xmax = 1.69 
+            text = "li2" 
+        intervals [13]:
+            xmin = 1.69 
+            xmax = 2.07 
+            text = "jie3" 
+        intervals [14]:
+            xmin = 2.07 
+            xmax = 2.1 
+            text = "" 
+    item [2]:
+        class = "IntervalTier" 
+        name = "phones" 
+        xmin = 0 
+        xmax = 2.1 
+        intervals: size = 27 
+        intervals [1]:
+            xmin = 0.0 
+            xmax = 0.03 
+            text = "pʷ" 
+        intervals [2]:
+            xmin = 0.03 
+            xmax = 0.1 
+            text = "u˧˥" 
+        intervals [3]:
+            xmin = 0.1 
+            xmax = 0.18 
+            text = "k" 
+        intervals [4]:
+            xmin = 0.18 
+            xmax = 0.23 
+            text = "w" 
+        intervals [5]:
+            xmin = 0.23 
+            xmax = 0.29 
+            text = "o˥˩" 
+        intervals [6]:
+            xmin = 0.29 
+            xmax = 0.41 
+            text = "ʈʂ" 
+        intervals [7]:
+            xmin = 0.41 
+            xmax = 0.47 
+            text = "o˥˩" 
+        intervals [8]:
+            xmin = 0.47 
+            xmax = 0.54 
+            text = "m" 
+        intervals [9]:
+            xmin = 0.54 
+            xmax = 0.64 
+            text = "ej˧˥" 
+        intervals [10]:
+            xmin = 0.64 
+            xmax = 0.76 
+            text = "ʂ" 
+        intervals [11]:
+            xmin = 0.76 
+            xmax = 0.83 
+            text = "ej˨˩˦" 
+        intervals [12]:
+            xmin = 0.83 
+            xmax = 0.93 
+            text = "m" 
+        intervals [13]:
+            xmin = 0.93 
+            xmax = 1.04 
+            text = "ə" 
+        intervals [14]:
+            xmin = 1.04 
+            xmax = 1.07 
+            text = "" 
+        intervals [15]:
+            xmin = 1.07 
+            xmax = 1.1 
+            text = "ʔ" 
+        intervals [16]:
+            xmin = 1.1 
+            xmax = 1.14 
+            text = "o˨˩˦" 
+        intervals [17]:
+            xmin = 1.14 
+            xmax = 1.21 
+            text = "n" 
+        intervals [18]:
+            xmin = 1.21 
+            xmax = 1.29 
+            text = "o˧˥" 
+        intervals [19]:
+            xmin = 1.29 
+            xmax = 1.34 
+            text = "ŋ" 
+        intervals [20]:
+            xmin = 1.34 
+            xmax = 1.45 
+            text = "kʰ" 
+        intervals [21]:
+            xmin = 1.45 
+            xmax = 1.5 
+            text = "o˧˥" 
+        intervals [22]:
+            xmin = 1.5 
+            xmax = 1.61 
+            text = "i˨˩˦" 
+        intervals [23]:
+            xmin = 1.61 
+            xmax = 1.66 
+            text = "ʎ" 
+        intervals [24]:
+            xmin = 1.66 
+            xmax = 1.69 
+            text = "i˧˥" 
+        intervals [25]:
+            xmin = 1.69 
+            xmax = 1.94 
+            text = "tɕ" 
+        intervals [26]:
+            xmin = 1.94 
+            xmax = 2.07 
+            text = "e˨˩˦" 
+        intervals [27]:
+            xmin = 2.07 
+            xmax = 2.1 
+            text = "" 
