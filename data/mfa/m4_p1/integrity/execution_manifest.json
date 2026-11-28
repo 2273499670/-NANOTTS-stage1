@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T11:24:25",
+  "generated_at": "2026-11-28T11:28:52",
   "scope": "M4-P1 execution",
   "note": "The original freeze in data/mfa/m4_p1/baseline/SHA256SUMS.txt covers the initial pre-execution file set. This manifest additionally hashes every M4-P1 execution script and output artifact, without modifying the original baseline freeze.",
   "counts": {
@@ -48,8 +48,8 @@
     },
     {
       "path": "data/mfa/m4_p1/baseline/scripts/build_execution_manifest.py",
-      "sha256": "2a7c88a4fbfea4cdc5e24ffd68f5ebe8eb3b187cd75726f8b98f44d0186c81e7",
-      "bytes": 4962
+      "sha256": "0a70577afe413c9f8be58c8239a796342ad81752823c33c05a7360175f719bd2",
+      "bytes": 4911
     },
     {
       "path": "data/mfa/m4_p1/baseline/scripts/build_m4_lexicon.py",
@@ -58,8 +58,8 @@
     },
     {
       "path": "data/mfa/m4_p1/baseline/scripts/build_m4_reports.py",
-      "sha256": "de28e5bbc25eea5bf4553fbe5ccd0f052f8f487c0547123e949e31d4865713a1",
-      "bytes": 13779
+      "sha256": "77b3002eef9c580f0de390e7d57fcdb1a1907833973e4022c50bf48bf375cb48",
+      "bytes": 16140
     },
     {
       "path": "data/mfa/m4_p1/baseline/scripts/build_manual_100.py",
@@ -152,11 +152,6 @@
       "path": "data/mfa/m4_p1/lexicon/corpus_pinyin_ipa.dict",
       "sha256": "c7938d756b9b2fc8da33545c6551b1501d00de5ec88694c98b6e002c3f951eb5",
       "bytes": 33086
-    },
-    {
-      "path": "data/mfa/m4_p1/lexicon/mandarin_pinyin.dict",
-      "sha256": "3d814df8f4976039562a03b0724b882c6dc345046045ace6e8bf79b12b9ca9f6",
-      "bytes": 25750
     },
     {
       "path": "data/mfa/m4_p1/lexicon/official_vs_ours.csv",
@@ -254,9 +249,14 @@
       "bytes": 25019
     },
     {
+      "path": "data/mfa/m4_p1/manual_workbench/README.md",
+      "sha256": "c8f150725fafac08b84fac978fc8c0ef495ab53d8aa2ba64c578c7be81ba791c",
+      "bytes": 986
+    },
+    {
       "path": "data/mfa/m4_p1/reports/m4_p1_report.md",
-      "sha256": "0c0dd1bbf6990f52bc32eb63b99b0256cebfdf948bf92a40d18361c00662a9e0",
-      "bytes": 3141
+      "sha256": "9f88bd0af973c25b288fe4bfbcd0e33dff8717394cd7fd9a0366559e9351f284",
+      "bytes": 3640
     },
     {
       "path": "data/mfa/m4_p1/reports/dictionary_coverage_report.md",
@@ -270,8 +270,8 @@
     },
     {
       "path": "data/mfa/m4_p1/reports/quality_by_speaker_accent.md",
-      "sha256": "72c176f2870a35cb9238fee6c7bdf0f2cd191e3c9a4b8c524c725640ea2820fc",
-      "bytes": 628
+      "sha256": "40b75b678d22e01a669b5c6723587a6bd8e455c989ce08a3f4df64d635780691",
+      "bytes": 924
     },
     {
       "path": "data/mfa/m4_p1/reports/f0_anomaly_report.md",
@@ -285,8 +285,8 @@
     },
     {
       "path": "data/mfa/m4_p1/reports/data_integrity_report.md",
-      "sha256": "3d2a5fb80ed06f1f2af01a8b52d8e6c02997daaee9938afc1d8a1a5a594efcab",
-      "bytes": 1166
+      "sha256": "62a502fbe2d46c9aad835545f3e4d841f09ecc80f3c1790dd87c9e509c5b6e17",
+      "bytes": 1573
     },
     {
       "path": "data/mfa/m4_p1/align.log",

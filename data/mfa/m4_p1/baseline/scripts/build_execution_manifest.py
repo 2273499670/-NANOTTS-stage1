@@ -34,7 +34,6 @@ artifact_paths = [
     "data/mfa/m4_p1/selection/tone_stratification_audit.json",
     "data/mfa/m4_p1/selection/tone_stratification_audit.md",
     "data/mfa/m4_p1/lexicon/corpus_pinyin_ipa.dict",
-    "data/mfa/m4_p1/lexicon/mandarin_pinyin.dict",
     "data/mfa/m4_p1/lexicon/official_vs_ours.csv",
     "data/mfa/m4_p1/lexicon/lexicon_summary.json",
     "data/mfa/m4_p1/lexicon/lexicon_report.md",

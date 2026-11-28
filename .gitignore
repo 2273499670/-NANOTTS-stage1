@@ -20,6 +20,10 @@ data/mfa/m3_human_review/
 data/reports/accent_audit/utterance_flags.jsonl
 data/reports/accent_audit/nonstandard_readings.csv
 
+# Do not vendor official MFA model dictionaries (download them locally)
+data/mfa/**/mandarin_*_mfa.dict
+data/mfa/**/mandarin_pinyin.dict
+
 # Checkpoints / exports
 checkpoints/*
 !checkpoints/.gitkeep
