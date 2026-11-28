@@ -3,25 +3,37 @@ defaults: base.yaml
 experiment:
   name: NANOTTS_Base_0.1
   stage: acoustic
+  seed: 2026
 
 model:
   hidden_dim: 256
   encoder_layers: 4
   decoder_layers: 4
+  speaker_embedding: true
+  duration_predictor: true
+  pitch_predictor: true
+  energy_predictor: true
 
 training:
   precision: fp16
+  optimizer: adamw
   batch_size: 8
   gradient_accumulation: 2
   gradient_clip: 1.0
   max_steps: 30000
+  validation_interval: 1000
+  checkpoint_interval: 2000
+  duration_loss_weight: 0.2
 
 data:
   manifest: data/processed/manifest_norm.jsonl
-  split: data/splits/stage1_split.json
-  train_sets: [train]
+  split: data/splits/stage1_split_v2.json
   alignment: mfa
+  alignment_manifest: data/alignment.jsonl
+  require_alignment: true
+  train_sets: [train]
+  validation_sets: [seenval]
+  length_bucketing: true
   remove_clipped: true
   preserve_internal_silence: true
   speaker_disjoint_test: true
-  length_bucketing: true

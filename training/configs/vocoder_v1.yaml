@@ -9,6 +9,7 @@ model:
 
 training:
   precision: fp16
+  optimizer: adamw
   batch_size: 8
   gradient_accumulation: 2
   gradient_clip: 1.0
@@ -16,6 +17,7 @@ training:
 
 data:
   manifest: data/processed/manifest_norm.jsonl
-  split: data/splits/stage1_split.json
+  split: data/splits/stage1_split_v2.json
   train_sets: [train]
-  length_bucketing: false
+  length_bucketing: true
+  require_alignment: false

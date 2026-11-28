@@ -3,9 +3,6 @@ import json
 import os
 import shutil
 
-from pypinyin import Style, lazy_pinyin
-from tqdm import tqdm
-
 from training.text.normalize import normalize_text
 from training.utils import resolve_path
 
@@ -14,14 +11,17 @@ def _lab_char(text):
     return " ".join(ch for ch in normalize_text(text) if "\u4e00" <= ch <= "\u9fff")
 
 
-def _lab_pinyin(text):
-    norm = normalize_text(text)
-    if not norm:
+def _lab_corpus_pinyin(item):
+    tokens = item.get("pinyin_tokens") or []
+    if not isinstance(tokens, list) or not tokens:
         return ""
-    syllables = lazy_pinyin(
-        norm, style=Style.TONE3, neutral_tone_with_five=True, errors="ignore"
-    )
-    return " ".join(syllables)
+    clean = []
+    for token in tokens:
+        value = str(token).strip().lower()
+        if not value or any("\u4e00" <= ch <= "\u9fff" for ch in value):
+            return ""
+        clean.append(value)
+    return " ".join(clean)
 
 
 def _link_or_copy(src, dst, copy):
@@ -44,17 +44,19 @@ def _link_or_copy(src, dst, copy):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build an MFA corpus from a manifest")
+    parser = argparse.ArgumentParser(
+        description="Build an MFA corpus; corpus_pinyin uses AISHELL-3 spoken pronunciation"
+    )
     parser.add_argument("--manifest", default="data/processed/manifest_norm.jsonl")
-    parser.add_argument("--out-dir", default="data/mfa/corpus")
+    parser.add_argument("--out-dir", default="data/mfa/corpus_pinyin")
     parser.add_argument(
-        "--text-mode", choices=("pinyin", "char"), default="char",
-        help="char for the Chinese-character dictionary (mandarin_china_mfa)",
+        "--text-mode", choices=("corpus_pinyin", "char"), default="corpus_pinyin",
+        help="corpus_pinyin uses manifest pinyin_tokens; char is an explicit legacy alternative",
     )
     parser.add_argument("--split", default=None, help="split json to filter utterances")
     parser.add_argument(
         "--set", default=None,
-        help="utterance set to keep (train/seenval/val/test) when --split is given",
+        help="utterance set to keep (train/seenval/val/test/unseen_text)",
     )
     parser.add_argument("--copy", action="store_true", help="copy wavs instead of linking")
     parser.add_argument("--limit", type=int, default=None)
@@ -73,18 +75,32 @@ def main():
 
     os.makedirs(args.out_dir, exist_ok=True)
     written = 0
-    skipped = 0
+    skipped_missing_wav = 0
+    skipped_missing_text = 0
+    skipped_missing_pronunciation = 0
     link_kinds = {}
-    for item in tqdm(items, desc="prepare_mfa", unit="utt"):
+
+    for item in items:
         wav = resolve_path(item.get("wav", ""))
         text = item.get("text", "")
-        if not wav or not os.path.exists(wav) or not normalize_text(text):
-            skipped += 1
+        if not wav or not os.path.exists(wav):
+            skipped_missing_wav += 1
             continue
-        lab = _lab_pinyin(text) if args.text_mode == "pinyin" else _lab_char(text)
-        if not lab:
-            skipped += 1
+        if not normalize_text(text):
+            skipped_missing_text += 1
             continue
+
+        if args.text_mode == "corpus_pinyin":
+            lab = _lab_corpus_pinyin(item)
+            if not lab:
+                skipped_missing_pronunciation += 1
+                continue
+        else:
+            lab = _lab_char(text)
+            if not lab:
+                skipped_missing_text += 1
+                continue
+
         speaker_dir = os.path.join(args.out_dir, item.get("speaker", "unknown"))
         os.makedirs(speaker_dir, exist_ok=True)
         kind = _link_or_copy(wav, os.path.join(speaker_dir, item["id"] + ".wav"), args.copy)
@@ -93,9 +109,11 @@ def main():
             f.write(lab)
         written += 1
 
-    print(f"prepared {written} utterances, skipped {skipped} -> {args.out_dir}")
+    print(f"prepared {written} utterances, skipped missing wav={skipped_missing_wav}, "
+          f"text={skipped_missing_text}, corpus pronunciation={skipped_missing_pronunciation}")
     print(f"text_mode={args.text_mode} link={link_kinds}")
-    print("next: mfa align <corpus> <dictionary> <acoustic_model> <out_dir>")
+    print("next: mfa align <corpus> data/mfa/m4_p1/lexicon/corpus_pinyin_ipa.dict "
+          "mandarin_mfa <aligned_out> --ignore_oovs --no_tokenization --num_jobs 2")
 
 
 if __name__ == "__main__":

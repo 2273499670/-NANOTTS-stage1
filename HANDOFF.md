@@ -2,133 +2,77 @@
 
 Last updated: 2026-11-28
 
-## What this is
+## Project target
 
-NANOTTS is a non-autoregressive, multi-speaker Mandarin TTS project:
+NANOTTS is a non-autoregressive, multispeaker Mandarin TTS project:
 
-```
-text -> NanoTextFrontend -> NanoProsody (+ NanoSpeakerEncoder)
-     -> NanoAcoustic (mel) -> NanoVocoder (24 kHz PCM) -> ONNX -> UE NNE
-```
+text -> pronunciation frontend -> prosody / speaker conditioning -> NanoAcoustic mel -> NanoVocoder PCM -> ONNX -> UE NNE.
 
-The repo contains the Python training/preprocessing/alignment code, the model
-definitions, the evaluation/export code, the small C# console host, and the
-curated reports/lexicons from the Stage-1 data work. **No audio, raw corpora,
-checkpoints or ONNX models are included.**
+The first milestone is NANOTTS Base 0.1: intelligible Mandarin, distinguishable seen-speaker timbres, natural pauses, and stable long utterances. Stage-1 uses a learned speaker embedding table; it is not zero-shot speaker cloning.
 
-## Current status (important)
+## Data status and provenance
 
-The Stage-1 data pipeline has moved from **standard pypinyin + char-mode MFA**
-to **AISHELL-3 actual corpus pinyin + pinyin-mode MFA**:
+The user supplied a Rider full-dataset audit report stating 88,035 utterances, 218 speakers, 85.618 hours, 44.1 kHz mono, five clipped recordings, and the listed audio/text statistics. That report is an external execution result and has not been independently recomputed from WAVs in this GitHub repository.
 
-- AISHELL-3 `content.txt` records the pronunciation actually spoken (word-level
-  pinyin, including erhua and colloquial/non-standard readings), e.g.
-  `滁 chu1` instead of standard `chu2`, `玩儿 wanr2`, `点儿 dianr3`.
-- A generated pinyin->IPA lexicon + the MFA Mandarin v3 acoustic model align the
-  actual pronunciation. This avoids discarding accented speakers/utterances.
-- The deprecated isolation route (Policy A1) and the old M3 slicing workbench
-  are not the active path.
+The raw corpus, 24 kHz normalized WAVs, full manifest, MFA corpus, and full TextGrids are intentionally not committed. Therefore the reported 88,035-row audit cannot be reproduced from this checkout alone.
 
-### M4-P1 result (1,000 utterances)
+AISHELL-3 content.txt contains actual spoken word-level pinyin. The importer must preserve this source pronunciation. Do not replace it with standard pypinyin. Examples include 滁 chu1, 玩儿 wanr2, and 点儿 dianr3.
 
-- 200 base + 800 stratified; **218 speakers**, ~0.87 h.
-- Pinyin token coverage: **1722/1920 distinct**, **99.148% of token occurrences**.
-  `pou1` and `shei3` are covered.
-- Lexicon validation: **0 OOV, 0 invalid phones, 0 tone mismatches, 0 initial mismatches**.
-  - manual additions: `pou1 -> pʰ ow˥`, `shei3 -> ʂ ej˨˩˦`
-  - corrected initial errors: `sha4`, `sa3`, `chuai1`
-  - 244 erhua/colloquial tokens are absent from the official pinyin dictionary
-    but are covered by the generated lexicon (listed in
-    `data/mfa/m4_p1/lexicon/official_vs_ours.csv`).
-- Alignment: **1000/1000**, 0 OOV, 0 issues, 0 zero-duration phones,
-  mean speech coverage 0.9288, timeline coverage 1.0.
-- F0 flags: 12,191 syllables analysed; these are **review flags only** (the
-  heuristic is weak on short nuclei/tone sandhi). No pinyin was modified.
-- Manual boundary reference: a 100-sentence workbench is prepared, but the
-  **human reference boundaries are still pending**. The interim automatic
-  valley proxy vs MFA is 13.53 ms mean start error / 34.44 ms mean end error.
+## M4-P1 pilot: completed, not full-corpus alignment
 
-Full 88,030 alignment, official duration, training and model changes have
-**not** been run.
+Curated M4-P1 artifacts in data/mfa/m4_p1 record:
 
-## Where to look
+- 1,000 utterances: 200 base + 800 stratified; 218 speakers; approximately 0.87 hours.
+- 1,722/1,920 distinct pinyin token types covered; 99.148% occurrence-weighted coverage.
+- pou1 and shei3 covered; three initial corrections sha4, sa3, chuai1.
+- Lexicon report records zero OOV, invalid phone, tone mismatch, and initial mismatch for this pilot.
+- 1,000/1,000 pilot TextGrids exported; zero-duration phones reported as zero in the pilot report.
+- F0 flags are review candidates only; no automatic pinyin correction.
+- Human reference boundaries for the 100-sentence workbench remain PENDING. Automatic valley proxy results are not human labels.
 
-| Topic | File |
-|---|---|
-| Pipeline status / deprecated items | `data/reports/PIPELINE_STATUS.md` |
-| M4-P1 main report | `data/mfa/m4_p1/reports/m4_p1_report.md` |
-| Dictionary coverage | `data/mfa/m4_p1/reports/dictionary_coverage_report.md` |
-| Phone/mapping differences | `data/mfa/m4_p1/reports/phone_diff_report.md` |
-| Quality by speaker/accent | `data/mfa/m4_p1/reports/quality_by_speaker_accent.md` |
-| F0 review flags | `data/mfa/m4_p1/reports/f0_anomaly_report.md` |
-| Manual boundary status | `data/mfa/m4_p1/reports/manual_boundary_error_report.md` |
-| Data integrity / hashes | `data/mfa/m4_p1/reports/data_integrity_report.md` |
-| Accent audit (original corpus) | `data/reports/accent_audit/accent_audit_report.md` |
-| Full pinyin->IPA lexicon | `data/mfa/m4_p1/lexicon/corpus_pinyin_ipa.dict` |
-| Selection (1,000) | `data/mfa/m4_p1/selection/selection_1000.json` |
-| Quality JSON | `data/mfa/m4_p1/quality/alignment_report.json` |
-| Baseline hashes | `data/mfa/m4_p1/baseline/` |
+No full 88k alignment, official full duration manifest, or model training has been run.
 
-## What is missing from this repo (on purpose)
+## Base 0.1 preflight implementation
 
-- `data/raw/` (AISHELL-3, ~19 GB)
-- processed 24 kHz wavs and 88k manifests
-- MFA corpora / aligned TextGrids / audio
-- the M4-P1 manual workbench audio and `waveform_data.js`
-- checkpoints, ONNX exports, `.venv`, `.idea`, build output
+The branch stage1/base-0.1-preflight contains a preparation implementation for review:
 
-To reproduce the data stages, download AISHELL-3 and run the preprocessing,
-accent audit and pinyin-mode alignment scripts. The small curated JSON/CSV/MD
-artifacts are included so the reasoning, counts and decisions are auditable.
+- AISHELL-3 importer retains word_pronunciations and pinyin_tokens from content.txt.
+- MFA preparation defaults to corpus_pinyin and refuses to silently substitute pypinyin.
+- Split generator supports 178 train / 20 unseen-speaker validation / 20 unseen-speaker test, plus seenval and unseen_text subsets grouped by normalized text.
+- Duration conversion uses the centered-STFT Mel frame convention, emits exact per-phone frame counts, includes silence/gaps as explicit <sil>, and quarantines bad records rather than uniformly distributing durations.
+- Acoustic dataset consumes MFA phone labels and durations; no character-pypinyin or equal-duration fallback.
+- Acoustic trainer includes log-duration supervision and a real seenval validation loader.
+- Evaluation mel metrics use teacher-forced MFA phones and durations. They are not free-running TTS metrics or subjective quality measures.
+- A read-only preflight checker, unit tests, and bounded throughput benchmark entry point are included.
+- Existing capped RMS normalization retains original peak/RMS/gain and trim-offset metadata. It should write derived WAVs only; do not overwrite source WAVs.
 
-## Reproduce (high level)
+The code has not been executed in the user's WSL2 environment. Treat it as staged implementation pending local tests, not as verified data output.
 
-```bash
-# 1. environment
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+## Important remaining blockers
 
-# 2. data
-bash scripts/download_datasets.sh
-python -m training.preprocessing.import_aishell3 \
-    --root data/raw/data_aishell3 --out data/manifest.jsonl
-python -m training.preprocessing.audit_dataset \
-    --manifest data/manifest.jsonl --out-dir data/reports --expected-sample-rate 44100 --audio-stats
-python -m training.preprocessing.normalize_audio \
-    --manifest data/manifest.jsonl --out-manifest data/processed/manifest_norm.jsonl \
-    --out-wav-dir data/processed/wavs --remove-clipped --trim --target-dbfs -27
-python -m training.preprocessing.split_dataset \
-    --manifest data/processed/manifest_norm.jsonl \
-    --out data/splits/stage1_split.json --seed 2026 \
-    --n-train 178 --n-val 20 --n-test 20 --seen-val-ratio 0.05
+1. Full corpus pinyin-mode MFA alignment and duration conversion are not run. M4-P1 is only a 1,000-utterance pilot.
+2. Full normalized manifest and WAVs are not present in this repo. Run the documented commands on the user's machine.
+3. Pitch and energy targets are not yet extracted into supervised labels. In the current preparation pass those heads receive only indirect gradients through mel reconstruction; do not report supervised pitch/energy loss.
+4. Inference frontend still needs a deliberate policy decision. Existing inference code uses standard pypinyin, which does not automatically match the corpus-pinyin -> IPA training vocabulary. Decide standard Mandarin frontend vs accent-conditioned / dual frontend, then implement and test that exact mapping before claiming end-to-end inference.
+5. Vocoder trainer is currently a waveform-L1 baseline, not a full HiFi-GAN generator/discriminator implementation. Train it separately and treat its quality as a baseline.
+6. Zero-shot speaker cloning is not supported by the Stage-1 speaker embedding table. The unseen-speaker sets are reserved for NanoSpeakerEncoder work and must not be mixed into seen-speaker quality scores.
+7. Manual boundary reference remains PENDING; do not fabricate human review completion.
 
-# 3. pinyin-mode alignment (M4-P1 scripts are in data/mfa/m4_p1/baseline/scripts)
-#    build pinyin->IPA lexicon, build the selected corpus, then:
-mfa align <corpus> data/mfa/m4_p1/lexicon/corpus_pinyin_ipa.dict \
-    mandarin_mfa <aligned_out> --ignore_oovs --no_tokenization --num_jobs 2 --clean
-```
+## Local execution sequence
 
-The exact M4-P1 selection / lexicon / analysis scripts are preserved in
-`data/mfa/m4_p1/baseline/scripts/`.
+See STAGE1_PREFLIGHT.md for the full command sequence. In short:
 
-## Deprecated / not used
+1. Import corpus pinyin and create a new manifest.
+2. Create separate 24 kHz normalized training WAVs, excluding clipped utterances while retaining source metadata.
+3. Generate the 178/20/20 speaker split plus seenval and unseen_text groups.
+4. Prepare corpus-pinyin MFA input, run MFA in WSL2, validate a 200-utterance sample, convert TextGrids to durations, and quarantine failures.
+5. Run training.preflight.
+6. Run 100-step smoke test, then 500-step throughput benchmark on RTX A4000.
+7. Only after reviewing the measured throughput, validation behavior, and data QA should 5k and then 30k formal training be considered.
 
-- `data/mfa/m3_human_review/` — old M3 slicing workbench (standard pypinyin +
-  char-mode MFA). Omitted from this repo; marked deprecated.
-- Policy A1 filtered split (`manifest_stage1A`, `stage1_split_accentA`) —
-  optional fallback only; not the active path.
-- Standard-pypinyin char-mode alignment as the training target.
+## Guardrails
 
-## Open decisions
-
-1. Complete the 100-sentence **human** boundary reference and compare with MFA.
-2. Review F0 mismatch/ambiguous flags (flags only; no automatic corrections).
-3. Decide whether to run the full 88,030 pinyin-mode alignment (M4).
-4. Decide inference policy: standard Mandarin vs faithful dataset accent
-   (accent conditioning / dual frontend).
-
-## Constraints
-
-- Do not modify the official MFA dictionary or NanoG2P.
-- Do not run full alignment / official duration / training without approval.
-- Keep original audio, manifests and splits untouched; write new artifacts.
+- Do not modify the official MFA dictionary or erase the corpus pronunciation layer.
+- Do not overwrite original WAVs, original manifests, or frozen M4-P1 artifacts.
+- Do not run full alignment or formal training without explicit approval.
+- Keep every failed alignment / OOV / suspicious pronunciation visible in reports; never silently drop it.
