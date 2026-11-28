@@ -1,6 +1,6 @@
 # NANOTTS M4-P1 — Actual-Pinyin Alignment Validation (1,000 utterances)
 
-Status: complete; paused for review. No full 88,030 alignment, no official duration, no training, no model changes.
+Status: complete after acceptance fixes; paused for review. No full 88,030 alignment, no official duration, no training, no model changes.
 
 ## 1. Frozen baseline
 
@@ -26,7 +26,9 @@ Status: complete; paused for review. No full 88,030 alignment, no official durat
 ## 4. Alignment
 
 - **1000/1000 aligned**, 0 OOV, 0 issues
-- zero-duration phones **0**; mean speech coverage **0.9288**; timeline **1.0**
+- zero-duration phones **0**; mean speech coverage **0.928826**; mean timeline **union** coverage **1.0**
+- total gap **0.0s** (utts >10ms: 0); total overlap **0.0s** (utts >10ms: 0)
+- strict word sequence mismatches **0**; strict phone sequence mismatched utterances **0**
 - word-level pinyin, phone sequence and time boundaries retained in `aligned/`
 
 ## 5. Quality / F0 / manual reference
@@ -39,18 +41,19 @@ Status: complete; paused for review. No full 88,030 alignment, no official durat
 ## 6. Deliverables
 
 - `aligned/` — 1,000 pinyin-mode TextGrids
-- `selection/selection_1000.json`, `selection_report.md`
+- `selection/selection_1000.json`, `selection_report.md`, `tone_stratification_audit.md`
 - `lexicon/corpus_pinyin_ipa.dict`, `official_vs_ours.csv`, `lexicon_report.md`
 - `quality/alignment_report.md/json`, `by_speaker.csv`, `by_accent.csv`, `f0_flags.csv`, `f0_report.md`
-- `manual_workbench/index.html` (offline waveform workbench), `manual_reference_template.csv`
+- `manual_workbench/` (template + records + manual template; audio omitted from repo), `manual_reference_template.csv`
+- `integrity/execution_manifest.json` (22 scripts + 38 artifacts + lab/TextGrid aggregates)
 - `reports/` (dictionary, phone diff, quality, F0, manual error, integrity) — this file
 
 ## 7. Pause / next decisions
 
-1. Complete the 100 human reference boundaries via `manual_workbench/index.html` and export JSON; then re-run the boundary error comparison.
+1. Complete the 100 human reference boundaries via the local workbench (rebuild with `build_manual_100.py`) and export JSON; then re-run the boundary error comparison.
 2. Review F0 mismatch/ambiguous flags (they are candidates, not corrections).
 3. Cover the remaining 198 rare pinyin tokens in the full run (only 0.85% of occurrences).
 4. Approve the full 88,030 pinyin-mode alignment (M4) — not started.
-5. Decide inference policy (standard Mandarin vs dataset accent conditioning).
+5. Decide inference policy: standard Mandarin vs dataset accent conditioning.
 
-No full alignment, official duration, training or model changes were performed.
+This report is in the `m4p1-acceptance-fixes` branch; `main` retains the pre-fix snapshot until review. No full alignment, official duration, training or model changes were performed.

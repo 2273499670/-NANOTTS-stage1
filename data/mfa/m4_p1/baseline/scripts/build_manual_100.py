@@ -13,8 +13,10 @@ MAN = os.path.join(ROOT, "data", "processed", "manifest_norm.jsonl")
 SPK = os.path.join(ROOT, "data", "raw", "spk-info.txt")
 OUT = os.path.join(M4, "manual_workbench")
 AUD = os.path.join(OUT, "audio")
-TPL = r"C:\Users\61522\AppData\Local\Temp\opencode\workbench_template.html"
+TPL = os.path.join(OUT, "template.html")
 os.makedirs(AUD, exist_ok=True)
+if not os.path.exists(TPL):
+    raise FileNotFoundError(f"workbench template missing: {TPL}")
 SIL = {"", "sil", "sp", "spn", "<eps>"}
 STOP = {"p","pʰ","pʲ","pʷ","t","tʰ","tʲ","tʷ","k","kʰ","kʷ","ts","tsʰ",
         "tɕ","tɕʰ","tɕʷ","ʈʂ","ʈʂʰ","ʔ"}

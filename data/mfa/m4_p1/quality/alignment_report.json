@@ -5,13 +5,24 @@
   "mean_phones": 29.42,
   "zero_total": 0,
   "max_phone": 0.66,
-  "mean_coverage": 0.9288,
-  "mean_timeline_coverage": 1.0,
+  "mean_speech_coverage": 0.928826,
+  "mean_timeline_union_coverage": 1.0,
+  "mean_gap_sec": 0.0,
+  "total_gap_sec": 0.0,
+  "mean_overlap_sec": 0.0,
+  "total_overlap_sec": 0.0,
+  "utterances_with_gap_gt_10ms": 0,
+  "utterances_with_overlap_gt_10ms": 0,
+  "word_sequence_mismatches": 0,
+  "phone_sequence_mismatched_utterances": 0,
+  "phone_sequence_mismatched_tokens": 0,
   "tone_tokens": {
     "4": 3947,
     "1": 2505,
     "2": 2847,
     "3": 1992,
     "5": 900
-  }
+  },
+  "word_mismatch_examples": [],
+  "phone_mismatch_examples": []
 }

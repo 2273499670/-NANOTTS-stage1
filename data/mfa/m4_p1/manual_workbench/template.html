@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NANOTTS M3 Slicing Workbench</title>
+<style>
+:root{--bg:#0f172a;--panel:#111c33;--line:#24314f;--txt:#e2e8f0;--muted:#94a3b8;--blue:#3b82f6;--orange:#f59e0b;--green:#22c55e;--red:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .t{font-weight:700}
+header .m{color:var(--muted);font-size:12px}
+header .sp{flex:1}
+button{background:#1b2a47;color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer;font-size:12px}
+button:hover{border-color:#3b4f79}
+button.primary{background:#2563eb;border-color:#2563eb}
+button.warn{background:#7c2d12;border-color:#9a3412}
+button:disabled{opacity:.45;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:260px 1fr;height:calc(100vh - 51px)}
+aside{background:#0b1526;border-right:1px solid var(--line);overflow:auto}
+.filters{position:sticky;top:0;background:#0b1526;padding:8px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+.filters button.active{background:#2563eb;border-color:#2563eb}
+#list .it{padding:8px 10px;border-bottom:1px solid #17233c;cursor:pointer;display:flex;gap:8px;align-items:center}
+#list .it:hover{background:#13203a}
+#list .it.active{background:#1d2c4d;border-left:3px solid var(--orange)}
+#list .ch{font-size:18px;width:24px;text-align:center}
+#list .u{font-size:11px;color:var(--muted);font-family:ui-monospace,Consolas,monospace}
+main{padding:12px 16px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.head b{font-size:20px}
+#sentence{font-size:19px;line-height:1.7;margin:8px 0}
+#sentence .hl{background:#f59e0b;color:#111;border-radius:3px;padding:0 2px}
+#phonemes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px}
+#phonemes .k{color:var(--muted);font-size:11px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.ph{display:inline-block;background:#0b1220;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin:1px}
+canvas{width:100%;height:190px;display:block;background:#08101f;border:1px solid var(--line);border-radius:8px;cursor:crosshair;margin:8px 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fields{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.fields label{font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:center}
+input[type=number],input[type=text],select,textarea{background:#0b1220;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:12px}
+input[type=number]{width:96px}
+input[type=text]{width:100%}
+textarea{width:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.badge{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.b-pending{color:#fbbf24}.b-confirmed{color:#4ade80}.b-rejected{color:#f87171}
+.hint{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="t">NANOTTS M3 Slicing Workbench</div>
+  <div class="m" id="meta"></div>
+  <div class="sp"></div>
+  <button onclick="exportJSON()">导出 JSON</button>
+  <button onclick="exportCSV()">导出 CSV</button>
+  <button onclick="downloadAllConfirmed()">下载已确认 WAV</button>
+</header>
+<div class="layout">
+  <aside>
+    <div class="filters">
+      <button data-f="g2p" onclick="setFilter('g2p')">G2P 41</button>
+      <button data-f="tone" onclick="setFilter('tone')">Tone 7</button>
+      <button data-f="all" onclick="setFilter('all')">全部</button>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <div class="card">
+      <div class="head">
+        <b id="char"></b><span id="uid" class="mono" style="font-size:12px;color:#94a3b8"></span>
+        <span id="srctag" class="badge"></span><span id="autotag" class="badge"></span>
+      </div>
+      <div id="sentence"></div>
+      <div id="phonemes"></div>
+    </div>
+    <div class="card">
+      <div class="head" style="justify-content:space-between">
+        <div class="mono" id="times"></div>
+        <div class="hint">空格 播放/暂停 · ←→ 微调边界 · Shift+←→ 更细 · 滚轮 缩放 · Shift+滚轮 平移 · 拖动 选区</div>
+      </div>
+      <canvas id="wave"></canvas>
+      <div class="controls">
+        <button id="bplay" class="primary" onclick="togglePlay()">▶ 播放选区</button>
+        <button onclick="playFull()">▶ 整句</button>
+        <button onclick="stopPlay()">■ 停止</button>
+        <label class="hint"><input type="checkbox" id="loop" checked> 循环选区</label>
+        <span id="pstat" class="hint"></span>
+        <button onclick="resetMFA()">恢复 MFA 边界</button>
+        <button onclick="snapValley()">吸附谷底</button>
+        <button onclick="confirmSave()">确认并保存</button>
+        <button onclick="prevRec()">上一条</button>
+        <button onclick="nextRec()">下一条</button>
+        <button onclick="downloadClip()">下载片段 WAV</button>
+      </div>
+      <div class="fields">
+        <label>起点(s) <input type="number" id="ms" step="0.001"/></label>
+        <label>终点(s) <input type="number" id="me" step="0.001"/></label>
+        <label>缩放 <input type="range" id="zoom" min="1" max="40" value="1" step="0.5" style="width:140px"/></label>
+      </div>
+      <div class="fields">
+        <label>状态
+          <select id="status">
+            <option value="pending">pending</option>
+            <option value="confirmed">confirmed</option>
+            <option value="rejected">rejected</option>
+          </select>
+        </label>
+        <label style="flex:1">备注 <input type="text" id="note"/></label>
+      </div>
+      <div class="legend">
+        <span><i style="background:rgba(59,130,246,.45);border:1px solid #3b82f6"></i>MFA 初始边界</span>
+        <span><i style="background:rgba(245,158,11,.22);border:1px solid #f59e0b"></i>人工选区</span>
+        <span><i style="background:#fff"></i>播放头</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="waveform_data.js"></script>
+<script>
+const RECORDS = __RECORDS__;
+const LS = "nanotts_m3_slicing_v1";
+const PCM = window.NANOTTS_PCM || {};
+let cur = 0, filter = "all", view0 = 0, view1 = 1, dur = 1, active = "end";
+let dragging = false, playing = false, raf = null, pcmCache = {};
+let actx = null, srcNode = null, buffers = {}, playOffset = 0, playCtxStart = 0;
+
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const fmt = v => (Math.round(v*1000)/1000).toFixed(3);
+function updateTimes(){
+  const r=RECORDS[cur], el=$("times");
+  if(el && r) el.textContent =
+    `MFA [${fmt(r.mfa_start)}, ${fmt(r.mfa_end)}] · 自动谷底 [${fmt(r.auto_start)}, ${fmt(r.auto_end)}] · 人工 [${fmt(r.manual_start)}, ${fmt(r.manual_end)}]`;
+}
+
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LS)||"{}");
+    RECORDS.forEach(r=>{
+      const o = s[r.key]; if(!o) return;
+      // Only restore records the user actually touched; untouched records adopt the new
+      // auto-valley defaults (stored manual used to equal the raw MFA boundary).
+      const ms = (o.manual_start==null? r.mfa_start : o.manual_start);
+      const me = (o.manual_end==null? r.mfa_end : o.manual_end);
+      const touched = (o.review_status && o.review_status!=="pending") ||
+                      (o.reviewer_note && o.reviewer_note.length) ||
+                      Math.abs(ms - r.mfa_start) > 1e-6 ||
+                      Math.abs(me - r.mfa_end) > 1e-6;
+      if(!touched) return;
+      r.manual_start=ms; r.manual_end=me;
+      r.final_start=(o.final_start==null?ms:o.final_start);
+      r.final_end=(o.final_end==null?me:o.final_end);
+      r.review_status=o.review_status||"pending"; r.reviewer_note=o.reviewer_note||"";
+      r.updated_at=o.updated_at||"";
+    });
+  }catch(e){}
+}
+function saveState(){
+  const o={};
+  RECORDS.forEach(r=>{o[r.key]={manual_start:r.manual_start,manual_end:r.manual_end,
+    final_start:r.final_start,final_end:r.final_end,review_status:r.review_status,
+    reviewer_note:r.reviewer_note,updated_at:r.updated_at};});
+  try{ localStorage.setItem(LS, JSON.stringify(o)); }catch(e){}
+}
+function computeFinal(r){
+  if(r.review_status==="confirmed"){ r.final_start=r.manual_start; r.final_end=r.manual_end; }
+  else { r.final_start=r.mfa_start; r.final_end=r.mfa_end; }
+  r.updated_at = new Date().toISOString();
+}
+function visible(){
+  return RECORDS.map((r,i)=>({r,i})).filter(x=>filter==="all"||x.r.source===filter);
+}
+function renderList(){
+  const box=$("list"); box.innerHTML="";
+  visible().forEach(x=>{
+    const r=x.r, d=document.createElement("div");
+    d.className="it"+(x.i===cur?" active":"");
+    d.onclick=()=>selectRecord(x.i);
+    d.innerHTML=`<span class="ch">${esc(r.target_char)}</span>
+      <span style="flex:1"><div class="u">${esc(r.utterance_id)} · ${esc(r.source)}</div>
+      <span class="badge b-${r.review_status}">${r.review_status}</span></span>`;
+    box.appendChild(d);
+  });
+  $("meta").textContent = `${RECORDS.length} 条 · 当前 ${cur+1}/${RECORDS.length}`;
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function ph(s){return String(s||"").split(/\s+/).filter(Boolean).map(p=>`<span class="ph mono">${esc(p)}</span>`).join(" ")}
+
+function selectRecord(i){
+  if(i<0||i>=RECORDS.length) return;
+  stopPlay(); cur=i;
+  const r=RECORDS[cur], P=PCM[r.uid];
+  dur = P ? P.duration : (r.mfa_end||1);
+  view0=0; view1=dur;
+  playOffset=r.manual_start; playing=false;
+  $("char").textContent=r.target_char;
+  $("uid").textContent=`${r.utterance_id} · ${r.source} #${r.review_id}`;
+  $("srctag").textContent=r.source;
+  $("autotag").textContent="auto:"+(r.auto_status||"-");
+  $("sentence").innerHTML=highlight(r.sentence_text, r.char_index);
+  $("phonemes").innerHTML=
+    `<div><div class="k">pypinyin</div><div class="mono">${esc(r.pypinyin)}</div></div>`+
+    `<div><div class="k">NanoG2P</div><div>${ph(r.nano_phonemes)}</div></div>`+
+    `<div><div class="k">MFA / G2P</div><div>${ph(r.mfa_phones)}</div></div>`;
+  $("ms").value=fmt(r.manual_start); $("me").value=fmt(r.manual_end);
+  $("status").value=r.review_status; $("note").value=r.reviewer_note||"";
+  $("zoom").value=1;
+  active="end";
+  updateTimes(); renderList(); renderBase();
+}
+function highlight(text, idx){
+  const chars=[]; const pos=[];
+  for(let i=0;i<text.length;i++){const c=text[i]; if(c>='\u4e00'&&c<='\u9fff'){chars.push(c);pos.push(i);}}
+  if(idx==null||idx<0||idx>=pos.length) return esc(text);
+  const p=pos[idx];
+  return esc(text.slice(0,p))+`<span class="hl">${esc(text[p])}</span>`+esc(text.slice(p+1));
+}
+
+let baseCanvas=document.createElement("canvas"), baseCtx=baseCanvas.getContext("2d");
+function renderBase(){
+  const cv=$("wave"), W=cv.clientWidth||800, H=190;
+  cv.width=W; cv.height=H;
+  baseCanvas.width=W; baseCanvas.height=H;
+  const ctx=baseCtx;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#08101f"; ctx.fillRect(0,0,W,H);
+  const r=RECORDS[cur], P=PCM[r.uid];
+  const t2x=t=>(t-view0)/(view1-view0)*W;
+  // MFA region
+  let x0=t2x(r.mfa_start), x1=t2x(r.mfa_end);
+  ctx.fillStyle="rgba(59,130,246,.22)"; ctx.fillRect(x0,0,x1-x0,H);
+  // manual region
+  x0=t2x(r.manual_start); x1=t2x(r.manual_end);
+  ctx.fillStyle="rgba(245,158,11,.12)"; ctx.fillRect(x0,0,x1-x0,H);
+  // waveform
+  if(P){
+    const peaks=P.peaks, N=peaks.length, mid=H/2, amp=H/2-14;
+    ctx.strokeStyle="#7dd3fc"; ctx.lineWidth=1; ctx.beginPath();
+    const t0=Math.max(0,view0), t1=Math.min(dur,view1);
+    const px0=Math.max(0,Math.floor(t2x(t0))), px1=Math.min(W,Math.ceil(t2x(t1)));
+    for(let x=px0;x<px1;x++){
+      const t=view0+(x/W)*(view1-view0);
+      let k=Math.floor(t/dur*N); k=clamp(k,0,N-1);
+      const v=peaks[k]/255*amp;
+      ctx.moveTo(x+.5,mid-v); ctx.lineTo(x+.5,mid+v);
+    }
+    ctx.stroke();
+    ctx.strokeStyle="#1e293b"; ctx.beginPath(); ctx.moveTo(0,mid); ctx.lineTo(W,mid); ctx.stroke();
+  }
+  // MFA boundary lines (blue dashed)
+  const m0=t2x(r.mfa_start), m1=t2x(r.mfa_end);
+  ctx.strokeStyle="#3b82f6"; ctx.setLineDash([4,3]); ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(m0,0); ctx.lineTo(m0,H); ctx.moveTo(m1,0); ctx.lineTo(m1,H); ctx.stroke();
+  ctx.setLineDash([]);
+  // manual handles (orange)
+  const s0=t2x(r.manual_start), s1=t2x(r.manual_end);
+  ctx.strokeStyle="#f59e0b"; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(s0,0); ctx.lineTo(s0,H); ctx.moveTo(s1,0); ctx.lineTo(s1,H); ctx.stroke();
+  ctx.fillStyle= active==="start"?"#fde68a":"#f59e0b";
+  ctx.fillRect(s0-3,0,6,10);
+  ctx.fillStyle= active==="end"?"#fde68a":"#f59e0b";
+  ctx.fillRect(s1-3,H-10,6,10);
+  paint();
+}
+function paint(){
+  const cv=$("wave"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.drawImage(baseCanvas,0,0);
+  const r=RECORDS[cur];
+  const t2x=t=>(t-view0)/(view1-view0)*W;
+  const x=t2x(playheadTime());
+  if(x>=0&&x<=W){ ctx.strokeStyle="#ffffff"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  const a=t2x(r.manual_start), b=t2x(r.manual_end);
+  ctx.fillStyle="#f59e0b"; ctx.font="11px monospace";
+  ctx.fillText(fmt(r.manual_start)+"s", Math.min(a+4,W-70), 14);
+  ctx.fillText(fmt(r.manual_end)+"s", Math.max(4,Math.min(b-58,W-70)), H-6);
+}
+function getBuffer(uid){
+  if(buffers[uid]) return buffers[uid];
+  const pcm=getPCM(uid); if(!pcm) return null;
+  if(!actx){ const AC=window.AudioContext||window.webkitAudioContext; actx=new AC(); }
+  const buf=actx.createBuffer(1, pcm.length, PCM[uid].sr);
+  const ch=buf.getChannelData(0);
+  for(let i=0;i<pcm.length;i++) ch[i]=pcm[i]/32768;
+  buffers[uid]=buf; return buf;
+}
+function playheadTime(){
+  const r=RECORDS[cur];
+  if(!playing) return playOffset;
+  let t=playOffset + (actx.currentTime - playCtxStart);
+  if($("loop").checked && r.manual_end>r.manual_start){
+    const a=r.manual_start, span=r.manual_end-a;
+    t=a+(((t-a)%span)+span)%span;
+  }else{
+    t=Math.min(t, r.manual_end);
+  }
+  return t;
+}
+function stopSource(){
+  if(srcNode){ try{ srcNode.onended=null; srcNode.stop(); }catch(e){} srcNode=null; }
+}
+function startPlay(start,end,loopFlag){
+  const r=RECORDS[cur];
+  const buf=getBuffer(r.uid);
+  if(!buf){ $("pstat").textContent="无内嵌 PCM"; return; }
+  const doStart=()=>{
+    stopSource();
+    const D=buf.duration;
+    start=clamp(start,0,Math.max(0,D-0.005));
+    end=clamp(end,start+0.005,D);
+    srcNode=actx.createBufferSource(); srcNode.buffer=buf; srcNode.connect(actx.destination);
+    srcNode.loop=!!loopFlag;
+    if(loopFlag){ srcNode.loopStart=start; srcNode.loopEnd=end; }
+    playOffset=start; playCtxStart=actx.currentTime; playing=true;
+    srcNode.onended=()=>{ if(!loopFlag){ playing=false; playOffset=end; $("bplay").textContent="▶ 播放选区"; $("pstat").textContent=""; paint(); } };
+    srcNode.start(0, start, loopFlag?undefined:Math.max(0.01,end-start));
+    $("bplay").textContent="⏸ 暂停"; $("pstat").textContent="播放中…";
+    tick();
+  };
+  try{
+    if(actx.state==="suspended"){ actx.resume().then(doStart).catch(doStart); }
+    else { doStart(); }
+  }catch(e){ doStart(); }
+}
+function tick(){
+  if(!playing) return;
+  paint();
+  raf=requestAnimationFrame(tick);
+}
+function pausePlay(){
+  playOffset=playheadTime();
+  stopSource(); playing=false; cancelAnimationFrame(raf);
+  $("bplay").textContent="▶ 播放选区"; $("pstat").textContent="已暂停";
+  paint();
+}
+function togglePlay(){
+  if(playing){ pausePlay(); return; }
+  const r=RECORDS[cur];
+  startPlay(r.manual_start, r.manual_end, $("loop").checked);
+}
+function stopPlay(){
+  stopSource(); playing=false; cancelAnimationFrame(raf);
+  $("bplay").textContent="▶ 播放选区"; $("pstat").textContent="";
+  if(RECORDS[cur]) playOffset=RECORDS[cur].manual_start;
+  paint();
+}
+function playFull(){
+  startPlay(0, dur, false);
+}
+function refreshPlaybackIfPlaying(){
+  if(playing){ const r=RECORDS[cur]; startPlay(r.manual_start, r.manual_end, $("loop").checked); }
+}
+function resetMFA(){
+  const r=RECORDS[cur]; r.manual_start=r.mfa_start; r.manual_end=r.mfa_end;
+  $("ms").value=fmt(r.manual_start); $("me").value=fmt(r.manual_end);
+  renderBase(); saveState(); refreshPlaybackIfPlaying(); updateTimes();
+}
+function snapValley(){
+  const r=RECORDS[cur];
+  if(r.auto_start==null || r.auto_end==null){ $("pstat").textContent="无自动谷底建议"; return; }
+  r.manual_start=r.auto_start; r.manual_end=r.auto_end;
+  $("ms").value=fmt(r.manual_start); $("me").value=fmt(r.manual_end);
+  renderBase(); saveState(); refreshPlaybackIfPlaying(); updateTimes();
+  $("pstat").textContent="已吸附到自动谷底";
+}
+function confirmSave(){
+  const r=RECORDS[cur];
+  r.review_status="confirmed"; computeFinal(r); saveState(); renderList(); renderBase();
+  nextRec();
+}
+function prevRec(){ const v=visible(); const k=v.findIndex(x=>x.i===cur); if(k>0) selectRecord(v[k-1].i); }
+function nextRec(){ const v=visible(); const k=v.findIndex(x=>x.i===cur); if(k>=0&&k<v.length-1) selectRecord(v[k+1].i); }
+function setFilter(f){
+  filter=f; document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.dataset.f===f));
+  const v=visible(); if(v.length&&!v.some(x=>x.i===cur)) selectRecord(v[0].i); else renderList();
+}
+function numSet(which){
+  const r=RECORDS[cur], v=parseFloat(which==="start"?$("ms").value:$("me").value);
+  if(isNaN(v)) return;
+  if(which==="start") r.manual_start=clamp(v,0,r.manual_end-0.001);
+  else r.manual_end=clamp(v,r.manual_start+0.001,dur);
+  $("ms").value=fmt(r.manual_start); $("me").value=fmt(r.manual_end); renderBase(); saveState(); refreshPlaybackIfPlaying();
+}
+
+// mouse selection
+(function(){
+  const cv=$("wave");
+  function tAt(e){ const rect=cv.getBoundingClientRect(); const x=e.clientX-rect.left; return view0+x/rect.width*(view1-view0); }
+  cv.addEventListener("mousedown",e=>{
+    const r=RECORDS[cur], rect=cv.getBoundingClientRect(), x=e.clientX-rect.left;
+    const t=tAt(e); const xs=(r.manual_start-view0)/(view1-view0)*rect.width, xe=(r.manual_end-view0)/(view1-view0)*rect.width;
+    if(Math.abs(x-xs)<7) active="start";
+    else if(Math.abs(x-xe)<7) active="end";
+    else { active="end"; r.manual_start=clamp(t,0,dur-0.01); r.manual_end=Math.min(dur,r.manual_start+0.01); }
+    dragging=true; syncInputs(); renderBase(); e.preventDefault();
+  });
+  cv.addEventListener("mousemove",e=>{
+    if(!dragging) return;
+    const r=RECORDS[cur], t=clamp(tAt(e),0,dur);
+    if(active==="start") r.manual_start=clamp(t,0,r.manual_end-0.005);
+    else r.manual_end=clamp(t,r.manual_start+0.005,dur);
+    syncInputs(); renderBase();
+  });
+  window.addEventListener("mouseup",()=>{dragging=false; saveState(); refreshPlaybackIfPlaying();});
+})();
+function syncInputs(){ const r=RECORDS[cur]; $("ms").value=fmt(r.manual_start); $("me").value=fmt(r.manual_end); updateTimes(); }
+
+// wheel zoom / shift pan
+$("wave").addEventListener("wheel",e=>{
+  e.preventDefault();
+  const r=RECORDS[cur];
+  if(e.shiftKey){
+    const d=(view1-view0)*0.12*(e.deltaY>0?1:-1);
+    view0=clamp(view0+d,0,Math.max(0,dur-(view1-view0)));
+    view1=view0+(view1-view0);
+  }else{
+    const rect=$("wave").getBoundingClientRect(); const x=e.clientX-rect.left;
+    const anchor=view0+x/rect.width*(view1-view0);
+    const z=parseFloat($("zoom").value)*(e.deltaY<0?1.15:1/1.15);
+    $("zoom").value=clamp(z,1,40);
+    applyZoom(anchor);
+  }
+  renderBase();
+},{passive:false});
+function applyZoom(anchor){
+  const span=dur/parseFloat($("zoom").value);
+  const frac=(anchor-view0)/(view1-view0);
+  view0=anchor-frac*span; view1=view0+span;
+  if(view0<0){view1-=view0;view0=0;} if(view1>dur){view0-=(view1-dur);view1=dur;}
+  view0=clamp(view0,0,dur); view1=clamp(view1,view0+0.02,dur);
+}
+$("zoom").addEventListener("input",()=>{ applyZoom((view0+view1)/2); renderBase(); });
+
+// keyboard
+window.addEventListener("keydown",e=>{
+  const tag=(e.target.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="textarea"||tag==="select") return;
+  const r=RECORDS[cur];
+  if(e.code==="Space"){ e.preventDefault(); togglePlay(); return; }
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();
+    const step=e.shiftKey?0.001:0.01, d=e.key==="ArrowLeft"?-step:step;
+    if(active==="start") r.manual_start=clamp(r.manual_start+d,0,r.manual_end-0.001);
+    else r.manual_end=clamp(r.manual_end+d,r.manual_start+0.001,dur);
+    syncInputs(); renderBase(); saveState(); refreshPlaybackIfPlaying();
+  }
+  if(e.key==="ArrowUp"||e.key==="ArrowDown"){ /* reserved */ }
+  if(e.key==="l"||e.key==="L"){ $("loop").checked=!$("loop").checked; }
+  if(e.key==="r"||e.key==="R"){ resetMFA(); }
+});
+$("ms").addEventListener("change",()=>numSet("start"));
+$("me").addEventListener("change",()=>numSet("end"));
+$("status").addEventListener("change",()=>{ const r=RECORDS[cur]; r.review_status=$("status").value; computeFinal(r); saveState(); renderList(); renderBase(); });
+$("note").addEventListener("input",()=>{ const r=RECORDS[cur]; r.reviewer_note=$("note").value; saveState(); });
+$("loop").addEventListener("change",()=>{ refreshPlaybackIfPlaying(); });
+
+// PCM / WAV
+function getPCM(uid){
+  if(pcmCache[uid]) return pcmCache[uid];
+  const b=PCM[uid]; if(!b) return null;
+  const bin=atob(b.pcm); const u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  pcmCache[uid]=new Int16Array(u.buffer); return pcmCache[uid];
+}
+function encodeWav(int16, sr){
+  const n=int16.length, buf=new ArrayBuffer(44+n*2), dv=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,"RIFF"); dv.setUint32(4,36+n*2,true); ws(8,"WAVE"); ws(12,"fmt ");
+  dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true);
+  dv.setUint32(24,sr,true); dv.setUint32(28,sr*2,true); dv.setUint16(32,2,true);
+  dv.setUint16(34,16,true); ws(36,"data"); dv.setUint32(40,n*2,true);
+  new Int16Array(buf,44).set(int16);
+  return new Blob([buf],{type:"audio/wav"});
+}
+function sliceBlob(r, useFinal){
+  const pcm=getPCM(r.uid); if(!pcm) return null;
+  const P=PCM[r.uid], sr=P.sr;
+  const s=useFinal?r.final_start:r.manual_start, e=useFinal?r.final_end:r.manual_end;
+  let a=clamp(Math.round(s*sr),0,pcm.length), b=clamp(Math.round(e*sr),a+1,pcm.length);
+  return encodeWav(pcm.subarray(a,b), sr);
+}
+function downloadBlob(name, blob){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},600);
+}
+function downloadClip(){
+  const r=RECORDS[cur], blob=sliceBlob(r,true);
+  if(!blob){ alert("该条没有内嵌 PCM"); return; }
+  downloadBlob(`${r.key}_${r.utterance_id}_${fmt(r.final_start)}-${fmt(r.final_end)}.wav`, blob);
+}
+function downloadAllConfirmed(){
+  const list=RECORDS.filter(r=>r.review_status==="confirmed");
+  if(!list.length){ alert("没有 confirmed 记录"); return; }
+  if(!confirm(`将逐个下载 ${list.length} 个 WAV，浏览器可能询问允许多文件下载。继续？`)) return;
+  let i=0;
+  (function go(){
+    if(i>=list.length) return;
+    const r=list[i++]; const blob=sliceBlob(r,true);
+    if(blob) downloadBlob(`${r.key}_${r.utterance_id}_${fmt(r.final_start)}-${fmt(r.final_end)}.wav`, blob);
+    setTimeout(go,400);
+  })();
+}
+// exports
+const FIELDS=["utterance_id","target_char","source","review_id","mfa_start","mfa_end",
+  "auto_start","auto_end","manual_start","manual_end","final_start","final_end","review_status","reviewer_note","updated_at","char_index","key"];
+function exportJSON(){
+  const out=RECORDS.map(r=>{const o={};FIELDS.forEach(f=>o[f]=r[f]);return o;});
+  downloadBlob("manual_boundaries.json", new Blob([JSON.stringify(out,null,2)],{type:"application/json;charset=utf-8"}));
+}
+function csvEsc(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(){
+  const lines=[FIELDS.join(",")];
+  RECORDS.forEach(r=>lines.push(FIELDS.map(f=>csvEsc(r[f])).join(",")));
+  downloadBlob("manual_boundaries.csv", new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"}));
+}
+// init
+loadState();
+document.querySelector('.filters button[data-f="all"]').classList.add("active");
+const first=visible()[0]; if(first) cur=first.i;
+selectRecord(cur);
+window.addEventListener("resize",()=>{ renderBase(); });
+</script>
+</body>
+</html>

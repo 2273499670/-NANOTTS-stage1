@@ -1,0 +1,5 @@
+﻿split,utterances,hours,phones,zero,mean_speech_coverage,mean_timeline_union_coverage,mean_gap_sec,mean_overlap_sec,word_seq_mismatch_utts,phone_seq_mismatch_utts,issues
+seenval,39,0.037,1225,0,0.9069,1.0,0.0,0.0,0,0,{}
+test,98,0.081,2779,0,0.9355,1.0,0.0,0.0,0,0,{}
+train,771,0.683,23082,0,0.9267,1.0,0.0,0.0,0,0,{}
+val,92,0.069,2334,0,0.9487,1.0,0.0,0.0,0,0,{}

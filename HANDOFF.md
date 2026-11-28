@@ -32,8 +32,9 @@ to **AISHELL-3 actual corpus pinyin + pinyin-mode MFA**:
 ### M4-P1 result (1,000 utterances)
 
 - 200 base + 800 stratified; **218 speakers**, ~0.87 h.
-- Pinyin token coverage: **1722/1920 distinct**, **99.148% of token occurrences**.
-  `pou1` and `shei3` are covered.
+- Pinyin token coverage: **1722/1920 distinct (89.69%)** and
+  **99.1477% of token occurrences** (two different metrics). `pou1` and `shei3`
+  are covered.
 - Lexicon validation: **0 OOV, 0 invalid phones, 0 tone mismatches, 0 initial mismatches**.
   - manual additions: `pou1 -> pʰ ow˥`, `shei3 -> ʂ ej˨˩˦`
   - corrected initial errors: `sha4`, `sa3`, `chuai1`
@@ -41,12 +42,34 @@ to **AISHELL-3 actual corpus pinyin + pinyin-mode MFA**:
     but are covered by the generated lexicon (listed in
     `data/mfa/m4_p1/lexicon/official_vs_ours.csv`).
 - Alignment: **1000/1000**, 0 OOV, 0 issues, 0 zero-duration phones,
-  mean speech coverage 0.9288, timeline coverage 1.0.
+  mean speech coverage **0.928826**.
+  - timeline **union** coverage **1.0**, total gap **0.0 s**, total overlap **0.0 s**
+  - strict word-label sequence mismatches: **0**
+  - strict per-word phone-sequence mismatches: **0**
 - F0 flags: 12,191 syllables analysed; these are **review flags only** (the
   heuristic is weak on short nuclei/tone sandhi). No pinyin was modified.
 - Manual boundary reference: a 100-sentence workbench is prepared, but the
   **human reference boundaries are still pending**. The interim automatic
   valley proxy vs MFA is 13.53 ms mean start error / 34.44 ms mean end error.
+
+## M4-P1 acceptance fixes (branch `m4p1-acceptance-fixes`)
+
+1. Added `integrity/execution_manifest.json`: hashes of **22 execution scripts**
+   and **38 artifacts**, plus 1,000 lab / 1,000 TextGrid aggregates. The original
+   baseline freeze is unchanged.
+2. Replaced sum-of-durations timeline coverage with **interval-union coverage**
+   plus explicit gap/overlap/edge-uncovered metrics (still 1.0, 0 gap, 0 overlap).
+3. Added **strict word sequence** and **strict per-word phone sequence** checks
+   against the `.lab` tokens and the lexicon (both 0 mismatches).
+4. Fixed `select_1000.py` tone stratification (real primary-tone picker). The
+   committed 1,000 set was **not re-selected** because that would require
+   re-alignment; its actual primary-tone distribution is audited in
+   `selection/tone_stratification_audit.md` (tone4 491, tone2 211, tone1 201,
+   tone3 88, tone5 9 — unbalanced, as expected from the pre-fix quota).
+5. Added `manual_workbench/template.html`; `build_manual_100.py` no longer depends
+   on a temp file. Audio remains local/omitted.
+6. Unified `PIPELINE_STATUS.md` and this HANDOFF (pou1/shei3 fixed; M4-P1 complete
+   pending human boundary acceptance).
 
 Full 88,030 alignment, official duration, training and model changes have
 **not** been run.
@@ -55,14 +78,16 @@ Full 88,030 alignment, official duration, training and model changes have
 
 | Topic | File |
 |---|---|
-| Pipeline status / deprecated items | `data/reports/PIPELINE_STATUS.md` |
+| Pipeline status / stage table | `data/reports/PIPELINE_STATUS.md` |
 | M4-P1 main report | `data/mfa/m4_p1/reports/m4_p1_report.md` |
+| Execution manifest (all scripts) | `data/mfa/m4_p1/integrity/execution_manifest.json` |
 | Dictionary coverage | `data/mfa/m4_p1/reports/dictionary_coverage_report.md` |
 | Phone/mapping differences | `data/mfa/m4_p1/reports/phone_diff_report.md` |
 | Quality by speaker/accent | `data/mfa/m4_p1/reports/quality_by_speaker_accent.md` |
 | F0 review flags | `data/mfa/m4_p1/reports/f0_anomaly_report.md` |
 | Manual boundary status | `data/mfa/m4_p1/reports/manual_boundary_error_report.md` |
 | Data integrity / hashes | `data/mfa/m4_p1/reports/data_integrity_report.md` |
+| Tone stratification audit | `data/mfa/m4_p1/selection/tone_stratification_audit.md` |
 | Accent audit (original corpus) | `data/reports/accent_audit/accent_audit_report.md` |
 | Full pinyin->IPA lexicon | `data/mfa/m4_p1/lexicon/corpus_pinyin_ipa.dict` |
 | Selection (1,000) | `data/mfa/m4_p1/selection/selection_1000.json` |

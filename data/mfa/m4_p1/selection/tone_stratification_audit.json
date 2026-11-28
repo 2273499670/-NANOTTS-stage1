@@ -1,0 +1,65 @@
+{
+  "note": "The committed selection_1000.json was generated before the select_1000.py tone-stratification fix. This audit reports the actual tone distribution of the existing set; no re-selection was performed.",
+  "utterances": 1000,
+  "corpus_tone_tokens": {
+    "3": 160859,
+    "1": 210317,
+    "4": 330936,
+    "2": 235098,
+    "5": 60787
+  },
+  "selected_tone_tokens": {
+    "4": 3947,
+    "1": 2505,
+    "2": 2847,
+    "3": 1992,
+    "5": 900
+  },
+  "selected_tone_token_share_pct": {
+    "1": 20.5479,
+    "2": 23.3533,
+    "3": 16.3399,
+    "4": 32.3763,
+    "5": 7.3825
+  },
+  "corpus_tone_token_share_pct": {
+    "1": 21.0739,
+    "2": 23.557,
+    "3": 16.1182,
+    "4": 33.16,
+    "5": 6.0909
+  },
+  "utterances_containing_tone": {
+    "4": 948,
+    "1": 882,
+    "2": 923,
+    "3": 892,
+    "5": 602
+  },
+  "primary_tone_distribution": {
+    "4": 491,
+    "2": 211,
+    "3": 88,
+    "1": 201,
+    "5": 9
+  },
+  "primary_tone_by_accent": {
+    "north": {
+      "4": 348,
+      "2": 167,
+      "3": 61,
+      "1": 143,
+      "5": 6
+    },
+    "south": {
+      "3": 27,
+      "4": 134,
+      "1": 58,
+      "2": 44,
+      "5": 3
+    },
+    "others": {
+      "4": 9
+    }
+  }
+}

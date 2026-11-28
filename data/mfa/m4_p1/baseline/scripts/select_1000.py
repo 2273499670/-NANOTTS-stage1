@@ -1,6 +1,11 @@
 import io, os, json, re, random
 from collections import Counter
 
+# NOTE: the committed data/mfa/m4_p1/selection/selection_1000.json was generated
+# before the tone-stratified fix below. Re-running this script would produce a
+# different 1,000-utterance set and would require re-alignment. Do not re-run it
+# for M4-P1 acceptance; the fixed logic is for future selections.
+
 ROOT = r"C:\Users\61522\RiderProjects\NANO_TTS"
 RAW = os.path.join(ROOT, "data", "raw")
 MAN = os.path.join(ROOT, "data", "processed", "manifest_norm.jsonl")
@@ -104,6 +109,22 @@ def pick(pred, n, why):
         if add(uid, why): k += 1
     return k
 
+def primary_tone(f):
+    c = Counter(t[-1] for t in f["tokens"] if t and t[-1].isdigit())
+    if not c: return None
+    return c.most_common(1)[0][0]
+
+def pick_tone(n):
+    # Real tone stratification: group by the dominant tone of the utterance and
+    # pick evenly across tones 1-5, instead of "any utterance with tokens".
+    per = max(1, n // 5)
+    left = n
+    for tone in "12345":
+        k = pick(lambda f, t=tone: primary_tone(f) == t, per, f"tone_{tone}")
+        left -= k
+    if left > 0:
+        pick(lambda f: True, left, "tone_fill")
+
 for why, n, pred in [
     ("erhua", 40, lambda f: f["erhua"]),
     ("neutral", 40, lambda f: f["neutral"]),
@@ -111,10 +132,11 @@ for why, n, pred in [
     ("nonstd", 40, lambda f: f["nonstd"] > 0),
     ("high_accent", 15, lambda f: f["speaker"] in high),
     ("rare_token", 15, lambda f: len(f["rare"]) > 0),
-    ("tone_diverse", 10, lambda f: len(f["tokens"]) and True),
 ]:
     k = pick(pred, n, why)
     print(why, k, "total", len(chosen))
+
+pick_tone(10)
 
 # fill to 1000
 pool = [r["id"] for r in rows if r["id"] not in cs]
