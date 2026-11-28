@@ -48,33 +48,47 @@ def audit(cfg_path):
     if text_by_set["seenval"] & text_by_set["unseen_text"]:
         issues.append("normalized text leakage: seenval vs unseen_text")
 
-    train_ids = {
-        uid for uid, name in split.get("utterance", {}).items()
-        if name in data.get("train_sets", ["train"])
-    }
-    missing_alignments = sorted(train_ids - set(alignments))
-    if data.get("require_alignment", True) and missing_alignments:
-        issues.append(f"{len(missing_alignments)} train utterances lack MFA duration records: {missing_alignments[:10]}")
+    pinyin_missing_ids = [
+        row["id"] for row in manifest if not row.get("pinyin_tokens")
+    ]
+    if data.get("require_corpus_pinyin", True) and pinyin_missing_ids:
+        issues.append(f"{len(pinyin_missing_ids)} manifest rows lack actual corpus pinyin: {pinyin_missing_ids[:10]}")
 
-    bad_duration = []
-    for uid in train_ids & set(alignments):
+    required_sets = set(data.get("train_sets", ["train"])) | set(data.get("validation_sets", ["seenval"]))
+    required_ids = {
+        uid for uid, name in split.get("utterance", {}).items() if name in required_sets
+    }
+    missing_alignments = sorted(required_ids - set(alignments))
+    if data.get("require_alignment", True) and missing_alignments:
+        issues.append(
+            f"{len(missing_alignments)} train/seenval utterances lack MFA duration records: "
+            f"{missing_alignments[:10]}"
+        )
+
+    bad_duration, wrong_source = [], []
+    for uid in required_ids & set(alignments):
         row = alignments[uid]
         phones = row.get("phones", [])
         total = sum(int(phone.get("frames", 0)) for phone in phones)
         if not phones or total != int(row.get("mel_frames", -1)) or any(int(phone.get("frames", 0)) <= 0 for phone in phones):
             bad_duration.append(uid)
+        if row.get("source") != "MFA_TextGrid":
+            wrong_source.append(uid)
     if bad_duration:
         issues.append(f"{len(bad_duration)} alignments have invalid phone durations: {bad_duration[:10]}")
+    if wrong_source:
+        issues.append(f"{len(wrong_source)} alignment records lack MFA_TextGrid provenance: {wrong_source[:10]}")
 
     summary = {
         "manifest_utterances": len(manifest),
         "manifest_speakers": len({row.get("speaker") for row in manifest}),
-        "pinyin_missing_utterances": sum(not row.get("pinyin_tokens") for row in manifest),
+        "pinyin_missing_utterances": len(pinyin_missing_ids),
         "speaker_counts": {"train": len(train_speakers), "val": len(val_speakers), "test": len(test_speakers)},
         "utterance_counts": dict(Counter(split.get("utterance", {}).values())),
         "alignment_records": len(alignments),
-        "train_alignment_missing": len(missing_alignments),
-        "train_alignment_invalid": len(bad_duration),
+        "required_train_seenval_alignment_missing": len(missing_alignments),
+        "required_alignment_invalid": len(bad_duration),
+        "required_alignment_wrong_source": len(wrong_source),
         "issues": issues,
     }
     return summary

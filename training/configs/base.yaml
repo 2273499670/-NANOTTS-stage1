@@ -49,6 +49,7 @@ data:
   alignment: mfa
   alignment_manifest: data/alignment.jsonl
   require_alignment: true
+  require_corpus_pinyin: true
   remove_clipped: true
   preserve_internal_silence: true
   speaker_disjoint_test: true

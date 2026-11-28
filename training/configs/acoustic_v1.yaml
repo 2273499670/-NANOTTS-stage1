@@ -31,6 +31,7 @@ data:
   alignment: mfa
   alignment_manifest: data/alignment.jsonl
   require_alignment: true
+  require_corpus_pinyin: true
   train_sets: [train]
   validation_sets: [seenval]
   length_bucketing: true
