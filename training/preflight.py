@@ -16,7 +16,8 @@ def audit(cfg_path):
     cfg = load_config(cfg_path)
     data = cfg["data"]
     manifest = _jsonl(data["manifest"])
-    split = json.load(open(data["split"], "r", encoding="utf-8-sig"))
+    with open(data["split"], "r", encoding="utf-8-sig") as stream:
+        split = json.load(stream)
     alignments = {row["id"]: row for row in _jsonl(data["alignment_manifest"])}
     manifest_by_id = {row["id"]: row for row in manifest}
     issues = []
@@ -48,21 +49,26 @@ def audit(cfg_path):
     if text_by_set["seenval"] & text_by_set["unseen_text"]:
         issues.append("normalized text leakage: seenval vs unseen_text")
 
-    pinyin_missing_ids = [
-        row["id"] for row in manifest if not row.get("pinyin_tokens")
-    ]
+    pinyin_missing_ids = [row["id"] for row in manifest if not row.get("pinyin_tokens")]
     if data.get("require_corpus_pinyin", True) and pinyin_missing_ids:
-        issues.append(f"{len(pinyin_missing_ids)} manifest rows lack actual corpus pinyin: {pinyin_missing_ids[:10]}")
+        issues.append(
+            f"{len(pinyin_missing_ids)} manifest rows lack actual corpus pinyin: "
+            f"{pinyin_missing_ids[:10]}"
+        )
 
-    required_sets = set(data.get("train_sets", ["train"])) | set(data.get("validation_sets", ["seenval"]))
+    required_sets = (
+        set(data.get("train_sets", ["train"]))
+        | set(data.get("validation_sets", ["seenval"]))
+        | {data.get("unseen_text_set", "unseen_text")}
+    )
     required_ids = {
         uid for uid, name in split.get("utterance", {}).items() if name in required_sets
     }
     missing_alignments = sorted(required_ids - set(alignments))
     if data.get("require_alignment", True) and missing_alignments:
         issues.append(
-            f"{len(missing_alignments)} train/seenval utterances lack MFA duration records: "
-            f"{missing_alignments[:10]}"
+            f"{len(missing_alignments)} train/seenval/unseen-text utterances lack MFA "
+            f"duration records: {missing_alignments[:10]}"
         )
 
     bad_duration, wrong_source = [], []
@@ -70,7 +76,9 @@ def audit(cfg_path):
         row = alignments[uid]
         phones = row.get("phones", [])
         total = sum(int(phone.get("frames", 0)) for phone in phones)
-        if not phones or total != int(row.get("mel_frames", -1)) or any(int(phone.get("frames", 0)) <= 0 for phone in phones):
+        if not phones or total != int(row.get("mel_frames", -1)) or any(
+            int(phone.get("frames", 0)) <= 0 for phone in phones
+        ):
             bad_duration.append(uid)
         if row.get("source") != "MFA_TextGrid":
             wrong_source.append(uid)
@@ -79,19 +87,20 @@ def audit(cfg_path):
     if wrong_source:
         issues.append(f"{len(wrong_source)} alignment records lack MFA_TextGrid provenance: {wrong_source[:10]}")
 
-    summary = {
+    return {
         "manifest_utterances": len(manifest),
         "manifest_speakers": len({row.get("speaker") for row in manifest}),
         "pinyin_missing_utterances": len(pinyin_missing_ids),
-        "speaker_counts": {"train": len(train_speakers), "val": len(val_speakers), "test": len(test_speakers)},
+        "speaker_counts": {
+            "train": len(train_speakers), "val": len(val_speakers), "test": len(test_speakers)
+        },
         "utterance_counts": dict(Counter(split.get("utterance", {}).values())),
         "alignment_records": len(alignments),
-        "required_train_seenval_alignment_missing": len(missing_alignments),
+        "required_alignment_missing": len(missing_alignments),
         "required_alignment_invalid": len(bad_duration),
         "required_alignment_wrong_source": len(wrong_source),
         "issues": issues,
     }
-    return summary
 
 
 def main():
