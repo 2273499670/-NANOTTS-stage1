@@ -1,0 +1,1251 @@
+{
+  "version": "nanophone_v1",
+  "date": "2026-11-28",
+  "status": "design-only; not wired into training vocabulary",
+  "temporal": true,
+  "tone_policy": {
+    "representation": "tone digit fused into the nucleus token",
+    "digits": {
+      "1": "˥",
+      "2": "˧˥",
+      "3": "˨˩˦",
+      "4": "˥˩",
+      "5": "neutral / unmarked"
+    },
+    "separate_tone_token": false,
+    "note": "Tone is not a duration-bearing phone; MFA carries tone on the nucleus."
+  },
+  "erhua_policy": {
+    "representation": "coda token ɻ after the rhyme",
+    "example": "wanr2 -> w a2 n ɻ",
+    "separate_erhua_syllable": false
+  },
+  "silence_policy": {
+    "sil": "pause/silence",
+    "spn": "optional short pause",
+    "lexical": false
+  },
+  "unknown_policy": {
+    "token": "<unk>",
+    "drop_silently": false,
+    "must_fail_or_flag": true
+  },
+  "counts": {
+    "mfa_phones": 144,
+    "nanophone_units": 118,
+    "pilot_phones": 86,
+    "lexicon_tokens": 1920,
+    "lexicon_tokens_fully_mapped": 1920
+  },
+  "units": [
+    {
+      "token": "a5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "a",
+        "a˧",
+        "a˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "aj5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aj",
+        "aj˧",
+        "aj˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "aj1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aj˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "aj4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aj˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "aj2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aj˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "aj3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aj˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "aw5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aw",
+        "aw˧",
+        "aw˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "aw1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aw˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "aw4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aw˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "aw2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aw˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "aw3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "aw˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "a1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "a˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "a4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "a˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "a2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "a˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "a3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "a˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "e5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "e",
+        "e˧",
+        "e˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ej5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ej",
+        "ej˧",
+        "ej˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ej1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ej˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ej4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ej˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ej2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ej˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ej3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ej˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "e1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "e˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "e4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "e˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "e2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "e˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "e3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "e˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "f",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "f"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "i5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "i",
+        "i˧",
+        "i˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "i1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "i˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "i4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "i˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "i2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "i˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "i3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "i˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "j",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "j"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "k",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "k"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "kʰ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "kʰ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "kʷ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "kʷ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "l",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "l"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "m",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "m"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "mʲ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "mʲ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "m̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "m̩",
+        "m̩˧"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "m̩1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "m̩˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "m̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "m̩˥˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "m̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "m̩˧˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "m̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "m̩˨˩˦"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "n",
+      "kind": "onset_or_coda",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "n"
+      ],
+      "pilot_seen": true,
+      "role_candidates": [
+        "onset",
+        "coda"
+      ]
+    },
+    {
+      "token": "n̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "n̩˥˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "n̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "n̩˧˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "n̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "n̩˨˩˦"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "o5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "o",
+        "o˧",
+        "o˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ow5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ow",
+        "ow˧",
+        "ow˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ow1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ow˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ow4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ow˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ow2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ow˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ow3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ow˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "o1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "o˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "o4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "o˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "o2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "o˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "o3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "o˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "p",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "p"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "pʰ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "pʰ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "pʲ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "pʲ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "pʷ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "pʷ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "s",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "s"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "t",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "t"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ts",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ts"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "tsʰ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "tsʰ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "tɕ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "tɕ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "tɕʰ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "tɕʰ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "tɕʷ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "tɕʷ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "tʰ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "tʰ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "tʲ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "tʲ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "tʷ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "tʷ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "u5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "u",
+        "u˧",
+        "u˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "u1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "u˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "u4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "u˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "u2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "u˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "u3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "u˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "w",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "w"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "x",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "x"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "xʷ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "xʷ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "y5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "y",
+        "y˧",
+        "y˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "y1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "y˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "y4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "y˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "y2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "y˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "y3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "y˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "z̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "z̩",
+        "z̩˧",
+        "z̩˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "z̩1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "z̩˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "z̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "z̩˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "z̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "z̩˧˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "z̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "z̩˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ŋ",
+      "kind": "coda",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ŋ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ŋ̍5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ŋ̍"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ŋ̍4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ŋ̍˥˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ŋ̍2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ŋ̍˧˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ŋ̍3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ŋ̍˨˩˦"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ɕ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ɕ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ɕʷ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ɕʷ"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ə5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ə",
+        "ə˧",
+        "ə˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ə1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ə˥"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ə4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ə˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ə2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ə˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ə3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ə˨˩˦"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ɥ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ɥ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ɲ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ɲ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ɻ",
+      "kind": "coda",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ɻ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʂ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʂ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʈʂ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʈʂ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʈʂʰ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʈʂʰ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʎ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʎ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʐ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʐ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʐ̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʐ̩",
+        "ʐ̩˧",
+        "ʐ̩˩"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "ʐ̩1",
+      "kind": "nucleus",
+      "tone": 1,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʐ̩˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʐ̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʐ̩˥˩"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʐ̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʐ̩˧˥"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʐ̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʐ̩˨˩˦"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "ʔ",
+      "kind": "onset",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "ʔ"
+      ],
+      "pilot_seen": true
+    },
+    {
+      "token": "sil",
+      "kind": "silence",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "sil"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "spn",
+      "kind": "silence",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [
+        "spn"
+      ],
+      "pilot_seen": false
+    },
+    {
+      "token": "<unk>",
+      "kind": "unknown",
+      "tone": null,
+      "temporal": true,
+      "source_mfa_phones": [],
+      "pilot_seen": false
+    }
+  ]
+}
