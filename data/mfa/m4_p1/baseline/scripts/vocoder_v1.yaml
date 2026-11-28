@@ -1,0 +1,21 @@
+defaults: base.yaml
+
+experiment:
+  name: NANOTTS_Base_0.1_vocoder
+  stage: vocoder
+
+model:
+  vocoder_channels: 256
+
+training:
+  precision: fp16
+  batch_size: 8
+  gradient_accumulation: 2
+  gradient_clip: 1.0
+  max_steps: 200000
+
+data:
+  manifest: data/processed/manifest_norm.jsonl
+  split: data/splits/stage1_split.json
+  train_sets: [train]
+  length_bucketing: false

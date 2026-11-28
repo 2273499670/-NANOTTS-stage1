@@ -1,0 +1,12 @@
+{
+  "aligned": 200,
+  "total": 200,
+  "issues": {
+    "low_coverage": 1
+  },
+  "mean_phones": 24.91,
+  "zero_total": 0,
+  "max_phone": 0.52,
+  "mean_coverage": 0.9229,
+  "mean_timeline_coverage": 1.0
+}

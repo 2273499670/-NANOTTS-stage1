@@ -1,0 +1,9 @@
+defaults: acoustic_v1.yaml
+
+experiment:
+  name: NANOTTS_Base_0.1_acoustic_accentA
+
+data:
+  manifest: data/processed/manifest_stage1A.jsonl
+  split: data/splits/stage1_split_accentA.json
+  train_sets: [train]

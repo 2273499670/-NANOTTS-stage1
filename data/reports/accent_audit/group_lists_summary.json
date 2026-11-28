@@ -1,0 +1,52 @@
+{
+  "groups": {
+    "north_high": {
+      "speakers": 1,
+      "hours": 0.148
+    },
+    "north_low": {
+      "speakers": 133,
+      "hours": 41.142
+    },
+    "north_mid": {
+      "speakers": 31,
+      "hours": 10.65
+    },
+    "others_low": {
+      "speakers": 1,
+      "hours": 0.315
+    },
+    "others_mid": {
+      "speakers": 1,
+      "hours": 0.43
+    },
+    "south_high": {
+      "speakers": 19,
+      "hours": 6.521
+    },
+    "south_low": {
+      "speakers": 11,
+      "hours": 3.485
+    },
+    "south_mid": {
+      "speakers": 21,
+      "hours": 6.842
+    }
+  },
+  "core_standard": {
+    "speakers": 110,
+    "hours": 35.045
+  },
+  "core_plus_mid": {
+    "speakers": 198,
+    "hours": 62.865
+  },
+  "high_accent": {
+    "speakers": 20,
+    "hours": 6.669
+  },
+  "tone_outlier": {
+    "speakers": 55,
+    "hours": 15.893
+  }
+}

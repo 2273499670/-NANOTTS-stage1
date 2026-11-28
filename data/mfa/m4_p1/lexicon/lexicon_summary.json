@@ -1,0 +1,493 @@
+{
+  "distinct_tokens": 1920,
+  "total_occurrences": 997997,
+  "by_status": {
+    "match": 1674,
+    "missing_official": 244,
+    "manual_added": 2
+  },
+  "oov_count": 0,
+  "invalid_phone_tokens": 0,
+  "tone_mismatch_tokens": 0,
+  "initial_mismatch_tokens": 0,
+  "official_missing_tokens": 244,
+  "fixed_initial_tokens": 3,
+  "fixed_initial_examples": {
+    "sha4": {
+      "old": "ɕ a˥˩",
+      "new": "ʂ a˥˩"
+    },
+    "sa3": {
+      "old": "ɕ e˨˩˦ n",
+      "new": "s a˨˩˦"
+    },
+    "chuai1": {
+      "old": "ʈʂ w ej˥",
+      "new": "ʈʂʰ w aj˥"
+    }
+  },
+  "pou1": {
+    "token": "pou1",
+    "count": 6,
+    "tone": "1",
+    "official_units": "p ou1",
+    "our_ipa": "pʰ ow˥",
+    "our_source": "manual",
+    "tone_ok": "Y",
+    "phones_valid": "Y",
+    "status": "manual_added"
+  },
+  "shei3": {
+    "token": "shei3",
+    "count": 2,
+    "tone": "3",
+    "official_units": "sh ei3",
+    "our_ipa": "ʂ ej˨˩˦",
+    "our_source": "manual",
+    "tone_ok": "Y",
+    "phones_valid": "Y",
+    "status": "manual_added"
+  },
+  "top_issues": [
+    {
+      "token": "dianr3",
+      "count": 401,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "t j e˨˩˦ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "hair2",
+      "count": 109,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "x aj˧˥ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "dianr2",
+      "count": 105,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "t j e˧˥ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "ger1",
+      "count": 102,
+      "tone": "1",
+      "official_units": "",
+      "our_ipa": "k o˥ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "nar3",
+      "count": 97,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "n a˨˩˦ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "kuair4",
+      "count": 82,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "kʰ w aj˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "wanr2",
+      "count": 57,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "w a˧˥ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "shir4",
+      "count": 55,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "ʂ ʐ̩˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "zher4",
+      "count": 51,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "ʈʂ o˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "nar4",
+      "count": 39,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "n a˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "mei5",
+      "count": 32,
+      "tone": "5",
+      "official_units": "",
+      "our_ipa": "m ej",
+      "our_source": "base_fallback",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "menr2",
+      "count": 31,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "m ə˧˥ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "you5",
+      "count": 24,
+      "tone": "5",
+      "official_units": "",
+      "our_ipa": "j ow",
+      "our_source": "base_fallback",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "haor4",
+      "count": 22,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "x aw˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "guanr3",
+      "count": 22,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "k w a˨˩˦ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "pair2",
+      "count": 17,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "pʰ aj˧˥ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "weir4",
+      "count": 17,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "w ej˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "huir3",
+      "count": 16,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "xʷ ej˨˩˦ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "yuanr2",
+      "count": 15,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "ɥ e˧˥ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "jianr4",
+      "count": 15,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "tɕ e˥˩ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "banr4",
+      "count": 14,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "p a˥˩ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "huir4",
+      "count": 12,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "xʷ ej˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "tiaor2",
+      "count": 12,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "tʰ j aw˧˥ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "huor3",
+      "count": 11,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "xʷ o˨˩˦ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "fenr4",
+      "count": 11,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "f ə˥˩ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "quanr4",
+      "count": 11,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "tɕʷ e˥˩ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "mingr2",
+      "count": 10,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "mʲ i˧˥ ŋ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "ger2",
+      "count": 10,
+      "tone": "2",
+      "official_units": "",
+      "our_ipa": "k o˧˥ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "bianr1",
+      "count": 10,
+      "tone": "1",
+      "official_units": "",
+      "our_ipa": "p j e˥ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "yong5",
+      "count": 9,
+      "tone": "5",
+      "official_units": "",
+      "our_ipa": "j u ŋ",
+      "our_source": "base_fallback",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "lir4",
+      "count": 9,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "ʎ i˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "guanr4",
+      "count": 9,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "k w a˥˩ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "benr3",
+      "count": 9,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "p ə˨˩˦ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "quanr1",
+      "count": 8,
+      "tone": "1",
+      "official_units": "",
+      "our_ipa": "tɕʷ e˥ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "nvr3",
+      "count": 8,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "ɲ y˨˩˦ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "pianr4",
+      "count": 8,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "pʰ j e˥˩ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "banr1",
+      "count": 8,
+      "tone": "1",
+      "official_units": "",
+      "our_ipa": "p a˥ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "yuer4",
+      "count": 8,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "ɥ e˥˩ ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "banr3",
+      "count": 7,
+      "tone": "3",
+      "official_units": "",
+      "our_ipa": "p a˨˩˦ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    },
+    {
+      "token": "mianr4",
+      "count": 7,
+      "tone": "4",
+      "official_units": "",
+      "our_ipa": "m j e˥˩ n ɻ",
+      "our_source": "other",
+      "tone_ok": "Y",
+      "phones_valid": "Y",
+      "status": "missing_official"
+    }
+  ]
+}

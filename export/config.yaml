@@ -1,0 +1,7 @@
+acoustic_checkpoint: checkpoints/acoustic_v1.pt
+vocoder_checkpoint: checkpoints/vocoder_v1.pt
+out_dir: export/onnx
+sample_rate: 24000
+hop_length: 256
+n_mels: 80
+opset: 17

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# IDE
+.idea/
+.vs/
+
+# Raw data / audio / large intermediate artifacts (not part of this repo)
+data/raw/
+data/processed/wavs/
+data/processed/*.jsonl
+data/mfa/**/corpus/
+data/mfa/**/aligned/
+data/mfa/**/audio/
+data/mfa/**/waveform_data.js
+data/mfa/**/manual_slices/
+data/mfa/m3_human_review/
+data/reports/accent_audit/utterance_flags.jsonl
+data/reports/accent_audit/nonstandard_readings.csv
+
+# Checkpoints / exports
+checkpoints/*
+!checkpoints/.gitkeep
+export/onnx/*.onnx
+export/onnx/*.onnx.data
+export/validation/*
+!export/validation/.gitkeep
+
+# Audio / model binaries
+*.wav
+*.flac
+*.npy
+*.pt
+*.pth
+*.onnx
+
+# .NET build output
+bin/
+obj/

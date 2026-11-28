@@ -1,0 +1,10 @@
+{
+  "n": 100,
+  "start_abs_ms_mean": 13.53,
+  "start_abs_ms_p50": 0.0,
+  "start_abs_ms_p90": 47.5,
+  "end_abs_ms_mean": 34.44,
+  "end_abs_ms_p50": 16.0,
+  "end_abs_ms_p90": 92.8,
+  "human_reference_status": "PENDING — use manual_workbench/index.html to adjust 100 boundaries and export manual_boundaries.json"
+}

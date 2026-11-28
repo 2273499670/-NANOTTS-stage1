@@ -1,0 +1,49 @@
+# NANOTTS Base 0.1 - Stage-1 canonical configuration.
+experiment:
+  name: NANOTTS_Base_0.1
+  stage: acoustic
+  seed: 2026
+
+audio:
+  sample_rate: 24000
+  n_fft: 1024
+  win_length: 1024
+  hop_length: 256
+  n_mels: 80
+  fmin: 0
+  fmax: 12000
+  fps: 93.75
+
+model:
+  hidden_dim: 256
+  encoder_layers: 4
+  decoder_layers: 4
+  spk_dim: 256
+  prosody_hidden: 256
+  vocoder_channels: 256
+  speaker_embedding: true
+  duration_predictor: true
+  pitch_predictor: true
+  energy_predictor: true
+
+training:
+  device: cuda
+  precision: fp16
+  optimizer: adamw
+  lr: 0.0002
+  batch_size: 8
+  gradient_accumulation: 2
+  gradient_clip: 1.0
+  num_workers: 4
+  max_steps: 30000
+  validation_interval: 1000
+  checkpoint_interval: 2000
+  log_every: 50
+
+data:
+  manifest: data/manifest.jsonl
+  alignment: mfa
+  remove_clipped: true
+  preserve_internal_silence: true
+  speaker_disjoint_test: true
+  length_bucketing: true

@@ -1,0 +1,102 @@
+{
+  "data/raw/train/content.txt": {
+    "sha256": "b0a901f663be12036cdc22de1ff3db26e02283c8ecba82399c179fd17b2c0bc1",
+    "bytes": 7729261
+  },
+  "data/raw/test/content.txt": {
+    "sha256": "26187c611df08e7274afb1b0019c0688f1b15a80c17b9e85bf83d8dc3b1f937e",
+    "bytes": 2764898
+  },
+  "data/raw/spk-info.txt": {
+    "sha256": "86148f95beab318ad9d08bf945b1d56ffba8c97b09137ae784cc62b0cd6539ef",
+    "bytes": 5029
+  },
+  "data/raw/phone_set.txt": {
+    "sha256": "796cf2727160faa153eb49f7c1e396703614a4ab75fb1b56781bf19697b27cb7",
+    "bytes": 32192
+  },
+  "data/processed/manifest_norm.jsonl": {
+    "sha256": "e1fbc89a22ff80c00b3e9b210f6cd61aafaeafde024bafe560544c827c5fdb04",
+    "bytes": 32088271
+  },
+  "data/splits/stage1_split.json": {
+    "sha256": "7300bdf43dac31a1973a9754f9d4d08d88a9e806838097db946c2d651189371f",
+    "bytes": 2934064
+  },
+  "data/mfa/mandarin_china_mfa.dict": {
+    "sha256": "0881d4e338e26509d022992cb5b897ead24a176448f534481238cb3a7fe949f0",
+    "bytes": 4076905
+  },
+  "data/mfa/pinyin_lexicon/corpus_pinyin_ipa.dict": {
+    "sha256": "8dd0fe7b6bc7b1a100bbe8a3d5ecae4e91fd39969244fa7e0b9f51df5de03d40",
+    "bytes": 33053
+  },
+  "data/mfa/pinyin_lexicon/coverage.csv": {
+    "sha256": "1b114604b678c469406069160fe6005c28684a64dd70b906bd5a8e42991b5a45",
+    "bytes": 57345
+  },
+  "data/mfa/pinyin_lexicon/coverage_summary.json": {
+    "sha256": "536a8efc55c73613e0a271cafdc23b5bbb779217245f9c2ff9ed1aeaa4dcafd4",
+    "bytes": 811
+  },
+  "data/mfa/pinyin_lexicon/coverage_report.md": {
+    "sha256": "32008dae601a775554561d269b86618f702485d02963fe7a5fc50a59e4489fee",
+    "bytes": 1103
+  },
+  "data/mfa/pinyin_pilot_200/report.json": {
+    "sha256": "e4c16ce97c4526ac5a88e17082fa29dc415bc6a274ced64a4cc4aa12ce0a03a4",
+    "bytes": 212
+  },
+  "data/mfa/pinyin_pilot_200/report.md": {
+    "sha256": "07adf0c01c21c32b5c0b789391ff938492d467c377e0eab6322045ab9872065f",
+    "bytes": 1046
+  },
+  "data/mfa/m3_analysis/m3_selection.json": {
+    "sha256": "0cedfab83ac6401310ee29d5b97ff7d51d52a0cd93d48540c40bfbc40a99589d",
+    "bytes": 271703
+  },
+  "data/mfa/m4_p1/baseline/scripts/acoustic_v1.yaml": {
+    "sha256": "ad94d89662dfab9ef2eb39dbd3435a67d8a41457827e01ec22b5227dab57ae48",
+    "bytes": 498
+  },
+  "data/mfa/m4_p1/baseline/scripts/acoustic_v1A.yaml": {
+    "sha256": "96826f3b06b25a4e32eac4211879cbf60966574c7fe4478de88671760dcb8694",
+    "bytes": 217
+  },
+  "data/mfa/m4_p1/baseline/scripts/analyze_pinyin_200.py": {
+    "sha256": "c8f9f5b35ab9f634820a631957c1ed89fc15cc8ee5bf97ce327e23938f5a2fa8",
+    "bytes": 5346
+  },
+  "data/mfa/m4_p1/baseline/scripts/base.yaml": {
+    "sha256": "8cc2326b17aa5d8a13b7db40df7d48139cdadea1e0acc086c923795566fac46a",
+    "bytes": 897
+  },
+  "data/mfa/m4_p1/baseline/scripts/build_pinyin_200.py": {
+    "sha256": "bd1532d2913c1c59097c03e52b4a3de7c729e6c96dfc847e6d9508a94264000d",
+    "bytes": 2300
+  },
+  "data/mfa/m4_p1/baseline/scripts/build_pinyin_lexicon.py": {
+    "sha256": "5b3653b7e4eefa0b5e77432a14a33ea28b532d0d465635e12e00f661a914bcd2",
+    "bytes": 4781
+  },
+  "data/mfa/m4_p1/baseline/scripts/freeze_baseline.py": {
+    "sha256": "5fff1d7a12976f88fd5a9637c59e735058831783445197111b8505aa4fe40682",
+    "bytes": 3163
+  },
+  "data/mfa/m4_p1/baseline/scripts/pinyin_ipa.py": {
+    "sha256": "bcb4322db4474cfdb9da9b56f3e9fbdd5b5b8383d33457613685414a1c87ca51",
+    "bytes": 4381
+  },
+  "data/mfa/m4_p1/baseline/scripts/vocoder_v1.yaml": {
+    "sha256": "b8e2174e033e887adc5b08771d1db941651bf47bc1becefe81c45dca888adceb",
+    "bytes": 369
+  },
+  "data/mfa/m4_p1/baseline/scripts/vocoder_v1A.yaml": {
+    "sha256": "4dd580fc2b5f3020cdbe515487f5150d09307b95ae723ecfeb50ec9c92d8ccc7",
+    "bytes": 215
+  },
+  "_aggregate_textgrids_200": {
+    "sha256": "1439501e82016da11b4a8e11bdf953ce3c328d716dcd8fc623816450e53091bd",
+    "files": 200
+  }
+}

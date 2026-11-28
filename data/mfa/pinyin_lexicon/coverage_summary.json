@@ -1,0 +1,39 @@
+{
+  "distinct_corpus_syllables": 1920,
+  "total_tokens": 997997,
+  "by_source": {
+    "exact": 1109,
+    "base_fallback": 576,
+    "other": 233,
+    "missing": 2
+  },
+  "by_source_tokens": {
+    "exact": 975823,
+    "base_fallback": 19772,
+    "other": 2394,
+    "missing": 8
+  },
+  "coverage_exact_pct": 97.778,
+  "with_ipa": 1918,
+  "missing_syllables": 2,
+  "invalid_phone_syllables": 0,
+  "examples": {
+    "chu1": "ʈʂʰ u˥",
+    "chu2": "ʈʂʰ u˧˥",
+    "si4": "s z̩˥˩",
+    "e4": "ʔ o˥˩",
+    "ca2": "tsʰ a˧˥",
+    "sen3": "s ə˨˩˦ n",
+    "shen3": "ʂ ə˨˩˦ n",
+    "you2": "j ow˧˥",
+    "wo2": "w o˧˥",
+    "qi2": "tɕʰ i˧˥",
+    "le5": "l ə",
+    "de5": "t ə"
+  },
+  "top_missing": [
+    "pou1",
+    "shei3"
+  ],
+  "top_invalid": []
+}

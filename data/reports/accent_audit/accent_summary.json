@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "source": "AISHELL-3 content.txt vs pypinyin heteronyms",
+    "manifest": "C:\\Users\\61522\\RiderProjects\\NANO_TTS\\data\\processed\\manifest_norm.jsonl",
+    "speakers": 218,
+    "utterances": 88030,
+    "hours": 69.534
+  },
+  "overall": {
+    "utts": 88030,
+    "chars": 996171,
+    "nonstd": 49480,
+    "tone": 39383,
+    "seg": 10097,
+    "utts_nonstd": 34399,
+    "hours": 69.533583,
+    "rate": 0.04967
+  },
+  "by_accent": {
+    "south": {
+      "speakers": 51,
+      "utterances": 22331,
+      "hours": 16.848,
+      "chars": 244410,
+      "nonstd": 18628,
+      "rate": 0.076216,
+      "tone": 11503,
+      "segmental": 7125
+    },
+    "north": {
+      "speakers": 165,
+      "utterances": 64776,
+      "hours": 51.94,
+      "chars": 740470,
+      "nonstd": 30422,
+      "rate": 0.041085,
+      "tone": 27503,
+      "segmental": 2919
+    },
+    "others": {
+      "speakers": 2,
+      "utterances": 923,
+      "hours": 0.746,
+      "chars": 11291,
+      "nonstd": 430,
+      "rate": 0.038083,
+      "tone": 377,
+      "segmental": 53
+    }
+  },
+  "by_split": {
+    "test": {
+      "speakers": 20,
+      "utterances": 8807,
+      "hours": 6.621,
+      "chars": 97422,
+      "nonstd": 5440,
+      "rate": 0.05584,
+      "tone": 3935,
+      "segmental": 1505,
+      "tone_rate": 0.040391,
+      "seg_rate": 0.015448
+    },
+    "train": {
+      "speakers": 178,
+      "utterances": 67628,
+      "hours": 53.656,
+      "chars": 767959,
+      "nonstd": 36982,
+      "rate": 0.048156,
+      "tone": 30280,
+      "segmental": 6702,
+      "tone_rate": 0.039429,
+      "seg_rate": 0.008727
+    },
+    "seenval": {
+      "speakers": 178,
+      "utterances": 3558,
+      "hours": 2.825,
+      "chars": 40528,
+      "nonstd": 1960,
+      "rate": 0.048362,
+      "tone": 1593,
+      "segmental": 367,
+      "tone_rate": 0.039306,
+      "seg_rate": 0.009055
+    },
+    "val": {
+      "speakers": 20,
+      "utterances": 8037,
+      "hours": 6.433,
+      "chars": 90262,
+      "nonstd": 5098,
+      "rate": 0.05648,
+      "tone": 3575,
+      "segmental": 1523,
+      "tone_rate": 0.039607,
+      "seg_rate": 0.016873
+    }
+  },
+  "split_accent": {
+    "test": {
+      "south": 4670,
+      "north": 4137
+    },
+    "train": {
+      "south": 14802,
+      "north": 51949,
+      "others": 877
+    },
+    "seenval": {
+      "south": 777,
+      "north": 2735,
+      "others": 46
+    },
+    "val": {
+      "south": 2082,
+      "north": 5955
+    }
+  },
+  "tiers": {
+    "high": 20,
+    "mid": 53,
+    "low": 145
+  },
+  "groups": {
+    "south_high": {
+      "speakers": 19,
+      "hours": 6.521,
+      "chars": 88855,
+      "nonstd": 9751,
+      "tone": 4413,
+      "seg": 5338,
+      "rate": 0.109741,
+      "tone_rate": 0.049665,
+      "seg_rate": 0.060075
+    },
+    "south_mid": {
+      "speakers": 21,
+      "hours": 6.842,
+      "chars": 100657,
+      "nonstd": 6429,
+      "tone": 4812,
+      "seg": 1617,
+      "rate": 0.06387,
+      "tone_rate": 0.047806,
+      "seg_rate": 0.016064
+    },
+    "north_high": {
+      "speakers": 1,
+      "hours": 0.148,
+      "chars": 2579,
+      "nonstd": 196,
+      "tone": 101,
+      "seg": 95,
+      "rate": 0.075998,
+      "tone_rate": 0.039162,
+      "seg_rate": 0.036836
+    },
+    "north_mid": {
+      "speakers": 31,
+      "hours": 10.65,
+      "chars": 148890,
+      "nonstd": 7175,
+      "tone": 5771,
+      "seg": 1404,
+      "rate": 0.04819,
+      "tone_rate": 0.03876,
+      "seg_rate": 0.00943
+    },
+    "north_low": {
+      "speakers": 133,
+      "hours": 41.142,
+      "chars": 589001,
+      "nonstd": 23051,
+      "tone": 21631,
+      "seg": 1420,
+      "rate": 0.039136,
+      "tone_rate": 0.036725,
+      "seg_rate": 0.002411
+    },
+    "south_low": {
+      "speakers": 11,
+      "hours": 3.485,
+      "chars": 54898,
+      "nonstd": 2448,
+      "tone": 2278,
+      "seg": 170,
+      "rate": 0.044592,
+      "tone_rate": 0.041495,
+      "seg_rate": 0.003097
+    },
+    "others_mid": {
+      "speakers": 1,
+      "hours": 0.43,
+      "chars": 5709,
+      "nonstd": 233,
+      "tone": 186,
+      "seg": 47,
+      "rate": 0.040813,
+      "tone_rate": 0.03258,
+      "seg_rate": 0.008233
+    },
+    "others_low": {
+      "speakers": 1,
+      "hours": 0.315,
+      "chars": 5582,
+      "nonstd": 197,
+      "tone": 191,
+      "seg": 6,
+      "rate": 0.035292,
+      "tone_rate": 0.034217,
+      "seg_rate": 0.001075
+    }
+  },
+  "tone_high_speakers": 55,
+  "chu_all_occurrences": 4,
+  "chu_nonstandard_occurrences": 1,
+  "retention_speaker_thresholds": [
+    {
+      "threshold": 0.005,
+      "speakers_kept": 145,
+      "speakers_removed": 73,
+      "hours_kept": 44.942
+    },
+    {
+      "threshold": 0.01,
+      "speakers_kept": 177,
+      "speakers_removed": 41,
+      "hours_kept": 56.04
+    },
+    {
+      "threshold": 0.02,
+      "speakers_kept": 190,
+      "speakers_removed": 28,
+      "hours_kept": 60.078
+    },
+    {
+      "threshold": 0.03,
+      "speakers_kept": 198,
+      "speakers_removed": 20,
+      "hours_kept": 62.865
+    },
+    {
+      "threshold": 0.05,
+      "speakers_kept": 205,
+      "speakers_removed": 13,
+      "hours_kept": 65.225
+    }
+  ],
+  "retention_utterance_zero_nonstd": {
+    "utterances_kept": 53631,
+    "utterances_total": 88030,
+    "hours_kept": 40.215,
+    "hours_total": 69.534
+  },
+  "top_patterns": [
+    {
+      "char": "有",
+      "standard": "you3",
+      "corpus": "you2",
+      "kind": "tone",
+      "count": 2806
+    },
+    {
+      "char": "什",
+      "standard": "shen2",
+      "corpus": "shen3",
+      "kind": "tone",
+      "count": 1739
+    },
+    {
+      "char": "我",
+      "standard": "wo3",
+      "corpus": "wo2",
+      "kind": "tone",
+      "count": 1560
+    },
+    {
+      "char": "五",
+      "standard": "wu3",
+      "corpus": "wu2",
+      "kind": "tone",
+      "count": 1068
+    },
+    {
+      "char": "百",
+      "standard": "bai3",
+      "corpus": "bai2",
+      "kind": "tone",
+      "count": 1057
+    },
+    {
+      "char": "可",
+      "standard": "ke3",
+      "corpus": "ke2",
+      "kind": "tone",
+      "count": 939
+    },
+    {
+      "char": "九",
+      "standard": "jiu3",
+      "corpus": "jiu2",
+      "kind": "tone",
+      "count": 907
+    },
+    {
+      "char": "你",
+      "standard": "ni3",
+      "corpus": "ni2",
+      "kind": "tone",
+      "count": 785
+    },
+    {
+      "char": "点",
+      "standard": "dian3",
+      "corpus": "dian2",
+      "kind": "tone",
+      "count": 785
+    },
+    {
+      "char": "给",
+      "standard": "gei3",
+      "corpus": "gei2",
+      "kind": "tone",
+      "count": 781
+    },
+    {
+      "char": "影",
+      "standard": "ying3",
+      "corpus": "ying2",
+      "kind": "tone",
+      "count": 740
+    },
+    {
+      "char": "产",
+      "standard": "chan3",
+      "corpus": "chan2",
+      "kind": "tone",
+      "count": 715
+    },
+    {
+      "char": "保",
+      "standard": "bao3",
+      "corpus": "bao2",
+      "kind": "tone",
+      "count": 582
+    },
+    {
+      "char": "管",
+      "standard": "guan3",
+      "corpus": "guan2",
+      "kind": "tone",
+      "count": 580
+    },
+    {
+      "char": "所",
+      "standard": "suo3",
+      "corpus": "suo2",
+      "kind": "tone",
+      "count": 571
+    },
+    {
+      "char": "也",
+      "standard": "ye3",
+      "corpus": "ye2",
+      "kind": "tone",
+      "count": 515
+    },
+    {
+      "char": "小",
+      "standard": "xiao3",
+      "corpus": "xiao2",
+      "kind": "tone",
+      "count": 467
+    },
+    {
+      "char": "女",
+      "standard": "nv3",
+      "corpus": "nv2",
+      "kind": "tone",
+      "count": 365
+    },
+    {
+      "char": "以",
+      "standard": "yi3",
+      "corpus": "yi2",
+      "kind": "tone",
+      "count": 361
+    },
+    {
+      "char": "景",
+      "standard": "jing3",
+      "corpus": "jing2",
+      "kind": "tone",
+      "count": 335
+    },
+    {
+      "char": "很",
+      "standard": "hen3",
+      "corpus": "hen2",
+      "kind": "tone",
+      "count": 322
+    },
+    {
+      "char": "二",
+      "standard": "er4",
+      "corpus": "e4",
+      "kind": "segmental",
+      "count": 307
+    },
+    {
+      "char": "想",
+      "standard": "xiang3",
+      "corpus": "xiang2",
+      "kind": "tone",
+      "count": 291
+    },
+    {
+      "char": "理",
+      "standard": "li3",
+      "corpus": "li2",
+      "kind": "tone",
+      "count": 265
+    },
+    {
+      "char": "果",
+      "standard": "guo3",
+      "corpus": "guo2",
+      "kind": "tone",
+      "count": 244
+    },
+    {
+      "char": "只",
+      "standard": "zhi3",
+      "corpus": "zhi2",
+      "kind": "tone",
+      "count": 240
+    },
+    {
+      "char": "手",
+      "standard": "shou3",
+      "corpus": "shou2",
+      "kind": "tone",
+      "count": 239
+    },
+    {
+      "char": "者",
+      "standard": "zhe3",
+      "corpus": "zhe2",
+      "kind": "tone",
+      "count": 228
+    },
+    {
+      "char": "网",
+      "standard": "wang3",
+      "corpus": "wang2",
+      "kind": "tone",
+      "count": 222
+    },
+    {
+      "char": "息",
+      "standard": "xi1",
+      "corpus": "xi5",
+      "kind": "tone",
+      "count": 217
+    },
+    {
+      "char": "选",
+      "standard": "xuan3",
+      "corpus": "xuan2",
+      "kind": "tone",
+      "count": 205
+    },
+    {
+      "char": "好",
+      "standard": "hao3",
+      "corpus": "hao2",
+      "kind": "tone",
+      "count": 204
+    },
+    {
+      "char": "把",
+      "standard": "ba3",
+      "corpus": "ba2",
+      "kind": "tone",
+      "count": 202
+    },
+    {
+      "char": "主",
+      "standard": "zhu3",
+      "corpus": "zhu2",
+      "kind": "tone",
+      "count": 193
+    },
+    {
+      "char": "整",
+      "standard": "zheng3",
+      "corpus": "zheng2",
+      "kind": "tone",
+      "count": 186
+    },
+    {
+      "char": "广",
+      "standard": "guang3",
+      "corpus": "guang2",
+      "kind": "tone",
+      "count": 184
+    },
+    {
+      "char": "是",
+      "standard": "shi4",
+      "corpus": "si4",
+      "kind": "segmental",
+      "count": 181
+    },
+    {
+      "char": "曲",
+      "standard": "qu1",
+      "corpus": "qu2",
+      "kind": "tone",
+      "count": 180
+    },
+    {
+      "char": "海",
+      "standard": "hai3",
+      "corpus": "hai2",
+      "kind": "tone",
+      "count": 171
+    },
+    {
+      "char": "品",
+      "standard": "pin3",
+      "corpus": "pin2",
+      "kind": "tone",
+      "count": 167
+    },
+    {
+      "char": "了",
+      "standard": "le5",
+      "corpus": "liao2",
+      "kind": "tone",
+      "count": 166
+    },
+    {
+      "char": "导",
+      "standard": "dao3",
+      "corpus": "dao2",
+      "kind": "tone",
+      "count": 165
+    },
+    {
+      "char": "里",
+      "standard": "li3",
+      "corpus": "li2",
+      "kind": "tone",
+      "count": 161
+    },
+    {
+      "char": "首",
+      "standard": "shou3",
+      "corpus": "shou2",
+      "kind": "tone",
+      "count": 160
+    },
+    {
+      "char": "水",
+      "standard": "shui3",
+      "corpus": "shui2",
+      "kind": "tone",
+      "count": 156
+    },
+    {
+      "char": "采",
+      "standard": "cai3",
+      "corpus": "cai2",
+      "kind": "tone",
+      "count": 154
+    },
+    {
+      "char": "本",
+      "standard": "ben3",
+      "corpus": "ben2",
+      "kind": "tone",
+      "count": 153
+    },
+    {
+      "char": "养",
+      "standard": "yang3",
+      "corpus": "yang2",
+      "kind": "tone",
+      "count": 145
+    },
+    {
+      "char": "长",
+      "standard": "zhang3",
+      "corpus": "zhang2",
+      "kind": "tone",
+      "count": 143
+    },
+    {
+      "char": "两",
+      "standard": "liang3",
+      "corpus": "liang2",
+      "kind": "tone",
+      "count": 143
+    }
+  ],
+  "chu_case": {
+    "occurrences_nonstandard": [
+      {
+        "utterance_id": "SSB03090402",
+        "speaker": "SSB0309",
+        "accent": "north",
+        "split": "train",
+        "char": "滁",
+        "corpus_pinyin": "chu1",
+        "standard_pinyin": "chu2",
+        "heteronyms": "chu2",
+        "kind": "tone"
+      }
+    ],
+    "target": [
+      {
+        "utterance_id": "SSB03090402",
+        "speaker": "SSB0309",
+        "accent": "north",
+        "split": "train",
+        "char": "滁",
+        "corpus_pinyin": "chu1",
+        "standard_pinyin": "chu2",
+        "heteronyms": "chu2",
+        "kind": "tone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+c4c91c499ada0de35346481d4af69c7328075ddb0ce16a8cfb19fc74d0401199  /home/neo/Documents/MFA/pretrained_models/acoustic/mandarin_mfa.zip
+0881d4e338e26509d022992cb5b897ead24a176448f534481238cb3a7fe949f0  /home/neo/Documents/MFA/pretrained_models/dictionary/mandarin_china_mfa.dict
+3d814df8f4976039562a03b0724b882c6dc345046045ace6e8bf79b12b9ca9f6  /home/neo/Documents/MFA/pretrained_models/dictionary/mandarin_pinyin.dict

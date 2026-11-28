@@ -1,0 +1,27 @@
+defaults: base.yaml
+
+experiment:
+  name: NANOTTS_Base_0.1
+  stage: acoustic
+
+model:
+  hidden_dim: 256
+  encoder_layers: 4
+  decoder_layers: 4
+
+training:
+  precision: fp16
+  batch_size: 8
+  gradient_accumulation: 2
+  gradient_clip: 1.0
+  max_steps: 30000
+
+data:
+  manifest: data/processed/manifest_norm.jsonl
+  split: data/splits/stage1_split.json
+  train_sets: [train]
+  alignment: mfa
+  remove_clipped: true
+  preserve_internal_silence: true
+  speaker_disjoint_test: true
+  length_bucketing: true
