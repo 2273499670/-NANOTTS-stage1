@@ -9,6 +9,7 @@ __pycache__/
 
 # Raw data / audio / large intermediate artifacts (not part of this repo)
 data/raw/
+data/manifest*.jsonl
 data/processed/wavs/
 data/processed/*.jsonl
 data/mfa/**/corpus/
@@ -17,6 +18,11 @@ data/mfa/**/audio/
 data/mfa/**/waveform_data.js
 data/mfa/**/manual_slices/
 data/mfa/m3_human_review/
+data/mfa/mfa_prep_20/corpus/
+data/mfa/mfa_prep_20/corpus_24k/
+data/mfa/mfa_prep_20/aligned/
+data/mfa/mfa_prep_20/sample_alignment/
+data/mfa/mfa_prep_20/reference/
 data/reports/accent_audit/utterance_flags.jsonl
 data/reports/accent_audit/nonstandard_readings.csv
 

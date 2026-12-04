@@ -2,44 +2,28 @@
 
 Last updated: 2026-11-28
 
-## Canonical direction
+| Workstream | Status | Evidence / next gate |
+|---|---|---|
+| AISHELL-3 full import and audit | Reported complete by Rider; not independently reproduced in GitHub | User-supplied audit: 88,035 utterances, 218 speakers, 85.618 h. Raw audio and manifest are not committed. |
+| Actual corpus-pinyin preservation | Implemented on stage1/base-0.1-preflight | Importer now retains word-level pronunciation and pinyin token fields. Run on local source corpus and inspect samples. |
+| 1,000-utterance M4-P1 | Complete pilot | data/mfa/m4_p1/reports/m4_p1_report.md. |
+| Full 88k MFA alignment | Not started | Requires local WSL2 audio corpus and explicit full-run approval. |
+| Full phone-duration manifest | Not generated | Convert only after full MFA alignment and sample QA. |
+| Speaker/text split v2 | Implemented, not run against full local manifest | 178/20/20 speaker split; seenval and unseen_text text groups. |
+| Acoustic MFA dataset | Implemented, not locally executed | Strictly requires alignment; no pypinyin/equal-duration fallback. |
+| Acoustic validation | Implemented, not locally executed | Uses held-out seenval loader. |
+| Pitch/energy supervision | Pending | No verified labels yet; indirect mel-loss gradients only. |
+| Vocoder | Baseline only | Current trainer uses waveform L1; not full adversarial HiFi-GAN. |
+| Inference frontend compatibility | Blocked / decision needed | Standard pypinyin frontend does not yet map to MFA IPA training phones. |
+| Human boundary reference | PENDING | 100-record workbench exists; no human labels claimed. |
+| GPU benchmark | Not run | Requires user's WSL2 RTX A4000. |
+| Formal training | Not started | Do not start until preflight, benchmark, and inference phone policy are reviewed. |
 
-Use the **actual pronunciation recorded in the corpus** (AISHELL-3 `content.txt`, word-level
-pinyin including erhua) as the phoneme target, and align with a generated **pinyin -> IPA**
-lexicon. Do **not** isolate/discard accented speakers or utterances.
+## Required next local gates
 
-- Pinyin-mode alignment works on a 200-utterance pilot: **200/200**, 0 zero-duration phones,
-  timeline coverage 1.0.
-- `滁` aligns as `ʈʂʰ u˥` (actual `chu1`), fixing the char-mode error `u˧˥` (`chu2`).
-- Lexicon coverage: 1,920 corpus pinyin tokens; exact 97.78%, base fallback 1.98%,
-  erhua/extras 0.24%, missing 2 syllables / 8 tokens (`pou1`, `shei3`), 0 invalid phones.
-
-## Canonical artifacts
-
-- `data/mfa/pinyin_lexicon/corpus_pinyin_ipa.dict` + `coverage_report.md`
-- `data/mfa/pinyin_pilot_200/` (200 pinyin-mode alignments + report)
-- `data/mfa/pinyin_pilot/` (single 滁 verification)
-- `data/reports/accent_audit/` (accent/deviation audit for grouping and flagging, not deletion)
-
-## Deprecated / not used
-
-- `data/mfa/m3_human_review/` — standard pypinyin + char-mode slicing workbench.
-- `data/splits/manifest_stage1A.jsonl`, `stage1_split_accentA.json`, `stage1A_*` — Policy A1
-  isolation split; optional fallback only.
-- Standard-pypinyin char-mode alignment as the **training target** (it mismatches actual audio).
-
-## Pending decisions / next steps
-
-1. Patch `pou1` / `shei3` (8 tokens) in the lexicon.
-2. Add F0-based tone verification for ambiguous corpus tones (e.g. `起 qi2` where F0 is unclear).
-3. Approve and run the full 88,030 **pinyin-mode** alignment (M4). Not started.
-4. Decide the text-frontend/inference policy: standard Mandarin vs faithful dataset accent
-   (accent conditioning / dual frontend), because training on actual pinyin teaches the model
-   the dataset's actual pronunciations.
-5. Do not generate official duration or start training until M4 is approved.
-
-## Constraints still in force
-
-- No changes to the official MFA dictionary or NanoG2P.
-- No full alignment, official duration, or training without explicit approval.
-- Original audio/manifest/split remain untouched; all new results are separate files.
+1. Run importer and normalization, verify corpus-pinyin examples including non-standard and erhua forms.
+2. Run split generation and verify zero speaker leakage and zero normalized-text leakage among train / seenval / unseen_text.
+3. Run full MFA only after approval; validate at least 200 sampled alignments.
+4. Convert phone durations; reject/quarantine all duration sums that do not equal the exact Mel frame count.
+5. Run read-only preflight, then 100-step smoke test and 500-step throughput benchmark.
+6. Review inference frontend and vocoder limitations before any end-to-end quality claim.

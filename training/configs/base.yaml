@@ -1,4 +1,4 @@
-# NANOTTS Base 0.1 - Stage-1 canonical configuration.
+# NANOTTS Base 0.1 canonical configuration.
 experiment:
   name: NANOTTS_Base_0.1
   stage: acoustic
@@ -35,14 +35,21 @@ training:
   gradient_accumulation: 2
   gradient_clip: 1.0
   num_workers: 4
+  smoke_steps: 100
+  initial_steps: 5000
   max_steps: 30000
   validation_interval: 1000
   checkpoint_interval: 2000
   log_every: 50
+  duration_loss_weight: 0.2
+  benchmark_steps: 500
 
 data:
   manifest: data/manifest.jsonl
   alignment: mfa
+  alignment_manifest: data/alignment.jsonl
+  require_alignment: true
+  require_corpus_pinyin: true
   remove_clipped: true
   preserve_internal_silence: true
   speaker_disjoint_test: true

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NANOTTS Alignment Review</title>
+<style>
+  :root { color-scheme: dark; --bg:#11151c; --panel:#171d26; --line:#2a3442; --fg:#dce6f2; --muted:#8fa3ba; --accent:#54b6ff; --ok:#58d68d; --warn:#f5b041; --bad:#ff6b6b; --human:#7ee787; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 ui-sans-serif,system-ui,"Segoe UI",sans-serif; background:var(--bg); color:var(--fg); }
+  .app { display:grid; grid-template-columns:330px 1fr; height:100vh; }
+  aside { border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .head { padding:12px; border-bottom:1px solid var(--line); }
+  .head h1 { font-size:15px; margin:0 0 6px; }
+  .head .sub { color:var(--muted); font-size:12px; }
+  .filters { display:flex; gap:6px; margin-top:8px; }
+  input, select, textarea, button { font:inherit; color:var(--fg); background:#0f141b; border:1px solid var(--line); border-radius:7px; padding:7px 9px; }
+  input, select { width:100%; }
+  .list { overflow:auto; min-height:0; }
+  .item { padding:9px 12px; border-bottom:1px solid #1f2833; cursor:pointer; }
+  .item:hover { background:#1b2430; }
+  .item.active { background:#203348; border-left:3px solid var(--accent); }
+  .item .top { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); }
+  .item .txt { margin-top:2px; }
+  .badge { font-size:11px; border:1px solid var(--line); border-radius:20px; padding:1px 7px; color:var(--muted); }
+  main { display:flex; flex-direction:column; min-width:0; min-height:0; }
+  .topbar { padding:12px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  .topbar .meta { color:var(--muted); font-size:12px; }
+  .content { overflow:auto; padding:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .grow { flex:1; min-width:220px; }
+  .label { color:var(--muted); font-size:12px; }
+  .value { margin-top:2px; }
+  #wave { width:100%; height:160px; display:block; background:#0c1117; border:1px solid var(--line); border-radius:8px; cursor:crosshair; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.ok { border-color:#2d6b48; color:var(--ok); }
+  button.warn { border-color:#6b5a2d; color:var(--warn); }
+  button.bad { border-color:#6b2d2d; color:var(--bad); }
+  button.primary { background:#153a56; border-color:#2b6c99; }
+  button.human { border-color:#2d6b48; color:var(--human); }
+  button.active { outline:2px solid var(--accent); }
+  .pill { font-size:12px; border:1px solid var(--line); border-radius:20px; padding:2px 8px; color:var(--muted); }
+  .notice { padding:8px 10px; border:1px solid #6b5a2d; background:#2a2416; border-radius:8px; color:#f5d78e; font-size:12px; margin-bottom:10px; }
+  .verdicts { display:grid; grid-template-columns:repeat(3,minmax(250px,1fr)); gap:10px; }
+  .vgroup { border:1px solid var(--line); border-radius:9px; padding:9px; }
+  .vgroup .title { font-size:12px; color:var(--muted); margin-bottom:6px; }
+  .vgroup .btns { display:flex; gap:5px; flex-wrap:wrap; }
+  .vgroup button { padding:5px 7px; font-size:12px; }
+  .issues { margin-top:8px; font-size:12px; color:var(--muted); }
+  .issue { padding:4px 0; border-bottom:1px dashed #243040; }
+  textarea { width:100%; min-height:74px; resize:vertical; }
+  .footer { padding:10px 16px; border-top:1px solid var(--line); display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .muted { color:var(--muted); }
+  @media (max-width: 1050px) { .verdicts { grid-template-columns:1fr; } }
+  @media (max-width: 900px) { .app { grid-template-columns:1fr; } aside { height:38vh; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="head">
+      <h1>NanoPhone v1 · 200 review</h1>
+      <div class="sub" id="summary">loading…</div>
+      <div class="filters">
+        <select id="cat"></select>
+        <input id="search" placeholder="按 id / text 搜索">
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div><div class="label" id="curcat">—</div><div class="value" id="curid">—</div></div>
+      <div class="meta" id="progress">—</div>
+    </div>
+    <div class="content">
+      <div class="card">
+        <div class="row">
+          <div class="grow"><div class="label">text</div><div class="value" id="text">—</div></div>
+          <div class="grow"><div class="label">corpus pinyin</div><div class="value" id="pinyin">—</div></div>
+          <div class="grow"><div class="label">standard pypinyin</div><div class="value" id="std">—</div></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div class="grow"><div class="label">speaker / accent</div><div class="value" id="spk">—</div></div>
+          <div class="grow"><div class="label">focus</div><div class="value" id="focus">—</div></div>
+          <div class="grow"><div class="label">flags</div><div class="value" id="flags">—</div></div>
+        </div>
+        <div id="boundaryNotice" class="notice" style="margin-top:12px"></div>
+        <canvas id="wave" width="1000" height="160"></canvas>
+        <div class="controls">
+          <button id="playWhole" class="primary">Play whole</button>
+          <button id="back">-1s</button>
+          <button id="fwd">+1s</button>
+          <span class="pill" id="time">0.000 / 0.000</span>
+          <span class="pill" id="phonesInfo">phones: —</span>
+        </div>
+        <div class="controls">
+          <button id="setA">Set A</button>
+          <button id="setB">Set B</button>
+          <button id="playLoop" class="human">Play A–B loop</button>
+          <button id="clearAB">Clear A/B</button>
+          <button id="addHumanBoundary" class="human">Add human boundary @ current</button>
+          <span class="pill" id="abInfo">A/B: —</span>
+        </div>
+        <audio id="audio" preload="auto"></audio>
+      </div>
+
+      <div class="card">
+        <div class="verdicts">
+          <div class="vgroup">
+            <div class="title">pronunciation_verdict</div>
+            <div class="btns">
+              <button class="ok" data-field="pronunciation_verdict" data-value="pass">Pass</button>
+              <button class="warn" data-field="pronunciation_verdict" data-value="minor">Minor</button>
+              <button class="bad" data-field="pronunciation_verdict" data-value="major">Major</button>
+              <button class="bad" data-field="pronunciation_verdict" data-value="fail">Fail</button>
+              <button data-field="pronunciation_verdict" data-value="needs_relisten">Relisten</button>
+            </div>
+          </div>
+          <div class="vgroup">
+            <div class="title">boundary_verdict</div>
+            <div class="btns">
+              <button class="ok" data-field="boundary_verdict" data-value="pass">Pass</button>
+              <button class="warn" data-field="boundary_verdict" data-value="minor">Minor</button>
+              <button class="bad" data-field="boundary_verdict" data-value="major">Major</button>
+              <button class="bad" data-field="boundary_verdict" data-value="fail">Fail</button>
+              <button data-field="boundary_verdict" data-value="needs_relisten">Relisten</button>
+              <button data-field="boundary_verdict" data-value="unsegmentable">Unsegmentable</button>
+            </div>
+          </div>
+          <div class="vgroup">
+            <div class="title">phone_sequence_verdict</div>
+            <div class="btns">
+              <button class="ok" data-field="phone_sequence_verdict" data-value="pass">Pass</button>
+              <button class="warn" data-field="phone_sequence_verdict" data-value="minor">Minor</button>
+              <button class="bad" data-field="phone_sequence_verdict" data-value="major">Major</button>
+              <button class="bad" data-field="phone_sequence_verdict" data-value="fail">Fail</button>
+              <button data-field="phone_sequence_verdict" data-value="needs_relisten">Relisten</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls" style="margin-top:10px">
+          <button id="relisten">needs_relisten: off</button>
+          <button id="addIssue">Add boundary issue @ current</button>
+        </div>
+        <div class="issues" id="issues">No boundary issues recorded.</div>
+        <div class="issues" id="humanList">No human-confirmed boundaries recorded.</div>
+        <div style="margin-top:10px"><textarea id="reviewer_note" placeholder="reviewer_note: audible description; do not force precise boundaries if unsegmentable"></textarea></div>
+      </div>
+    </div>
+    <div class="footer">
+      <button id="prev">← Prev</button>
+      <button id="next">Next →</button>
+      <span class="muted">Space whole · 1–4 pronunciation · N/P next/prev</span>
+      <span style="flex:1"></span>
+      <button id="export">Export decisions JSON</button>
+      <button id="saved" class="muted">saved locally</button>
+    </div>
+  </main>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+let items = [], idx = 0, decisions = {}, buffers = {}, ctx = null, currentBuffer = null;
+let abA = null, abB = null, loopOn = false;
+const STORE = 'nanophone_review_200_v2';
+const FIELDS = ['pronunciation_verdict','boundary_verdict','phone_sequence_verdict'];
+
+function loadStore() { try { decisions = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { decisions = {}; } }
+function saveStore() { localStorage.setItem(STORE, JSON.stringify(decisions)); $('#saved').textContent = 'saved ' + new Date().toLocaleTimeString(); }
+function d(id) {
+  let x = decisions[id];
+  if (!x) { x = decisions[id] = {}; }
+  x.id = id;
+  for (const f of FIELDS) if (!x[f]) x[f] = '';
+  if (typeof x.needs_relisten !== 'boolean') x.needs_relisten = false;
+  if (!x.reviewer_note) x.reviewer_note = '';
+  if (!Array.isArray(x.boundary_issues)) x.boundary_issues = [];
+  if (!Array.isArray(x.human_boundaries)) x.human_boundaries = [];
+  return x;
+}
+async function boot() {
+  loadStore();
+  const r = await fetch('/bundle'); items = await r.json();
+  const cats = [...new Set(items.map(x => x.category))];
+  $('#cat').innerHTML = '<option value="">all categories</option>' + cats.map(c => `<option>${c}</option>`).join('');
+  $('#summary').textContent = `${items.length} items · ${cats.length} categories`;
+  renderList(); load(0);
+  $('#cat').onchange = renderList; $('#search').oninput = renderList;
+  $('#playWhole').onclick = playWhole; $('#back').onclick = () => seekBy(-1); $('#fwd').onclick = () => seekBy(1);
+  $('#setA').onclick = () => { abA = $('#audio').currentTime || 0; draw(); updateAB(); };
+  $('#setB').onclick = () => { abB = $('#audio').currentTime || 0; draw(); updateAB(); };
+  $('#playLoop').onclick = playLoop; $('#clearAB').onclick = () => { abA = abB = null; loopOn = false; draw(); updateAB(); };
+  $('#addHumanBoundary').onclick = addHumanBoundary; $('#addIssue').onclick = addIssue;
+  $('#prev').onclick = () => load(idx - 1); $('#next').onclick = () => load(idx + 1);
+  $('#relisten').onclick = toggleRelisten;
+  document.querySelectorAll('[data-field]').forEach(b => b.onclick = () => setVerdict(b.dataset.field, b.dataset.value));
+  $('#reviewer_note').oninput = () => { d(cur().id).reviewer_note = $('#reviewer_note').value; saveStore(); };
+  $('#export').onclick = exportJSON;
+  $('#audio').ontimeupdate = draw;
+  $('#audio').onplay = () => { $('#playWhole').classList.add('active'); };
+  $('#audio').onpause = () => { $('#playWhole').classList.remove('active'); };
+  $('#wave').onclick = seekClick;
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    if (e.key === '1') setVerdict('pronunciation_verdict','pass');
+    if (e.key === '2') setVerdict('pronunciation_verdict','minor');
+    if (e.key === '3') setVerdict('pronunciation_verdict','major');
+    if (e.key === '4') setVerdict('pronunciation_verdict','fail');
+    if (e.key.toLowerCase() === 'n') load(idx + 1);
+    if (e.key.toLowerCase() === 'p') load(idx - 1);
+  });
+  $('#audio').addEventListener('timeupdate', () => {
+    if (loopOn && abA !== null && abB !== null && abB > abA && $('#audio').currentTime >= abB) {
+      $('#audio').currentTime = abA; draw();
+    }
+  });
+}
+function cur() { return items[idx]; }
+function filtered() {
+  const c = $('#cat').value, q = $('#search').value.trim().toLowerCase();
+  return items.filter(x => (!c || x.category === c) && (!q || x.id.toLowerCase().includes(q) || x.text.includes(q)));
+}
+function statusOf(dec) {
+  const p = dec.pronunciation_verdict || '·';
+  const b = dec.boundary_verdict || '·';
+  const s = dec.phone_sequence_verdict || '·';
+  return `${p}/${b}/${s}`;
+}
+function renderList() {
+  const list = filtered();
+  $('#list').innerHTML = list.map(x => {
+    const dec = d(x.id);
+    return `<div class="item ${x.id === cur()?.id ? 'active' : ''}" data-id="${x.id}">
+      <div class="top"><span>${x.rank}. ${x.id}</span><span class="badge">${x.category}</span></div>
+      <div class="txt">${escapeHtml(x.text)}</div>
+      <div class="top"><span>${x.pinyin}</span><span>${statusOf(dec)}</span></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.item').forEach(el => el.onclick = () => load(items.findIndex(x => x.id === el.dataset.id)));
+  const done = Object.values(decisions).filter(x => x.pronunciation_verdict || x.boundary_verdict || x.phone_sequence_verdict || x.needs_relisten).length;
+  $('#progress').textContent = `${done}/${items.length} reviewed`;
+}
+function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function load(i) {
+  if (i < 0 || i >= items.length) return;
+  idx = i; const x = cur();
+  abA = null; abB = null; loopOn = false;
+  $('#curcat').textContent = x.category; $('#curid').textContent = x.id;
+  $('#text').textContent = x.text; $('#pinyin').textContent = x.pinyin; $('#std').textContent = x.standard_pypinyin;
+  $('#spk').textContent = `${x.speaker} / ${x.accent}`; $('#focus').textContent = x.review_focus;
+  $('#flags').textContent = `${x.source_flags} · risk=${x.risk_flags}`;
+  const n = (x.mfa_phones || []).length;
+  $('#phonesInfo').textContent = `MFA phones: ${x.phones_available ? n : 'pending full MFA'} · human boundaries: ${(d(x.id).human_boundaries||[]).length}`;
+  $('#boundaryNotice').style.display = x.phones_available ? 'none' : 'block';
+  $('#boundaryNotice').textContent = x.phones_available
+    ? 'Blue = MFA original boundaries (read-only). Green = human-confirmed markers. Do not overwrite original alignment.'
+    : 'MFA boundaries pending full MFA. Use whole/local playback; do not invent precise boundaries.';
+  const dec = d(x.id);
+  $('#reviewer_note').value = dec.reviewer_note || '';
+  $('#audio').src = x.audio_url; $('#audio').load();
+  currentBuffer = null; draw();
+  loadWaveform(x);
+  renderIssues(); renderHuman(); updateVerdictButtons(); updateRelisten(); updateAB();
+  renderList();
+}
+async function loadWaveform(x) {
+  try {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!buffers[x.id]) {
+      const r = await fetch(x.audio_url);
+      buffers[x.id] = await ctx.decodeAudioData(await r.arrayBuffer());
+    }
+    currentBuffer = buffers[x.id]; draw();
+  } catch (e) { drawError('waveform unavailable: ' + e.message); }
+}
+function drawError(msg) {
+  const c = $('#wave'), g = c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height); g.fillStyle = '#8fa3ba'; g.font = '13px sans-serif'; g.fillText(msg, 14, 28);
+}
+function draw() {
+  const c = $('#wave'), g = c.getContext('2d'), W = c.width, H = c.height;
+  g.clearRect(0,0,W,H);
+  if (!currentBuffer) { g.fillStyle = '#8fa3ba'; g.font = '13px sans-serif'; g.fillText('loading waveform…', 14, 28); return; }
+  const data = currentBuffer.getChannelData(0), n = data.length, mid = H/2;
+  g.strokeStyle = '#54b6ff'; g.beginPath();
+  for (let x=0; x<W; x++) {
+    const s = Math.floor(x/W*n), e = Math.min(n, Math.floor((x+1)/W*n));
+    let min=1, max=-1;
+    for (let i=s; i<e; i+=Math.max(1, Math.floor((e-s)/80))) { const v=data[i]; if(v<min)min=v; if(v>max)max=v; }
+    g.moveTo(x+.5, mid - max*mid*0.92); g.lineTo(x+.5, mid - min*mid*0.92);
+  }
+  g.stroke();
+  const x = cur(), dur = currentBuffer.duration || x.duration || 1;
+  const lines = (arr, color, dashed) => {
+    g.strokeStyle = color; g.setLineDash(dashed ? [4,3] : []);
+    arr.forEach((p, i) => {
+      const px = Math.max(0, Math.min(W, (p.start/dur)*W));
+      const pxe = Math.max(0, Math.min(W, (p.end/dur)*W));
+      if (pxe > px) { g.fillStyle = color.replace(')', ',.08)').replace('rgb(', 'rgba('); g.fillRect(px, 0, pxe-px, H); }
+      g.beginPath(); g.moveTo(px+.5,0); g.lineTo(px+.5,H); g.stroke();
+      if (p.label && p.start !== undefined) { g.fillStyle = color; g.font = '10px ui-monospace,monospace'; g.fillText(p.label, px+2, 12); }
+    });
+    g.setLineDash([]);
+  };
+  if (x.phones_available && (x.mfa_phones || []).length) lines(x.mfa_phones, 'rgb(84,182,255)', false);
+  if ((x.human_phones || []).length) lines(x.human_phones, 'rgb(126,231,135)', false);
+  (d(x.id).human_boundaries || []).forEach(b => {
+    const px = Math.max(0, Math.min(W, (b.time/dur)*W));
+    g.strokeStyle = '#7ee787'; g.setLineDash([4,3]);
+    g.beginPath(); g.moveTo(px+.5,0); g.lineTo(px+.5,H); g.stroke(); g.setLineDash([]);
+  });
+  if (abA !== null) { const px=Math.max(0,Math.min(W,(abA/dur)*W)); g.strokeStyle='#ffd166'; g.beginPath(); g.moveTo(px+.5,0); g.lineTo(px+.5,H); g.stroke(); }
+  if (abB !== null) { const px=Math.max(0,Math.min(W,(abB/dur)*W)); g.strokeStyle='#ff9f43'; g.beginPath(); g.moveTo(px+.5,0); g.lineTo(px+.5,H); g.stroke(); }
+  const t = $('#audio').currentTime || 0, px = Math.min(W, (t/dur)*W);
+  g.strokeStyle = '#ffd166'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(px+.5,0); g.lineTo(px+.5,H); g.stroke(); g.lineWidth = 1;
+  $('#time').textContent = `${t.toFixed(3)} / ${dur.toFixed(3)}`;
+}
+function playWhole() { loopOn = false; const a=$('#audio'); a.currentTime = 0; a.play(); }
+function playLoop() {
+  const a=$('#audio'); const dur = a.duration || currentBuffer?.duration || 0;
+  if (abA === null) abA = 0; if (abB === null) abB = dur;
+  if (abB <= abA) abB = dur;
+  loopOn = true; a.currentTime = abA; a.play();
+}
+function togglePlay() { const a=$('#audio'); if(a.paused) a.play(); else a.pause(); }
+function seekBy(s) { const a=$('#audio'); a.currentTime = Math.max(0, Math.min(a.duration||0, a.currentTime+s)); draw(); }
+function seekClick(e) {
+  const c=$('#wave'), r=c.getBoundingClientRect();
+  const frac = Math.max(0, Math.min(1, (e.clientX-r.left)/r.width));
+  const dur = $('#audio').duration || currentBuffer?.duration || 0;
+  $('#audio').currentTime = frac*dur; draw();
+}
+function setVerdict(field, value) {
+  const rec = d(cur().id); rec[field] = value;
+  if (value === 'needs_relisten') rec.needs_relisten = true;
+  saveStore(); updateVerdictButtons(); updateRelisten(); renderList();
+}
+function updateVerdictButtons() {
+  const dec = d(cur().id);
+  document.querySelectorAll('[data-field]').forEach(b => b.classList.toggle('active', dec[b.dataset.field] === b.dataset.value));
+}
+function toggleRelisten() { const rec = d(cur().id); rec.needs_relisten = !rec.needs_relisten; saveStore(); updateRelisten(); }
+function updateRelisten() { $('#relisten').textContent = 'needs_relisten: ' + (d(cur().id).needs_relisten ? 'on' : 'off'); $('#relisten').classList.toggle('active', d(cur().id).needs_relisten); }
+function updateAB() { $('#abInfo').textContent = `A: ${abA === null ? '—' : abA.toFixed(3)} · B: ${abB === null ? '—' : abB.toFixed(3)}`; }
+function addIssue() {
+  const rec = d(cur().id); const t = $('#audio').currentTime || 0;
+  rec.boundary_issues.push({ time: Number(t.toFixed(3)), phone_index: null, phone_label: '', error_type: '', note: '' });
+  saveStore(); renderIssues();
+}
+function addHumanBoundary() {
+  const rec = d(cur().id); const t = $('#audio').currentTime || 0;
+  rec.human_boundaries.push({ time: Number(t.toFixed(3)), note: '' });
+  saveStore(); renderHuman(); draw();
+}
+function renderIssues() {
+  const rec = d(cur().id), list = rec.boundary_issues || [];
+  $('#issues').innerHTML = list.length ? list.map((x,i) =>
+    `<div class="issue">#${i+1} @ ${x.time.toFixed(3)}s <input data-i="${i}" data-k="note" value="${escapeHtml(x.note||'')}" placeholder="boundary error description" style="width:55%">
+     <input data-i="${i}" data-k="error_type" value="${escapeHtml(x.error_type||'')}" placeholder="error_type" style="width:24%"></div>`
+  ).join('') : 'No boundary issues recorded.';
+  document.querySelectorAll('#issues input').forEach(inp => inp.oninput = () => {
+    rec.boundary_issues[Number(inp.dataset.i)][inp.dataset.k] = inp.value; saveStore();
+  });
+}
+function renderHuman() {
+  const rec = d(cur().id), list = rec.human_boundaries || [];
+  $('#humanList').innerHTML = list.length ? list.map((x,i) =>
+    `<div class="issue">human #${i+1} @ ${x.time.toFixed(3)}s <input data-i="${i}" value="${escapeHtml(x.note||'')}" placeholder="human-confirmed boundary note" style="width:68%"></div>`
+  ).join('') : 'No human-confirmed boundaries recorded.';
+  document.querySelectorAll('#humanList input').forEach(inp => inp.oninput = () => {
+    rec.human_boundaries[Number(inp.dataset.i)].note = inp.value; saveStore();
+  });
+}
+function exportJSON() {
+  const rows = Object.values(decisions).filter(x => FIELDS.some(f => x[f]) || x.needs_relisten || (x.boundary_issues||[]).length || (x.human_boundaries||[]).length || x.reviewer_note);
+  const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), schema: 'm4_review_v2', records: rows }, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'alignment_review_decisions.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+boot();
+</script>
+</body>
+</html>

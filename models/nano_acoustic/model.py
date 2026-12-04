@@ -4,22 +4,22 @@ import torch.nn.functional as F
 
 
 def length_regulate(x, durations):
-    """Expand phoneme-level features [B, T, C] by per-phoneme frame durations [B, T]."""
+    """Expand [B,T,C] by integer durations; zero is reserved for padding."""
     outputs = []
-    for i in range(x.size(0)):
-        reps = durations[i].clamp(min=1).long()
-        outputs.append(torch.repeat_interleave(x[i], reps, dim=0))
-    padded = nn.utils.rnn.pad_sequence(outputs, batch_first=True)
-    return padded
+    for index in range(x.size(0)):
+        reps = durations[index].clamp(min=0).long()
+        expanded = torch.repeat_interleave(x[index], reps, dim=0)
+        if expanded.size(0) == 0:
+            raise ValueError("length regulator received an empty duration sequence")
+        outputs.append(expanded)
+    return nn.utils.rnn.pad_sequence(outputs, batch_first=True)
 
 
 class ResidualConv(nn.Module):
     def __init__(self, channels, kernel_size=5, dilation=1):
         super().__init__()
         padding = (kernel_size - 1) // 2 * dilation
-        self.conv = nn.Conv1d(
-            channels, channels, kernel_size, padding=padding, dilation=dilation
-        )
+        self.conv = nn.Conv1d(channels, channels, kernel_size, padding=padding, dilation=dilation)
         self.norm = nn.LayerNorm(channels)
 
     def forward(self, x):
@@ -38,18 +38,16 @@ class NanoAcousticDecoder(nn.Module):
         self.in_proj = nn.Linear(hidden_dim + 2 + hidden_dim, hidden_dim)
         self.dropout = nn.Dropout(dropout)
         self.blocks = nn.ModuleList(
-            [ResidualConv(hidden_dim, dilation=2 ** (i % 3)) for i in range(num_layers)]
+            [ResidualConv(hidden_dim, dilation=2 ** (index % 3)) for index in range(num_layers)]
         )
         self.out = nn.Linear(hidden_dim, n_mels)
 
     def forward(self, text_hidden, durations, pitch, energy, speaker_emb):
-        feats = torch.cat(
-            [text_hidden, pitch.unsqueeze(-1), energy.unsqueeze(-1)], dim=-1
-        )
+        feats = torch.cat([text_hidden, pitch.unsqueeze(-1), energy.unsqueeze(-1)], dim=-1)
         feats = length_regulate(feats, durations)
-        b, t, _ = feats.shape
-        spk = self.spk_proj(speaker_emb).unsqueeze(1).expand(-1, t, -1)
-        x = torch.cat([feats, spk], dim=-1)
+        batch, frames, _ = feats.shape
+        speaker = self.spk_proj(speaker_emb).unsqueeze(1).expand(-1, frames, -1)
+        x = torch.cat([feats, speaker], dim=-1)
         x = self.dropout(self.in_proj(x)).transpose(1, 2)
         for block in self.blocks:
             x = block(x)

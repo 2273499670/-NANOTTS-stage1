@@ -1,0 +1,969 @@
+{
+  "version": "nanophone_v1",
+  "status": "design-only",
+  "mfa_phones": {
+    "a": {
+      "nanophone": "a5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "aj": {
+      "nanophone": "aj5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "aj˥": {
+      "nanophone": "aj1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "aj˥˩": {
+      "nanophone": "aj4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "aj˧": {
+      "nanophone": "aj5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "aj˧˥": {
+      "nanophone": "aj2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "aj˨˩˦": {
+      "nanophone": "aj3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "aj˩": {
+      "nanophone": "aj5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "aw": {
+      "nanophone": "aw5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "aw˥": {
+      "nanophone": "aw1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "aw˥˩": {
+      "nanophone": "aw4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "aw˧": {
+      "nanophone": "aw5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "aw˧˥": {
+      "nanophone": "aw2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "aw˨˩˦": {
+      "nanophone": "aw3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "aw˩": {
+      "nanophone": "aw5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "a˥": {
+      "nanophone": "a1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "a˥˩": {
+      "nanophone": "a4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "a˧": {
+      "nanophone": "a5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "a˧˥": {
+      "nanophone": "a2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "a˨˩˦": {
+      "nanophone": "a3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "a˩": {
+      "nanophone": "a5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "e": {
+      "nanophone": "e5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "ej": {
+      "nanophone": "ej5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "ej˥": {
+      "nanophone": "ej1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "ej˥˩": {
+      "nanophone": "ej4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "ej˧": {
+      "nanophone": "ej5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "ej˧˥": {
+      "nanophone": "ej2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "ej˨˩˦": {
+      "nanophone": "ej3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "ej˩": {
+      "nanophone": "ej5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "e˥": {
+      "nanophone": "e1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "e˥˩": {
+      "nanophone": "e4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "e˧": {
+      "nanophone": "e5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "e˧˥": {
+      "nanophone": "e2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "e˨˩˦": {
+      "nanophone": "e3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "e˩": {
+      "nanophone": "e5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "f": {
+      "nanophone": "f",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "i": {
+      "nanophone": "i5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "i˥": {
+      "nanophone": "i1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "i˥˩": {
+      "nanophone": "i4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "i˧": {
+      "nanophone": "i5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "i˧˥": {
+      "nanophone": "i2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "i˨˩˦": {
+      "nanophone": "i3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "i˩": {
+      "nanophone": "i5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "j": {
+      "nanophone": "j",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "k": {
+      "nanophone": "k",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "kʰ": {
+      "nanophone": "kʰ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "kʷ": {
+      "nanophone": "kʷ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "l": {
+      "nanophone": "l",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "m": {
+      "nanophone": "m",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "mʲ": {
+      "nanophone": "mʲ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "m̩": {
+      "nanophone": "m̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "m̩˥": {
+      "nanophone": "m̩1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "m̩˥˩": {
+      "nanophone": "m̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "m̩˧": {
+      "nanophone": "m̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "m̩˧˥": {
+      "nanophone": "m̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "m̩˨˩˦": {
+      "nanophone": "m̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "n": {
+      "nanophone": "n",
+      "kind": "onset_or_coda",
+      "tone": null,
+      "status": "ambiguous_role",
+      "role_candidates": [
+        "onset",
+        "coda"
+      ]
+    },
+    "n̩˥˩": {
+      "nanophone": "n̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "n̩˧˥": {
+      "nanophone": "n̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "n̩˨˩˦": {
+      "nanophone": "n̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "o": {
+      "nanophone": "o5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "ow": {
+      "nanophone": "ow5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "ow˥": {
+      "nanophone": "ow1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "ow˥˩": {
+      "nanophone": "ow4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "ow˧": {
+      "nanophone": "ow5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "ow˧˥": {
+      "nanophone": "ow2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "ow˨˩˦": {
+      "nanophone": "ow3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "ow˩": {
+      "nanophone": "ow5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "o˥": {
+      "nanophone": "o1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "o˥˩": {
+      "nanophone": "o4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "o˧": {
+      "nanophone": "o5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "o˧˥": {
+      "nanophone": "o2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "o˨˩˦": {
+      "nanophone": "o3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "o˩": {
+      "nanophone": "o5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "p": {
+      "nanophone": "p",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "pʰ": {
+      "nanophone": "pʰ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "pʲ": {
+      "nanophone": "pʲ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "pʷ": {
+      "nanophone": "pʷ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "s": {
+      "nanophone": "s",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "t": {
+      "nanophone": "t",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ts": {
+      "nanophone": "ts",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "tsʰ": {
+      "nanophone": "tsʰ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "tɕ": {
+      "nanophone": "tɕ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "tɕʰ": {
+      "nanophone": "tɕʰ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "tɕʷ": {
+      "nanophone": "tɕʷ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "tʰ": {
+      "nanophone": "tʰ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "tʲ": {
+      "nanophone": "tʲ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "tʷ": {
+      "nanophone": "tʷ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "u": {
+      "nanophone": "u5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "u˥": {
+      "nanophone": "u1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "u˥˩": {
+      "nanophone": "u4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "u˧": {
+      "nanophone": "u5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "u˧˥": {
+      "nanophone": "u2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "u˨˩˦": {
+      "nanophone": "u3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "u˩": {
+      "nanophone": "u5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "w": {
+      "nanophone": "w",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "x": {
+      "nanophone": "x",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "xʷ": {
+      "nanophone": "xʷ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "y": {
+      "nanophone": "y5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "y˥": {
+      "nanophone": "y1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "y˥˩": {
+      "nanophone": "y4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "y˧": {
+      "nanophone": "y5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "y˧˥": {
+      "nanophone": "y2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "y˨˩˦": {
+      "nanophone": "y3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "y˩": {
+      "nanophone": "y5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "z̩": {
+      "nanophone": "z̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "z̩˥": {
+      "nanophone": "z̩1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "z̩˥˩": {
+      "nanophone": "z̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "z̩˧": {
+      "nanophone": "z̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "z̩˧˥": {
+      "nanophone": "z̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "z̩˨˩˦": {
+      "nanophone": "z̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "z̩˩": {
+      "nanophone": "z̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "ŋ": {
+      "nanophone": "ŋ",
+      "kind": "coda",
+      "tone": null,
+      "status": "identity"
+    },
+    "ŋ̍": {
+      "nanophone": "ŋ̍5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "ŋ̍˥˩": {
+      "nanophone": "ŋ̍4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "ŋ̍˧˥": {
+      "nanophone": "ŋ̍2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "ŋ̍˨˩˦": {
+      "nanophone": "ŋ̍3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "ɕ": {
+      "nanophone": "ɕ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ɕʷ": {
+      "nanophone": "ɕʷ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ə": {
+      "nanophone": "ə5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "ə˥": {
+      "nanophone": "ə1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "ə˥˩": {
+      "nanophone": "ə4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "ə˧": {
+      "nanophone": "ə5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "ə˧˥": {
+      "nanophone": "ə2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "ə˨˩˦": {
+      "nanophone": "ə3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "ə˩": {
+      "nanophone": "ə5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "ɥ": {
+      "nanophone": "ɥ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ɲ": {
+      "nanophone": "ɲ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ɻ": {
+      "nanophone": "ɻ",
+      "kind": "coda",
+      "tone": null,
+      "status": "identity"
+    },
+    "ʂ": {
+      "nanophone": "ʂ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ʈʂ": {
+      "nanophone": "ʈʂ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ʈʂʰ": {
+      "nanophone": "ʈʂʰ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ʎ": {
+      "nanophone": "ʎ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ʐ": {
+      "nanophone": "ʐ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "ʐ̩": {
+      "nanophone": "ʐ̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_untoned"
+    },
+    "ʐ̩˥": {
+      "nanophone": "ʐ̩1",
+      "kind": "nucleus",
+      "tone": 1,
+      "status": "tone_fused",
+      "chao": "˥"
+    },
+    "ʐ̩˥˩": {
+      "nanophone": "ʐ̩4",
+      "kind": "nucleus",
+      "tone": 4,
+      "status": "tone_fused",
+      "chao": "˥˩"
+    },
+    "ʐ̩˧": {
+      "nanophone": "ʐ̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˧"
+    },
+    "ʐ̩˧˥": {
+      "nanophone": "ʐ̩2",
+      "kind": "nucleus",
+      "tone": 2,
+      "status": "tone_fused",
+      "chao": "˧˥"
+    },
+    "ʐ̩˨˩˦": {
+      "nanophone": "ʐ̩3",
+      "kind": "nucleus",
+      "tone": 3,
+      "status": "tone_fused",
+      "chao": "˨˩˦"
+    },
+    "ʐ̩˩": {
+      "nanophone": "ʐ̩5",
+      "kind": "nucleus",
+      "tone": 5,
+      "status": "neutral_allophone",
+      "chao": "˩"
+    },
+    "ʔ": {
+      "nanophone": "ʔ",
+      "kind": "onset",
+      "tone": null,
+      "status": "identity"
+    },
+    "sil": {
+      "nanophone": "sil",
+      "kind": "silence",
+      "tone": null,
+      "status": "special"
+    },
+    "spn": {
+      "nanophone": "spn",
+      "kind": "silence",
+      "tone": null,
+      "status": "special"
+    }
+  },
+  "coverage": {
+    "mfa_phones": 144,
+    "pilot_phones": 86,
+    "lexicon_tokens": 1920,
+    "lexicon_tokens_fully_mapped": 1920
+  }
+}

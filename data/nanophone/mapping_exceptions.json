@@ -1,0 +1,277 @@
+{
+  "version": "nanophone_v1",
+  "unmapped_mfa_phones": [],
+  "unmapped_lexicon_phones": [],
+  "corpus_tokens_with_unmapped_phones": {},
+  "ambiguous_role": {
+    "n": {
+      "token": "n",
+      "roles": [
+        "onset",
+        "coda"
+      ],
+      "resolution": "role is assigned by syllable position; token stays n"
+    }
+  },
+  "one_to_many_nanophone_to_mfa": {
+    "a5": [
+      "a",
+      "a˧",
+      "a˩"
+    ],
+    "aj5": [
+      "aj",
+      "aj˧",
+      "aj˩"
+    ],
+    "aw5": [
+      "aw",
+      "aw˧",
+      "aw˩"
+    ],
+    "e5": [
+      "e",
+      "e˧",
+      "e˩"
+    ],
+    "ej5": [
+      "ej",
+      "ej˧",
+      "ej˩"
+    ],
+    "i5": [
+      "i",
+      "i˧",
+      "i˩"
+    ],
+    "m̩5": [
+      "m̩",
+      "m̩˧"
+    ],
+    "o5": [
+      "o",
+      "o˧",
+      "o˩"
+    ],
+    "ow5": [
+      "ow",
+      "ow˧",
+      "ow˩"
+    ],
+    "u5": [
+      "u",
+      "u˧",
+      "u˩"
+    ],
+    "y5": [
+      "y",
+      "y˧",
+      "y˩"
+    ],
+    "z̩5": [
+      "z̩",
+      "z̩˧",
+      "z̩˩"
+    ],
+    "ə5": [
+      "ə",
+      "ə˧",
+      "ə˩"
+    ],
+    "ʐ̩5": [
+      "ʐ̩",
+      "ʐ̩˧",
+      "ʐ̩˩"
+    ]
+  },
+  "many_to_one_mfa_to_nanophone": {
+    "a5": [
+      "a",
+      "a˧",
+      "a˩"
+    ],
+    "aj5": [
+      "aj",
+      "aj˧",
+      "aj˩"
+    ],
+    "aw5": [
+      "aw",
+      "aw˧",
+      "aw˩"
+    ],
+    "e5": [
+      "e",
+      "e˧",
+      "e˩"
+    ],
+    "ej5": [
+      "ej",
+      "ej˧",
+      "ej˩"
+    ],
+    "i5": [
+      "i",
+      "i˧",
+      "i˩"
+    ],
+    "m̩5": [
+      "m̩",
+      "m̩˧"
+    ],
+    "o5": [
+      "o",
+      "o˧",
+      "o˩"
+    ],
+    "ow5": [
+      "ow",
+      "ow˧",
+      "ow˩"
+    ],
+    "u5": [
+      "u",
+      "u˧",
+      "u˩"
+    ],
+    "y5": [
+      "y",
+      "y˧",
+      "y˩"
+    ],
+    "z̩5": [
+      "z̩",
+      "z̩˧",
+      "z̩˩"
+    ],
+    "ə5": [
+      "ə",
+      "ə˧",
+      "ə˩"
+    ],
+    "ʐ̩5": [
+      "ʐ̩",
+      "ʐ̩˧",
+      "ʐ̩˩"
+    ]
+  },
+  "uncertain_mappings": {
+    "n_onset_or_coda": "token n; role determined by syllable position",
+    "j_w": "currently onset; if observed in coda, add an explicit exception and do not accept silently",
+    "neutral_allophones": "untoned vowels and ˧/˩ collapse to tone 5; review if reduced-vs-neutral must be distinguished"
+  },
+  "neutral_allophones": {
+    "untoned_vowels": [
+      "a",
+      "aj",
+      "aw",
+      "e",
+      "ej",
+      "i",
+      "m̩",
+      "o",
+      "ow",
+      "u",
+      "y",
+      "z̩",
+      "ŋ̍",
+      "ə",
+      "ʐ̩"
+    ],
+    "mid_low_chao": [
+      "aj˧",
+      "aj˩",
+      "aw˧",
+      "aw˩",
+      "a˧",
+      "a˩",
+      "ej˧",
+      "ej˩",
+      "e˧",
+      "e˩",
+      "i˧",
+      "i˩",
+      "m̩˧",
+      "ow˧",
+      "ow˩",
+      "o˧",
+      "o˩",
+      "u˧",
+      "u˩",
+      "y˧",
+      "y˩",
+      "z̩˧",
+      "z̩˩",
+      "ə˧",
+      "ə˩",
+      "ʐ̩˧",
+      "ʐ̩˩"
+    ],
+    "policy": "all map to tone 5; review if a lexical neutral vs reduced vowel is required"
+  },
+  "special_tokens": {
+    "sil": "silence",
+    "spn": "optional short pause"
+  },
+  "unknown_policy": "Any unmapped phone maps to <unk> and must fail/flag; never silently drop.",
+  "pilot_unseen_mfa_phones": [
+    "a",
+    "aj",
+    "aj˥",
+    "aj˧",
+    "aj˩",
+    "aw",
+    "aw˧",
+    "aw˩",
+    "a˧",
+    "a˩",
+    "e",
+    "ej",
+    "ej˥",
+    "ej˧",
+    "ej˩",
+    "e˧",
+    "e˩",
+    "i",
+    "i˧",
+    "i˩",
+    "m̩",
+    "m̩˥",
+    "m̩˥˩",
+    "m̩˧",
+    "m̩˧˥",
+    "m̩˨˩˦",
+    "n̩˥˩",
+    "n̩˧˥",
+    "n̩˨˩˦",
+    "o",
+    "ow",
+    "ow˧",
+    "ow˩",
+    "o˧",
+    "o˩",
+    "sil",
+    "spn",
+    "u˧",
+    "u˩",
+    "y",
+    "y˧",
+    "y˩",
+    "z̩",
+    "z̩˧",
+    "z̩˧˥",
+    "z̩˩",
+    "ŋ̍",
+    "ŋ̍˥˩",
+    "ŋ̍˧˥",
+    "ŋ̍˨˩˦",
+    "ɕʷ",
+    "ə˥",
+    "ə˧",
+    "ə˨˩˦",
+    "ə˩",
+    "ʐ̩",
+    "ʐ̩˧",
+    "ʐ̩˩"
+  ]
+}

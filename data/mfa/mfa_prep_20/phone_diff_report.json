@@ -1,0 +1,2323 @@
+{
+  "meta": {
+    "mfa_version": "3.4.5",
+    "acoustic": "mandarin_mfa v3.0.0",
+    "mfa_phone_count": 142,
+    "nano_token_count": 163,
+    "lexicon_tokens": 1920,
+    "official_pinyin_units_missing": 244
+  },
+  "inventory": {
+    "overlap_count": 16,
+    "mfa_only_count": 126,
+    "nano_only_count": 147,
+    "overlap": [
+      "a",
+      "e",
+      "f",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "s",
+      "t",
+      "w",
+      "x",
+      "y"
+    ],
+    "mfa_only": [
+      "aj",
+      "aj˥",
+      "aj˥˩",
+      "aj˧",
+      "aj˧˥",
+      "aj˨˩˦",
+      "aj˩",
+      "aw",
+      "aw˥",
+      "aw˥˩",
+      "aw˧",
+      "aw˧˥",
+      "aw˨˩˦",
+      "aw˩",
+      "a˥",
+      "a˥˩",
+      "a˧",
+      "a˧˥",
+      "a˨˩˦",
+      "a˩",
+      "ej",
+      "ej˥",
+      "ej˥˩",
+      "ej˧",
+      "ej˧˥",
+      "ej˨˩˦",
+      "ej˩",
+      "e˥",
+      "e˥˩",
+      "e˧",
+      "e˧˥",
+      "e˨˩˦",
+      "e˩",
+      "i˥",
+      "i˥˩",
+      "i˧",
+      "i˧˥",
+      "i˨˩˦",
+      "i˩",
+      "kʰ",
+      "kʷ",
+      "mʲ",
+      "m̩",
+      "m̩˥",
+      "m̩˥˩",
+      "m̩˧",
+      "m̩˧˥",
+      "m̩˨˩˦",
+      "n̩˥˩",
+      "n̩˧˥",
+      "n̩˨˩˦",
+      "ow",
+      "ow˥",
+      "ow˥˩",
+      "ow˧",
+      "ow˧˥",
+      "ow˨˩˦",
+      "ow˩",
+      "o˥",
+      "o˥˩",
+      "o˧",
+      "o˧˥",
+      "o˨˩˦",
+      "o˩",
+      "pʰ",
+      "pʲ",
+      "pʷ",
+      "ts",
+      "tsʰ",
+      "tɕ",
+      "tɕʰ",
+      "tɕʷ",
+      "tʰ",
+      "tʲ",
+      "tʷ",
+      "u",
+      "u˥",
+      "u˥˩",
+      "u˧",
+      "u˧˥",
+      "u˨˩˦",
+      "u˩",
+      "xʷ",
+      "y˥",
+      "y˥˩",
+      "y˧",
+      "y˧˥",
+      "y˨˩˦",
+      "y˩",
+      "z̩",
+      "z̩˥",
+      "z̩˥˩",
+      "z̩˧",
+      "z̩˧˥",
+      "z̩˨˩˦",
+      "z̩˩",
+      "ŋ",
+      "ŋ̍",
+      "ŋ̍˥˩",
+      "ŋ̍˧˥",
+      "ŋ̍˨˩˦",
+      "ɕ",
+      "ɕʷ",
+      "ə",
+      "ə˥",
+      "ə˥˩",
+      "ə˧",
+      "ə˧˥",
+      "ə˨˩˦",
+      "ə˩",
+      "ɥ",
+      "ɲ",
+      "ɻ",
+      "ʂ",
+      "ʈʂ",
+      "ʈʂʰ",
+      "ʎ",
+      "ʐ",
+      "ʐ̩",
+      "ʐ̩˥",
+      "ʐ̩˥˩",
+      "ʐ̩˧",
+      "ʐ̩˧˥",
+      "ʐ̩˨˩˦",
+      "ʐ̩˩",
+      "ʔ"
+    ],
+    "nano_only": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "ai1",
+      "ai2",
+      "ai3",
+      "ai4",
+      "an1",
+      "an2",
+      "an3",
+      "an4",
+      "ang1",
+      "ang2",
+      "ang3",
+      "ang4",
+      "ao1",
+      "ao2",
+      "ao3",
+      "ao4",
+      "b",
+      "c",
+      "ch",
+      "d",
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "ei",
+      "ei1",
+      "ei2",
+      "ei3",
+      "ei4",
+      "en",
+      "en1",
+      "en2",
+      "en3",
+      "en4",
+      "eng1",
+      "eng2",
+      "eng3",
+      "eng4",
+      "er",
+      "er2",
+      "er3",
+      "er4",
+      "g",
+      "h",
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "ia1",
+      "ia2",
+      "ia3",
+      "ia4",
+      "ian1",
+      "ian2",
+      "ian3",
+      "ian4",
+      "iang1",
+      "iang2",
+      "iang3",
+      "iang4",
+      "iao1",
+      "iao2",
+      "iao3",
+      "iao4",
+      "ie1",
+      "ie2",
+      "ie3",
+      "ie4",
+      "in1",
+      "in2",
+      "in3",
+      "in4",
+      "ing1",
+      "ing2",
+      "ing3",
+      "ing4",
+      "iong1",
+      "iong2",
+      "iong3",
+      "iu1",
+      "iu2",
+      "iu3",
+      "iu4",
+      "n2",
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "ong1",
+      "ong2",
+      "ong3",
+      "ong4",
+      "ou",
+      "ou1",
+      "ou2",
+      "ou3",
+      "ou4",
+      "q",
+      "r",
+      "sh",
+      "u1",
+      "u2",
+      "u3",
+      "u4",
+      "ua1",
+      "ua2",
+      "ua3",
+      "ua4",
+      "uai1",
+      "uai2",
+      "uai3",
+      "uai4",
+      "uan1",
+      "uan2",
+      "uan3",
+      "uan4",
+      "uang1",
+      "uang2",
+      "uang3",
+      "uang4",
+      "ue1",
+      "ue2",
+      "ue3",
+      "ue4",
+      "ui1",
+      "ui2",
+      "ui3",
+      "ui4",
+      "un1",
+      "un2",
+      "un3",
+      "un4",
+      "uo",
+      "uo1",
+      "uo2",
+      "uo3",
+      "uo4",
+      "v2",
+      "v3",
+      "v4",
+      "ve4",
+      "z",
+      "zh"
+    ]
+  },
+  "initials": {
+    "<zero>": [
+      {
+        "value": [
+          "ʔ"
+        ],
+        "count": 38,
+        "pct": 25.33
+      },
+      {
+        "value": [
+          "j"
+        ],
+        "count": 30,
+        "pct": 20.0
+      },
+      {
+        "value": [
+          "w"
+        ],
+        "count": 29,
+        "pct": 19.33
+      },
+      {
+        "value": [],
+        "count": 26,
+        "pct": 17.33
+      },
+      {
+        "value": [
+          "ɥ"
+        ],
+        "count": 7,
+        "pct": 4.67
+      },
+      {
+        "value": [
+          "j",
+          "a"
+        ],
+        "count": 2,
+        "pct": 1.33
+      }
+    ],
+    "l": [
+      {
+        "value": [
+          "l"
+        ],
+        "count": 42,
+        "pct": 41.18
+      },
+      {
+        "value": [
+          "l",
+          "j"
+        ],
+        "count": 23,
+        "pct": 22.55
+      },
+      {
+        "value": [
+          "ʎ"
+        ],
+        "count": 13,
+        "pct": 12.75
+      },
+      {
+        "value": [
+          "l",
+          "w"
+        ],
+        "count": 10,
+        "pct": 9.8
+      },
+      {
+        "value": [
+          "l",
+          "aj"
+        ],
+        "count": 2,
+        "pct": 1.96
+      },
+      {
+        "value": [
+          "l",
+          "j",
+          "e",
+          "n"
+        ],
+        "count": 2,
+        "pct": 1.96
+      }
+    ],
+    "d": [
+      {
+        "value": [
+          "t"
+        ],
+        "count": 37,
+        "pct": 38.95
+      },
+      {
+        "value": [
+          "t",
+          "w"
+        ],
+        "count": 14,
+        "pct": 14.74
+      },
+      {
+        "value": [
+          "t",
+          "j"
+        ],
+        "count": 13,
+        "pct": 13.68
+      },
+      {
+        "value": [
+          "tʲ"
+        ],
+        "count": 8,
+        "pct": 8.42
+      },
+      {
+        "value": [
+          "tʷ"
+        ],
+        "count": 8,
+        "pct": 8.42
+      },
+      {
+        "value": [
+          "t",
+          "w",
+          "o"
+        ],
+        "count": 2,
+        "pct": 2.11
+      }
+    ],
+    "h": [
+      {
+        "value": [
+          "x"
+        ],
+        "count": 37,
+        "pct": 43.02
+      },
+      {
+        "value": [
+          "xʷ"
+        ],
+        "count": 36,
+        "pct": 41.86
+      },
+      {
+        "value": [
+          "x",
+          "o"
+        ],
+        "count": 2,
+        "pct": 2.33
+      },
+      {
+        "value": [
+          "x",
+          "ow"
+        ],
+        "count": 1,
+        "pct": 1.16
+      },
+      {
+        "value": [
+          "xʷ",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.16
+      },
+      {
+        "value": [
+          "x",
+          "aw"
+        ],
+        "count": 1,
+        "pct": 1.16
+      }
+    ],
+    "n": [
+      {
+        "value": [
+          "n"
+        ],
+        "count": 35,
+        "pct": 41.67
+      },
+      {
+        "value": [
+          "n",
+          "j"
+        ],
+        "count": 19,
+        "pct": 22.62
+      },
+      {
+        "value": [
+          "ɲ"
+        ],
+        "count": 14,
+        "pct": 16.67
+      },
+      {
+        "value": [
+          "n",
+          "w"
+        ],
+        "count": 5,
+        "pct": 5.95
+      },
+      {
+        "value": [
+          "n",
+          "ə"
+        ],
+        "count": 1,
+        "pct": 1.19
+      },
+      {
+        "value": [
+          "n",
+          "j",
+          "a",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.19
+      }
+    ],
+    "sh": [
+      {
+        "value": [
+          "ʂ"
+        ],
+        "count": 48,
+        "pct": 57.83
+      },
+      {
+        "value": [
+          "ʂ",
+          "w"
+        ],
+        "count": 24,
+        "pct": 28.92
+      },
+      {
+        "value": [
+          "ʂ",
+          "ʐ̩"
+        ],
+        "count": 1,
+        "pct": 1.2
+      },
+      {
+        "value": [
+          "ʂ",
+          "o",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.2
+      },
+      {
+        "value": [
+          "ʂ",
+          "u"
+        ],
+        "count": 1,
+        "pct": 1.2
+      },
+      {
+        "value": [
+          "ʂ",
+          "ə",
+          "n"
+        ],
+        "count": 1,
+        "pct": 1.2
+      }
+    ],
+    "t": [
+      {
+        "value": [
+          "tʰ"
+        ],
+        "count": 30,
+        "pct": 36.14
+      },
+      {
+        "value": [
+          "tʰ",
+          "w"
+        ],
+        "count": 13,
+        "pct": 15.66
+      },
+      {
+        "value": [
+          "tʰ",
+          "j"
+        ],
+        "count": 12,
+        "pct": 14.46
+      },
+      {
+        "value": [
+          "tʷ"
+        ],
+        "count": 8,
+        "pct": 9.64
+      },
+      {
+        "value": [
+          "tʲ"
+        ],
+        "count": 7,
+        "pct": 8.43
+      },
+      {
+        "value": [
+          "tʰ",
+          "j",
+          "e",
+          "n"
+        ],
+        "count": 2,
+        "pct": 2.41
+      }
+    ],
+    "m": [
+      {
+        "value": [
+          "m"
+        ],
+        "count": 42,
+        "pct": 51.85
+      },
+      {
+        "value": [
+          "m",
+          "j"
+        ],
+        "count": 12,
+        "pct": 14.81
+      },
+      {
+        "value": [
+          "mʲ"
+        ],
+        "count": 11,
+        "pct": 13.58
+      },
+      {
+        "value": [
+          "m",
+          "w"
+        ],
+        "count": 4,
+        "pct": 4.94
+      },
+      {
+        "value": [
+          "m",
+          "ə"
+        ],
+        "count": 1,
+        "pct": 1.23
+      },
+      {
+        "value": [
+          "m",
+          "ə",
+          "n"
+        ],
+        "count": 1,
+        "pct": 1.23
+      }
+    ],
+    "zh": [
+      {
+        "value": [
+          "ʈʂ"
+        ],
+        "count": 48,
+        "pct": 59.26
+      },
+      {
+        "value": [
+          "ʈʂ",
+          "w"
+        ],
+        "count": 23,
+        "pct": 28.4
+      },
+      {
+        "value": [
+          "ʈʂ",
+          "ə"
+        ],
+        "count": 1,
+        "pct": 1.23
+      },
+      {
+        "value": [
+          "ʈʂ",
+          "ʐ̩"
+        ],
+        "count": 1,
+        "pct": 1.23
+      },
+      {
+        "value": [
+          "ʈʂ",
+          "u"
+        ],
+        "count": 1,
+        "pct": 1.23
+      },
+      {
+        "value": [
+          "ʈʂ",
+          "w",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.23
+      }
+    ],
+    "g": [
+      {
+        "value": [
+          "k"
+        ],
+        "count": 36,
+        "pct": 46.15
+      },
+      {
+        "value": [
+          "k",
+          "w"
+        ],
+        "count": 27,
+        "pct": 34.62
+      },
+      {
+        "value": [
+          "kʷ"
+        ],
+        "count": 8,
+        "pct": 10.26
+      },
+      {
+        "value": [
+          "k",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.28
+      },
+      {
+        "value": [
+          "kʷ",
+          "u"
+        ],
+        "count": 1,
+        "pct": 1.28
+      },
+      {
+        "value": [
+          "k",
+          "w",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.28
+      }
+    ],
+    "ch": [
+      {
+        "value": [
+          "ʈʂʰ"
+        ],
+        "count": 47,
+        "pct": 61.84
+      },
+      {
+        "value": [
+          "ʈʂʰ",
+          "w"
+        ],
+        "count": 19,
+        "pct": 25.0
+      },
+      {
+        "value": [
+          "ʈʂʰ",
+          "o",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.32
+      },
+      {
+        "value": [
+          "ʈʂʰ",
+          "a",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.32
+      },
+      {
+        "value": [
+          "ʈʂʰ",
+          "ʐ̩"
+        ],
+        "count": 1,
+        "pct": 1.32
+      },
+      {
+        "value": [
+          "ʈʂʰ",
+          "a",
+          "n"
+        ],
+        "count": 1,
+        "pct": 1.32
+      }
+    ],
+    "b": [
+      {
+        "value": [
+          "p"
+        ],
+        "count": 33,
+        "pct": 44.0
+      },
+      {
+        "value": [
+          "p",
+          "j"
+        ],
+        "count": 12,
+        "pct": 16.0
+      },
+      {
+        "value": [
+          "pʲ"
+        ],
+        "count": 11,
+        "pct": 14.67
+      },
+      {
+        "value": [
+          "pʷ"
+        ],
+        "count": 4,
+        "pct": 5.33
+      },
+      {
+        "value": [
+          "p",
+          "w"
+        ],
+        "count": 4,
+        "pct": 5.33
+      },
+      {
+        "value": [
+          "p",
+          "a"
+        ],
+        "count": 1,
+        "pct": 1.33
+      }
+    ],
+    "z": [
+      {
+        "value": [
+          "ts"
+        ],
+        "count": 51,
+        "pct": 72.86
+      },
+      {
+        "value": [
+          "ts",
+          "w"
+        ],
+        "count": 14,
+        "pct": 20.0
+      },
+      {
+        "value": [
+          "ts",
+          "z̩"
+        ],
+        "count": 1,
+        "pct": 1.43
+      },
+      {
+        "value": [
+          "ts",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.43
+      },
+      {
+        "value": [
+          "ts",
+          "w",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.43
+      },
+      {
+        "value": [
+          "ts",
+          "aw"
+        ],
+        "count": 1,
+        "pct": 1.43
+      }
+    ],
+    "p": [
+      {
+        "value": [
+          "pʰ"
+        ],
+        "count": 30,
+        "pct": 43.48
+      },
+      {
+        "value": [
+          "pʰ",
+          "j"
+        ],
+        "count": 12,
+        "pct": 17.39
+      },
+      {
+        "value": [
+          "pʲ"
+        ],
+        "count": 10,
+        "pct": 14.49
+      },
+      {
+        "value": [
+          "pʷ"
+        ],
+        "count": 4,
+        "pct": 5.8
+      },
+      {
+        "value": [
+          "pʰ",
+          "w"
+        ],
+        "count": 4,
+        "pct": 5.8
+      },
+      {
+        "value": [
+          "pʰ",
+          "j",
+          "e",
+          "n"
+        ],
+        "count": 2,
+        "pct": 2.9
+      }
+    ],
+    "s": [
+      {
+        "value": [
+          "s"
+        ],
+        "count": 44,
+        "pct": 65.67
+      },
+      {
+        "value": [
+          "s",
+          "w"
+        ],
+        "count": 16,
+        "pct": 23.88
+      },
+      {
+        "value": [
+          "s",
+          "z̩"
+        ],
+        "count": 1,
+        "pct": 1.49
+      },
+      {
+        "value": [
+          "s",
+          "ə",
+          "n"
+        ],
+        "count": 1,
+        "pct": 1.49
+      },
+      {
+        "value": [
+          "s",
+          "u"
+        ],
+        "count": 1,
+        "pct": 1.49
+      },
+      {
+        "value": [
+          "s",
+          "w",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.49
+      }
+    ],
+    "k": [
+      {
+        "value": [
+          "kʰ"
+        ],
+        "count": 34,
+        "pct": 50.75
+      },
+      {
+        "value": [
+          "kʰ",
+          "w"
+        ],
+        "count": 20,
+        "pct": 29.85
+      },
+      {
+        "value": [
+          "kʷ"
+        ],
+        "count": 8,
+        "pct": 11.94
+      },
+      {
+        "value": [
+          "kʰ",
+          "a",
+          "n"
+        ],
+        "count": 1,
+        "pct": 1.49
+      },
+      {
+        "value": [
+          "kʰ",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.49
+      },
+      {
+        "value": [
+          "kʰ",
+          "w",
+          "a",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.49
+      }
+    ],
+    "c": [
+      {
+        "value": [
+          "tsʰ"
+        ],
+        "count": 44,
+        "pct": 67.69
+      },
+      {
+        "value": [
+          "tsʰ",
+          "w"
+        ],
+        "count": 14,
+        "pct": 21.54
+      },
+      {
+        "value": [
+          "tsʰ",
+          "z̩"
+        ],
+        "count": 1,
+        "pct": 1.54
+      },
+      {
+        "value": [
+          "tsʰ",
+          "aj"
+        ],
+        "count": 1,
+        "pct": 1.54
+      },
+      {
+        "value": [
+          "tsʰ",
+          "u"
+        ],
+        "count": 1,
+        "pct": 1.54
+      },
+      {
+        "value": [
+          "tsʰ",
+          "o"
+        ],
+        "count": 1,
+        "pct": 1.54
+      }
+    ],
+    "j": [
+      {
+        "value": [
+          "tɕ"
+        ],
+        "count": 51,
+        "pct": 80.95
+      },
+      {
+        "value": [
+          "tɕʷ"
+        ],
+        "count": 4,
+        "pct": 6.35
+      },
+      {
+        "value": [
+          "tɕ",
+          "i"
+        ],
+        "count": 1,
+        "pct": 1.59
+      },
+      {
+        "value": [
+          "tɕ",
+          "e"
+        ],
+        "count": 1,
+        "pct": 1.59
+      },
+      {
+        "value": [
+          "tɕ",
+          "i",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.59
+      },
+      {
+        "value": [
+          "tɕ",
+          "y",
+          "n"
+        ],
+        "count": 1,
+        "pct": 1.59
+      }
+    ],
+    "x": [
+      {
+        "value": [
+          "ɕ"
+        ],
+        "count": 46,
+        "pct": 75.41
+      },
+      {
+        "value": [
+          "ɕʷ"
+        ],
+        "count": 8,
+        "pct": 13.11
+      },
+      {
+        "value": [
+          "ɕ",
+          "i"
+        ],
+        "count": 1,
+        "pct": 1.64
+      },
+      {
+        "value": [
+          "ɕ",
+          "e"
+        ],
+        "count": 1,
+        "pct": 1.64
+      },
+      {
+        "value": [
+          "ɕ",
+          "i",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.64
+      },
+      {
+        "value": [
+          "ɕ",
+          "a",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.64
+      }
+    ],
+    "q": [
+      {
+        "value": [
+          "tɕʰ"
+        ],
+        "count": 42,
+        "pct": 77.78
+      },
+      {
+        "value": [
+          "tɕʷ"
+        ],
+        "count": 7,
+        "pct": 12.96
+      },
+      {
+        "value": [
+          "tɕʰ",
+          "i",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.85
+      },
+      {
+        "value": [
+          "tɕʰ",
+          "i",
+          "n"
+        ],
+        "count": 1,
+        "pct": 1.85
+      },
+      {
+        "value": [
+          "tɕʰ",
+          "y"
+        ],
+        "count": 1,
+        "pct": 1.85
+      },
+      {
+        "value": [
+          "tɕʰ",
+          "i"
+        ],
+        "count": 1,
+        "pct": 1.85
+      }
+    ],
+    "r": [
+      {
+        "value": [
+          "ʐ"
+        ],
+        "count": 32,
+        "pct": 65.31
+      },
+      {
+        "value": [
+          "ʐ",
+          "w"
+        ],
+        "count": 11,
+        "pct": 22.45
+      },
+      {
+        "value": [],
+        "count": 2,
+        "pct": 4.08
+      },
+      {
+        "value": [
+          "ʐ",
+          "ə",
+          "n"
+        ],
+        "count": 1,
+        "pct": 2.04
+      },
+      {
+        "value": [
+          "ʐ",
+          "w",
+          "ə",
+          "n"
+        ],
+        "count": 1,
+        "pct": 2.04
+      },
+      {
+        "value": [
+          "ʐ",
+          "a",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 2.04
+      }
+    ],
+    "f": [
+      {
+        "value": [
+          "f"
+        ],
+        "count": 31,
+        "pct": 83.78
+      },
+      {
+        "value": [
+          "f",
+          "u"
+        ],
+        "count": 1,
+        "pct": 2.7
+      },
+      {
+        "value": [
+          "f",
+          "ə",
+          "n"
+        ],
+        "count": 1,
+        "pct": 2.7
+      },
+      {
+        "value": [
+          "f",
+          "a",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 2.7
+      },
+      {
+        "value": [
+          "f",
+          "a",
+          "n"
+        ],
+        "count": 1,
+        "pct": 2.7
+      },
+      {
+        "value": [
+          "f",
+          "o",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 2.7
+      }
+    ]
+  },
+  "finals": {
+    "u": [
+      {
+        "value": [
+          "u"
+        ],
+        "count": 76,
+        "pct": 82.61
+      },
+      {
+        "value": [],
+        "count": 16,
+        "pct": 17.39
+      }
+    ],
+    "an": [
+      {
+        "value": [
+          "a",
+          "n"
+        ],
+        "count": 75,
+        "pct": 87.21
+      },
+      {
+        "value": [],
+        "count": 11,
+        "pct": 12.79
+      }
+    ],
+    "ao": [
+      {
+        "value": [
+          "aw"
+        ],
+        "count": 71,
+        "pct": 86.59
+      },
+      {
+        "value": [],
+        "count": 11,
+        "pct": 13.41
+      }
+    ],
+    "eng": [
+      {
+        "value": [
+          "o",
+          "ŋ"
+        ],
+        "count": 68,
+        "pct": 83.95
+      },
+      {
+        "value": [],
+        "count": 11,
+        "pct": 13.58
+      },
+      {
+        "value": [
+          "ə",
+          "ŋ"
+        ],
+        "count": 2,
+        "pct": 2.47
+      }
+    ],
+    "a": [
+      {
+        "value": [
+          "a"
+        ],
+        "count": 67,
+        "pct": 84.81
+      },
+      {
+        "value": [],
+        "count": 12,
+        "pct": 15.19
+      }
+    ],
+    "ang": [
+      {
+        "value": [
+          "a",
+          "ŋ"
+        ],
+        "count": 71,
+        "pct": 91.03
+      },
+      {
+        "value": [],
+        "count": 7,
+        "pct": 8.97
+      }
+    ],
+    "ai": [
+      {
+        "value": [
+          "aj"
+        ],
+        "count": 66,
+        "pct": 85.71
+      },
+      {
+        "value": [],
+        "count": 10,
+        "pct": 12.99
+      },
+      {
+        "value": [
+          "ej"
+        ],
+        "count": 1,
+        "pct": 1.3
+      }
+    ],
+    "e": [
+      {
+        "value": [
+          "o"
+        ],
+        "count": 51,
+        "pct": 71.83
+      },
+      {
+        "value": [],
+        "count": 13,
+        "pct": 18.31
+      },
+      {
+        "value": [
+          "a"
+        ],
+        "count": 7,
+        "pct": 9.86
+      }
+    ],
+    "en": [
+      {
+        "value": [
+          "ə",
+          "n"
+        ],
+        "count": 59,
+        "pct": 86.76
+      },
+      {
+        "value": [],
+        "count": 9,
+        "pct": 13.24
+      }
+    ],
+    "ou": [
+      {
+        "value": [
+          "ow"
+        ],
+        "count": 59,
+        "pct": 89.39
+      },
+      {
+        "value": [],
+        "count": 7,
+        "pct": 10.61
+      }
+    ],
+    "uo": [
+      {
+        "value": [
+          "o"
+        ],
+        "count": 49,
+        "pct": 83.05
+      },
+      {
+        "value": [],
+        "count": 10,
+        "pct": 16.95
+      }
+    ],
+    "uen": [
+      {
+        "value": [
+          "ə",
+          "n"
+        ],
+        "count": 49,
+        "pct": 84.48
+      },
+      {
+        "value": [],
+        "count": 7,
+        "pct": 12.07
+      },
+      {
+        "value": [
+          "ə",
+          "ŋ"
+        ],
+        "count": 2,
+        "pct": 3.45
+      }
+    ],
+    "uan": [
+      {
+        "value": [
+          "a",
+          "n"
+        ],
+        "count": 52,
+        "pct": 94.55
+      },
+      {
+        "value": [],
+        "count": 3,
+        "pct": 5.45
+      }
+    ],
+    "i": [
+      {
+        "value": [
+          "i"
+        ],
+        "count": 44,
+        "pct": 81.48
+      },
+      {
+        "value": [],
+        "count": 10,
+        "pct": 18.52
+      }
+    ],
+    "ong": [
+      {
+        "value": [
+          "u",
+          "ŋ"
+        ],
+        "count": 48,
+        "pct": 88.89
+      },
+      {
+        "value": [],
+        "count": 6,
+        "pct": 11.11
+      }
+    ],
+    "ian": [
+      {
+        "value": [
+          "e",
+          "n"
+        ],
+        "count": 43,
+        "pct": 82.69
+      },
+      {
+        "value": [],
+        "count": 9,
+        "pct": 17.31
+      }
+    ],
+    "ing": [
+      {
+        "value": [
+          "i",
+          "ŋ"
+        ],
+        "count": 39,
+        "pct": 75.0
+      },
+      {
+        "value": [],
+        "count": 9,
+        "pct": 17.31
+      },
+      {
+        "value": [
+          "e",
+          "n"
+        ],
+        "count": 3,
+        "pct": 5.77
+      },
+      {
+        "value": [
+          "a",
+          "ŋ"
+        ],
+        "count": 1,
+        "pct": 1.92
+      }
+    ],
+    "uei": [
+      {
+        "value": [
+          "ej"
+        ],
+        "count": 46,
+        "pct": 88.46
+      },
+      {
+        "value": [],
+        "count": 6,
+        "pct": 11.54
+      }
+    ],
+    "ie": [
+      {
+        "value": [
+          "e"
+        ],
+        "count": 39,
+        "pct": 88.64
+      },
+      {
+        "value": [],
+        "count": 5,
+        "pct": 11.36
+      }
+    ],
+    "iao": [
+      {
+        "value": [
+          "aw"
+        ],
+        "count": 43,
+        "pct": 100.0
+      }
+    ],
+    "in": [
+      {
+        "value": [
+          "i",
+          "n"
+        ],
+        "count": 32,
+        "pct": 82.05
+      },
+      {
+        "value": [],
+        "count": 6,
+        "pct": 15.38
+      },
+      {
+        "value": [
+          "e",
+          "n"
+        ],
+        "count": 1,
+        "pct": 2.56
+      }
+    ],
+    "ei": [
+      {
+        "value": [
+          "ej"
+        ],
+        "count": 39,
+        "pct": 100.0
+      }
+    ],
+    "ii": [
+      {
+        "value": [
+          "ʐ̩"
+        ],
+        "count": 14,
+        "pct": 43.75
+      },
+      {
+        "value": [
+          "z̩"
+        ],
+        "count": 12,
+        "pct": 37.5
+      },
+      {
+        "value": [],
+        "count": 6,
+        "pct": 18.75
+      }
+    ],
+    "iou": [
+      {
+        "value": [
+          "ow"
+        ],
+        "count": 27,
+        "pct": 93.1
+      },
+      {
+        "value": [
+          "o"
+        ],
+        "count": 2,
+        "pct": 6.9
+      }
+    ],
+    "uang": [
+      {
+        "value": [
+          "a",
+          "ŋ"
+        ],
+        "count": 26,
+        "pct": 89.66
+      },
+      {
+        "value": [],
+        "count": 3,
+        "pct": 10.34
+      }
+    ],
+    "v": [
+      {
+        "value": [
+          "y"
+        ],
+        "count": 22,
+        "pct": 81.48
+      },
+      {
+        "value": [],
+        "count": 5,
+        "pct": 18.52
+      }
+    ],
+    "iang": [
+      {
+        "value": [
+          "a",
+          "ŋ"
+        ],
+        "count": 23,
+        "pct": 85.19
+      },
+      {
+        "value": [],
+        "count": 4,
+        "pct": 14.81
+      }
+    ],
+    "uai": [
+      {
+        "value": [
+          "aj"
+        ],
+        "count": 24,
+        "pct": 100.0
+      }
+    ],
+    "ua": [
+      {
+        "value": [
+          "a"
+        ],
+        "count": 20,
+        "pct": 90.91
+      },
+      {
+        "value": [],
+        "count": 2,
+        "pct": 9.09
+      }
+    ],
+    "ia": [
+      {
+        "value": [
+          "a"
+        ],
+        "count": 18,
+        "pct": 85.71
+      },
+      {
+        "value": [],
+        "count": 3,
+        "pct": 14.29
+      }
+    ],
+    "o": [
+      {
+        "value": [
+          "o"
+        ],
+        "count": 15,
+        "pct": 75.0
+      },
+      {
+        "value": [],
+        "count": 5,
+        "pct": 25.0
+      }
+    ],
+    "van": [
+      {
+        "value": [
+          "e",
+          "n"
+        ],
+        "count": 15,
+        "pct": 93.75
+      },
+      {
+        "value": [
+          "y",
+          "n"
+        ],
+        "count": 1,
+        "pct": 6.25
+      }
+    ],
+    "vn": [
+      {
+        "value": [
+          "y",
+          "n"
+        ],
+        "count": 14,
+        "pct": 87.5
+      },
+      {
+        "value": [],
+        "count": 2,
+        "pct": 12.5
+      }
+    ],
+    "ve": [
+      {
+        "value": [
+          "e"
+        ],
+        "count": 12,
+        "pct": 80.0
+      },
+      {
+        "value": [
+          "aw"
+        ],
+        "count": 3,
+        "pct": 20.0
+      }
+    ],
+    "iong": [
+      {
+        "value": [
+          "u",
+          "ŋ"
+        ],
+        "count": 12,
+        "pct": 100.0
+      }
+    ],
+    "er": [
+      {
+        "value": [
+          "o",
+          "ɻ"
+        ],
+        "count": 4,
+        "pct": 80.0
+      },
+      {
+        "value": [],
+        "count": 1,
+        "pct": 20.0
+      }
+    ]
+  },
+  "tones": {
+    "5": {
+      "": 209
+    },
+    "4": {
+      "˥˩": 381
+    },
+    "2": {
+      "˧˥": 370
+    },
+    "3": {
+      "˨˩˦": 352
+    },
+    "1": {
+      "˥": 364
+    }
+  },
+  "neutral": {
+    "": 246
+  },
+  "erhua": [
+    {
+      "phones": [
+        "tɕʷ",
+        "e˥˩",
+        "n",
+        "ɻ"
+      ],
+      "count": 2
+    },
+    {
+      "phones": [
+        "ʔ",
+        "o˥˩",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "o˧˥",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "ʔ",
+        "o˨˩˦",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "t",
+        "j",
+        "e˨˩˦",
+        "n",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "x",
+        "aj˧˥",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "t",
+        "j",
+        "e˧˥",
+        "n",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "k",
+        "o˥",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "n",
+        "a˨˩˦",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "kʰ",
+        "w",
+        "aj˥˩",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "w",
+        "a˧˥",
+        "n",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "ʂ",
+        "ʐ̩˥˩",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "ʈʂ",
+        "o˥˩",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "n",
+        "a˥˩",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "ʔ",
+        "o",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "m",
+        "ə˧˥",
+        "n",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "x",
+        "aw˥˩",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "k",
+        "w",
+        "a˨˩˦",
+        "n",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "pʰ",
+        "aj˧˥",
+        "ɻ"
+      ],
+      "count": 1
+    },
+    {
+      "phones": [
+        "w",
+        "ej˥˩",
+        "ɻ"
+      ],
+      "count": 1
+    }
+  ],
+  "silence": {
+    "mfa": [
+      "sil",
+      "spn"
+    ],
+    "nano": []
+  },
+  "one_to_many_finals": [
+    {
+      "final": "u",
+      "variants": 2,
+      "count": 92
+    },
+    {
+      "final": "an",
+      "variants": 2,
+      "count": 86
+    },
+    {
+      "final": "ao",
+      "variants": 2,
+      "count": 82
+    },
+    {
+      "final": "eng",
+      "variants": 3,
+      "count": 81
+    },
+    {
+      "final": "a",
+      "variants": 2,
+      "count": 79
+    },
+    {
+      "final": "ang",
+      "variants": 2,
+      "count": 78
+    },
+    {
+      "final": "ai",
+      "variants": 3,
+      "count": 77
+    },
+    {
+      "final": "e",
+      "variants": 3,
+      "count": 71
+    },
+    {
+      "final": "en",
+      "variants": 2,
+      "count": 68
+    },
+    {
+      "final": "ou",
+      "variants": 2,
+      "count": 66
+    },
+    {
+      "final": "uo",
+      "variants": 2,
+      "count": 59
+    },
+    {
+      "final": "uen",
+      "variants": 3,
+      "count": 58
+    },
+    {
+      "final": "uan",
+      "variants": 2,
+      "count": 55
+    },
+    {
+      "final": "i",
+      "variants": 2,
+      "count": 54
+    },
+    {
+      "final": "ong",
+      "variants": 2,
+      "count": 54
+    },
+    {
+      "final": "ian",
+      "variants": 2,
+      "count": 52
+    },
+    {
+      "final": "ing",
+      "variants": 4,
+      "count": 52
+    },
+    {
+      "final": "uei",
+      "variants": 2,
+      "count": 52
+    },
+    {
+      "final": "ie",
+      "variants": 2,
+      "count": 44
+    },
+    {
+      "final": "in",
+      "variants": 3,
+      "count": 39
+    },
+    {
+      "final": "ii",
+      "variants": 3,
+      "count": 32
+    },
+    {
+      "final": "iou",
+      "variants": 2,
+      "count": 29
+    },
+    {
+      "final": "uang",
+      "variants": 2,
+      "count": 29
+    },
+    {
+      "final": "v",
+      "variants": 2,
+      "count": 27
+    },
+    {
+      "final": "iang",
+      "variants": 2,
+      "count": 27
+    },
+    {
+      "final": "ua",
+      "variants": 2,
+      "count": 22
+    },
+    {
+      "final": "ia",
+      "variants": 2,
+      "count": 21
+    },
+    {
+      "final": "o",
+      "variants": 2,
+      "count": 20
+    },
+    {
+      "final": "van",
+      "variants": 2,
+      "count": 16
+    },
+    {
+      "final": "vn",
+      "variants": 2,
+      "count": 16
+    }
+  ],
+  "initials_with_variants": 22,
+  "standard_vs_corpus_utts": 14
+}
